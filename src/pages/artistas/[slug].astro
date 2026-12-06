@@ -16,7 +16,7 @@ const artistTracks = getTracksByArtist(artist.slug);
 
 <BaseLayout
   title={`${artist.name} — Artista`}
-  description={`Descubre las referencias de ${artist.name} en JoJo's Bizarre Adventure.`}
+  description={`Descubre la discografía esencial de ${artist.name} en SONIC ARCHIVE.`}
 >
   <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <nav aria-label="Ruta de navegación" class="mb-8 flex items-center gap-2 font-mono text-xs text-ink-muted">
@@ -27,11 +27,11 @@ const artistTracks = getTracksByArtist(artist.slug);
       <span class="text-ink">{artist.name}</span>
     </nav>
 
-    <header class="rounded-sm border border-border bg-surface p-6 sm:p-10">
+    <header class="rounded-2xl border border-border bg-surface p-6 sm:p-10">
       <div class="flex flex-wrap items-center gap-3">
         {
           artist.spotlight && (
-            <span class="rounded-sm bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold text-bg uppercase">
+            <span class="rounded-full bg-accent px-3 py-1 font-mono text-[11px] font-semibold text-white uppercase">
               Artista Destacado
             </span>
           )
@@ -40,7 +40,7 @@ const artistTracks = getTracksByArtist(artist.slug);
         <span class="text-border">•</span>
         <span class="font-mono text-xs text-ink-muted">{artist.era}</span>
         <span class="text-border">•</span>
-        <span class="font-mono text-xs text-accent">{artist.genre}</span>
+        <span class="font-mono text-xs font-semibold text-accent">{artist.genre}</span>
       </div>
 
       <h1 class="mt-4 font-display text-4xl font-extrabold text-ink sm:text-5xl">
@@ -54,12 +54,12 @@ const artistTracks = getTracksByArtist(artist.slug);
     <section class="mt-12">
       <div class="flex items-end justify-between gap-4">
         <div>
-          <p class="font-mono text-xs tracking-widest text-accent uppercase">Discografía en JoJo's</p>
+          <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Discografía en el archivo</p>
           <h2 class="mt-1 font-display text-2xl font-bold text-ink">
-            {artistTracks.length} {artistTracks.length === 1 ? 'referencia' : 'referencias'} en el archivo
+            {artistTracks.length} {artistTracks.length === 1 ? 'canción' : 'canciones'} disponibles
           </h2>
         </div>
-        <a href="/canciones" class="font-mono text-xs text-accent hover:underline">
+        <a href="/canciones" class="text-sm font-semibold text-accent hover:underline">
           Ver todo el catálogo →
         </a>
       </div>
@@ -71,16 +71,16 @@ const artistTracks = getTracksByArtist(artist.slug);
 
     <!-- Other Artists Quick Directory -->
     <section class="mt-16 border-t border-border pt-10">
-      <p class="font-mono text-xs tracking-widest text-ink-muted uppercase">Otros artistas en el archivo</p>
+      <p class="font-mono text-xs font-semibold tracking-wider text-ink-muted uppercase">Otros artistas en el archivo</p>
       <div class="mt-4 flex flex-wrap gap-2">
         {
           artists.map((item) => (
             <a
               href={`/artistas/${item.slug}`}
               class:list={[
-                'rounded-sm border px-3 py-1.5 font-mono text-xs transition-colors',
+                'rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors',
                 item.slug === artist.slug
-                  ? 'border-accent bg-accent text-bg font-semibold'
+                  ? 'border-accent bg-accent text-white font-semibold'
                   : 'border-border bg-surface text-ink-muted hover:border-accent hover:text-ink',
               ]}
             >

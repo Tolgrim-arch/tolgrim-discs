@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "60s",
+    "label": "Años 60",
+    "years": "1960–1969",
+    "vibe": "Psicodelia, nacimiento del rock progresivo y experimentación de estudio.",
+    "summary": "La década en que el rock dejó de ser solo música de baile para convertirse en una forma de arte complejo, con álbumes conceptuales y guitarras revolucionarias."
+  },
+  {
+    "slug": "70s",
+    "label": "Años 70",
+    "years": "1970–1979",
+    "vibe": "Glam rock teatral, hard rock de estadio y la era dorada del vinilo.",
+    "summary": "La década más prolífica del archivo: desde la ópera rock de Queen hasta los riffs fundacionales de Black Sabbath, Pink Floyd, AC/DC y Fleetwood Mac."
+  },
+  {
+    "slug": "80s",
+    "label": "Años 80",
+    "years": "1980–1989",
+    "vibe": "Thrash metal técnico, funk rock y producción de alto impacto.",
+    "summary": "El sonido se vuelve más preciso y ambicioso. Conviven el pulso bailable de Queen con la velocidad del thrash metal de Metallica y el art rock de David Bowie."
+  },
+  {
+    "slug": "90s",
+    "label": "Años 90",
+    "years": "1990–1999",
+    "vibe": "Rock alternativo, funk moderno y despedidas memorables.",
+    "summary": "Una década de reinvención marcada por el auge del rock alternativo de Foo Fighters, el pop vanguardista de Prince y el cierre discográfico de Queen."
+  }
+]

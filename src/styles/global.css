@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  /* 60-30-10 Color System */
-  --color-bg: #0B0A0F;
-  --color-surface: #16141F;
-  --color-surface-elevated: #1E1B2B;
-  --color-border: #2A2638;
-  --color-ink: #F4F1EA;
-  --color-ink-muted: #A9A2B8;
-  --color-accent: #D4AF37;
-  --color-accent-hover: #E5C158;
-  --color-accent-alt: #9D4EDD;
+  /* 60-30-10 Apple Music Editorial System */
+  --color-bg: #FFFFFF;
+  --color-surface: #F5F5F7;
+  --color-surface-elevated: #FFFFFF;
+  --color-border: #E5E5EA;
+  --color-ink: #1D1D1F;
+  --color-ink-muted: #6E6E73;
+  --color-accent: #FA243C;
+  --color-accent-hover: #E01B32;
+  --color-accent-alt: #0071E3;
 
   /* Typography */
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -35,6 +35,6 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
   }
 }

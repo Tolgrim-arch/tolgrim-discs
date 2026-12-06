@@ -1,6 +1,6 @@
 import tracksData from '../data/tracks.json';
 import artistsData from '../data/artists.json';
-import partsData from '../data/parts.json';
+import decadesData from '../data/decades.json';
 
 export interface Track {
   slug: string;
@@ -13,10 +13,6 @@ export interface Track {
   decade: string;
   genre: string;
   duration: string;
-  standName: string;
-  standUser: string;
-  partSlug: string;
-  partName: string;
   characterBio: string;
   mangaCorrelation: string;
   featured: boolean;
@@ -33,20 +29,17 @@ export interface Artist {
   bio: string;
 }
 
-export interface JojoPart {
+export interface Decade {
   slug: string;
-  number: string;
-  title: string;
+  label: string;
   years: string;
-  setting: string;
   vibe: string;
   summary: string;
-  accentColor: string;
 }
 
 export const tracks: Track[] = tracksData as Track[];
 export const artists: Artist[] = artistsData as Artist[];
-export const parts: JojoPart[] = partsData as JojoPart[];
+export const decades: Decade[] = decadesData as Decade[];
 
 export function getTrackBySlug(slug: string): Track | undefined {
   return tracks.find((t) => t.slug === slug);
@@ -56,16 +49,16 @@ export function getArtistBySlug(slug: string): Artist | undefined {
   return artists.find((a) => a.slug === slug);
 }
 
-export function getPartBySlug(slug: string): JojoPart | undefined {
-  return parts.find((p) => p.slug === slug);
+export function getDecadeBySlug(slug: string): Decade | undefined {
+  return decades.find((d) => d.slug === slug);
 }
 
 export function getTracksByArtist(artistSlug: string): Track[] {
   return tracks.filter((t) => t.artistSlug === artistSlug);
 }
 
-export function getTracksByPart(partSlug: string): Track[] {
-  return tracks.filter((t) => t.partSlug === partSlug);
+export function getTracksByDecade(decadeSlug: string): Track[] {
+  return tracks.filter((t) => t.decade === decadeSlug);
 }
 
 export function getRelatedTracks(track: Track, limit = 3): Track[] {
@@ -73,7 +66,7 @@ export function getRelatedTracks(track: Track, limit = 3): Track[] {
     .filter(
       (t) =>
         t.slug !== track.slug &&
-        (t.partSlug === track.partSlug || t.artistSlug === track.artistSlug || t.genre === track.genre)
+        (t.decade === track.decade || t.artistSlug === track.artistSlug || t.genre === track.genre)
     )
     .slice(0, limit);
 }

@@ -1,60 +1,60 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TrackCard from '../../components/TrackCard.astro';
-import { tracks, parts, getUniqueGenres } from '../../lib/archive';
+import { tracks, decades, getUniqueGenres } from '../../lib/archive';
 
 const genres = getUniqueGenres();
 ---
 
 <BaseLayout
   title="Catálogo Musical"
-  description="Explora las 20 canciones del archivo, filtra por género o Parte de JoJo's y descubre cada personaje."
+  description="Explora las 20 canciones del archivo, filtra por década o género musical."
 >
   <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="max-w-2xl">
-      <p class="font-mono text-xs tracking-widest text-accent uppercase">Catálogo Completo</p>
+      <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Catálogo Completo</p>
       <h1 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-5xl">
-        20 Referencias Musicales
+        20 Clásicos Esenciales
       </h1>
       <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-        Busca por canción, banda, Stand o personaje, o filtra por Parte del manga y género musical.
+        Busca por canción, banda o álbum, o filtra por década y género musical.
       </p>
     </div>
 
     <!-- Filter Controls -->
-    <div class="mt-8 grid gap-4 rounded-sm border border-border bg-surface p-4 sm:grid-cols-3">
+    <div class="mt-8 grid gap-4 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-3">
       <div>
-        <label for="search-input" class="block font-mono text-[11px] text-ink-muted uppercase">
+        <label for="search-input" class="block font-mono text-[11px] font-medium text-ink-muted uppercase">
           Buscar
         </label>
         <input
           id="search-input"
           type="search"
-          placeholder="Ej: Killer Queen, Kira, Tusk..."
-          class="mt-1.5 w-full rounded-sm border border-border bg-bg px-3 py-2 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
+          placeholder="Ej: Killer Queen, Metallica, Tusk..."
+          class="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
         />
       </div>
 
       <div>
-        <label for="part-filter" class="block font-mono text-[11px] text-ink-muted uppercase">
-          Parte de JoJo's
+        <label for="decade-filter" class="block font-mono text-[11px] font-medium text-ink-muted uppercase">
+          Década
         </label>
         <select
-          id="part-filter"
-          class="mt-1.5 w-full rounded-sm border border-border bg-bg px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
+          id="decade-filter"
+          class="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none"
         >
-          <option value="all">Todas las partes</option>
-          {parts.map((p) => <option value={p.slug}>{p.number}: {p.title}</option>)}
+          <option value="all">Todas las décadas</option>
+          {decades.map((d) => <option value={d.slug}>{d.label} ({d.years})</option>)}
         </select>
       </div>
 
       <div>
-        <label for="genre-filter" class="block font-mono text-[11px] text-ink-muted uppercase">
+        <label for="genre-filter" class="block font-mono text-[11px] font-medium text-ink-muted uppercase">
           Género Musical
         </label>
         <select
           id="genre-filter"
-          class="mt-1.5 w-full rounded-sm border border-border bg-bg px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
+          class="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none"
         >
           <option value="all">Todos los géneros</option>
           {genres.map((g) => <option value={g}>{g}</option>)}
@@ -65,12 +65,12 @@ const genres = getUniqueGenres();
     <!-- Results Count -->
     <div class="mt-6 flex items-center justify-between text-xs text-ink-muted">
       <p id="results-count" class="font-mono">
-        Mostrando {tracks.length} de {tracks.length} referencias
+        Mostrando {tracks.length} de {tracks.length} canciones
       </p>
       <button
         id="reset-filters-inline"
         type="button"
-        class="hidden font-mono text-accent underline-offset-4 hover:underline"
+        class="hidden font-semibold text-accent hover:underline"
       >
         Limpiar filtros
       </button>
@@ -84,20 +84,20 @@ const genres = getUniqueGenres();
     <!-- Empty State -->
     <div
       id="empty-state"
-      class="mt-10 hidden rounded-sm border border-border bg-surface px-6 py-14 text-center"
+      class="mt-10 hidden rounded-2xl border border-border bg-surface px-6 py-14 text-center"
     >
-      <p class="font-mono text-xs tracking-widest text-accent uppercase">Sin coincidencias</p>
+      <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Sin coincidencias</p>
       <h2 class="mt-2 font-display text-2xl font-bold text-ink">
-        No encontramos referencias con ese filtro
+        No encontramos canciones con ese filtro
       </h2>
       <p class="mx-auto mt-2 max-w-md text-sm text-ink-muted">
-        Prueba con otro término de búsqueda (como Queen, Metallica o Kira) o restablece los filtros
-        para ver las 20 canciones del archivo.
+        Prueba con otro término de búsqueda (como Queen, Pink Floyd o Bowie) o restablece los
+        filtros para ver todo el archivo.
       </p>
       <button
         id="reset-filters-btn"
         type="button"
-        class="mt-6 rounded-sm bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-accent-hover"
+        class="mt-6 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
       >
         Restablecer filtros
       </button>
@@ -107,7 +107,7 @@ const genres = getUniqueGenres();
 
 <script>
   const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
-  const partFilter = document.getElementById('part-filter') as HTMLSelectElement | null;
+  const decadeFilter = document.getElementById('decade-filter') as HTMLSelectElement | null;
   const genreFilter = document.getElementById('genre-filter') as HTMLSelectElement | null;
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-track-card]'));
   const emptyState = document.getElementById('empty-state');
@@ -117,7 +117,7 @@ const genres = getUniqueGenres();
 
   function applyFilters() {
     const query = (searchInput?.value || '').trim().toLowerCase();
-    const part = partFilter?.value || 'all';
+    const decade = decadeFilter?.value || 'all';
     const genre = genreFilter?.value || 'all';
 
     let visible = 0;
@@ -127,35 +127,34 @@ const genres = getUniqueGenres();
         !query ||
         (card.dataset.title || '').includes(query) ||
         (card.dataset.artist || '').includes(query) ||
-        (card.dataset.stand || '').includes(query) ||
-        (card.dataset.user || '').includes(query);
+        (card.dataset.album || '').includes(query);
 
-      const matchesPart = part === 'all' || card.dataset.part === part;
+      const matchesDecade = decade === 'all' || card.dataset.decade === decade;
       const matchesGenre = genre === 'all' || card.dataset.genre === genre;
 
-      const show = matchesQuery && matchesPart && matchesGenre;
+      const show = matchesQuery && matchesDecade && matchesGenre;
       card.classList.toggle('hidden', !show);
       if (show) visible++;
     });
 
     if (resultsCount) {
-      resultsCount.textContent = `Mostrando ${visible} de ${cards.length} referencias`;
+      resultsCount.textContent = `Mostrando ${visible} de ${cards.length} canciones`;
     }
 
-    const hasActiveFilter = Boolean(query) || part !== 'all' || genre !== 'all';
+    const hasActiveFilter = Boolean(query) || decade !== 'all' || genre !== 'all';
     resetInline?.classList.toggle('hidden', !hasActiveFilter);
     emptyState?.classList.toggle('hidden', visible > 0);
   }
 
   function resetAll() {
     if (searchInput) searchInput.value = '';
-    if (partFilter) partFilter.value = 'all';
+    if (decadeFilter) decadeFilter.value = 'all';
     if (genreFilter) genreFilter.value = 'all';
     applyFilters();
   }
 
   searchInput?.addEventListener('input', applyFilters);
-  partFilter?.addEventListener('change', applyFilters);
+  decadeFilter?.addEventListener('change', applyFilters);
   genreFilter?.addEventListener('change', applyFilters);
   resetBtn?.addEventListener('click', resetAll);
   resetInline?.addEventListener('click', resetAll);

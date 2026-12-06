@@ -25,13 +25,13 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     overflow-x: hidden;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.2) #07070A;
+    scrollbar-width: auto;
+    scrollbar-color: var(--color-accent) #07070A;
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 12px;
+    height: 12px;
   }
 
   ::-webkit-scrollbar-track {
@@ -39,13 +39,13 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.18);
+    background: var(--color-accent);
     border-radius: 9999px;
     border: 2px solid #07070A;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-accent);
+    background: var(--color-accent-hover);
   }
 
   body {

@@ -1,0 +1,438 @@
+---
+/*
+ * Adapted from React Bits <PatternWaves /> (JavaScript + CSS, ogl)
+ * Native Astro island with WebGL2 interactive silk waves.
+ */
+---
+
+<div
+  id="pattern-waves-bg"
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 -z-10 h-full w-full overflow-hidden"
+></div>
+
+<script>
+  import { Renderer, Program, Mesh, Triangle, RenderTarget, Texture } from 'ogl';
+
+  const container = document.getElementById('pattern-waves-bg');
+  if (container) {
+    const WAVE_UNIT = 520;
+    const RIPPLE_CELL = 8;
+    const RIPPLE_RATE = 60;
+    const PIXEL_BUDGET = 4.5e6;
+    const INTRO_SECONDS = 2;
+
+    const clamp = (v: number, min: number, max: number) => Math.min(Math.max(v, min), max);
+
+    const passVertex = `#version 300 es
+in vec2 position;
+void main() {
+  gl_Position = vec4(position, 0.0, 1.0);
+}`;
+
+    const fieldFragment = `#version 300 es
+precision highp float;
+precision highp int;
+uniform vec2 uSize;
+uniform float uDpr;
+uniform vec2 uOrigin;
+uniform vec2 uPitch;
+uniform int uWave;
+uniform float uTime;
+uniform float uUnit;
+uniform vec2 uHeading;
+uniform float uAmp;
+uniform float uDepth;
+uniform vec3 uLight;
+uniform float uShine;
+uniform float uContrast;
+uniform float uInk;
+uniform float uOpacity;
+uniform int uFade;
+uniform float uFadeSize;
+uniform float uAppear;
+uniform sampler2D tRipple;
+uniform float uRipple;
+out vec4 fragColor;
+
+const float FOLDS = 5.5;
+
+uvec3 scramble(uvec3 v) {
+  v = v * 1664525u + 1013904223u;
+  v.x += v.y * v.z;
+  v.y += v.z * v.x;
+  v.z += v.x * v.y;
+  v ^= v >> 16u;
+  v.x += v.y * v.z;
+  v.y += v.z * v.x;
+  v.z += v.x * v.y;
+  return v;
+}
+
+vec3 lattice(vec3 corner) {
+  uvec3 h = scramble(uvec3(ivec3(corner) + 4096));
+  return vec3(h & 65535u) / 32767.5 - 1.0;
+}
+
+float gradientNoise(vec3 p) {
+  vec3 i = floor(p);
+  vec3 f = p - i;
+  vec3 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  float n000 = dot(lattice(i), f);
+  float n100 = dot(lattice(i + vec3(1.0, 0.0, 0.0)), f - vec3(1.0, 0.0, 0.0));
+  float n010 = dot(lattice(i + vec3(0.0, 1.0, 0.0)), f - vec3(0.0, 1.0, 0.0));
+  float n110 = dot(lattice(i + vec3(1.0, 1.0, 0.0)), f - vec3(1.0, 1.0, 0.0));
+  float n001 = dot(lattice(i + vec3(0.0, 0.0, 1.0)), f - vec3(0.0, 0.0, 1.0));
+  float n101 = dot(lattice(i + vec3(1.0, 0.0, 1.0)), f - vec3(1.0, 0.0, 1.0));
+  float n011 = dot(lattice(i + vec3(0.0, 1.0, 1.0)), f - vec3(0.0, 1.0, 1.0));
+  float n111 = dot(lattice(i + vec3(1.0, 1.0, 1.0)), f - vec3(1.0, 1.0, 1.0));
+  return mix(
+    mix(mix(n000, n100, u.x), mix(n010, n110, u.x), u.y),
+    mix(mix(n001, n101, u.x), mix(n011, n111, u.x), u.y),
+    u.z
+  );
+}
+
+float surface(vec2 p, float t) {
+  vec2 side = vec2(-uHeading.y, uHeading.x);
+  float u = dot(p, uHeading);
+  float v = dot(p, side);
+  float bend = gradientNoise(vec3(v * 0.85, u * 0.3, t * 0.05)) * 1.7 + 0.4 * sin(v * 1.6 + t * 0.2);
+  float phase = u * FOLDS + bend - t * 0.45;
+  float swell = 0.6 + 0.4 * gradientNoise(vec3(u * 0.55 + 3.0, v * 0.45, t * 0.04));
+  float fold = sin(phase) + 0.32 * sin(2.0 * phase + 1.3);
+  float ripple = 0.16 * sin(u * FOLDS * 2.5 + bend * 1.9 - t * 0.9 + 2.1);
+  return (fold + ripple) * swell;
+}
+
+float heightAt(vec2 css) {
+  float h = surface((css - 0.5 * uSize) / uUnit, uTime) * uAmp;
+  if (uRipple > 0.0) h += texture(tRipple, css / uSize).r * uRipple;
+  return h;
+}
+
+void main() {
+  vec2 cell = floor(gl_FragCoord.xy);
+  vec2 center = uOrigin + (cell + 0.5) * uPitch;
+  vec2 css = center / uDpr;
+  vec2 uv = css / uSize;
+  float e = max(uPitch.y / uDpr, 4.0);
+  float h = heightAt(css);
+  float hx = (heightAt(css + vec2(e, 0.0)) - heightAt(css - vec2(e, 0.0))) / (2.0 * e);
+  float hy = (heightAt(css + vec2(0.0, e)) - heightAt(css - vec2(0.0, e))) / (2.0 * e);
+  vec2 grad = vec2(hx, hy) * uUnit * uDepth * 0.4;
+  vec3 n = normalize(vec3(-grad, 1.0));
+
+  float diffuse = clamp(dot(n, uLight), 0.0, 1.0);
+  vec3 halfway = normalize(uLight + vec3(0.0, 0.0, 1.0));
+  float spec = pow(clamp(dot(n, halfway), 0.0, 1.0), 160.0) * uShine * 1.15;
+  float hollow = 0.7 + 0.3 * clamp(h * 0.5 + 0.5, 0.0, 1.0);
+  float tone = clamp(diffuse * hollow * 0.78 + spec, 0.0, 1.0);
+  tone = clamp((tone - 0.42) * uContrast + 0.42, 0.0, 1.0);
+
+  float level = pow(clamp(1.0 - tone / 0.46, 0.0, 1.0), 2.4) * 0.72;
+  float emphasis = smoothstep(0.55, 0.95, level);
+
+  vec2 c = uv * 2.0 - 1.0;
+  float fade = 1.0 - smoothstep(1.0 - uFadeSize, 1.18, length(c));
+  float reach = length(css - 0.5 * uSize) / max(0.5 * length(uSize), 1.0);
+  float appear = smoothstep(reach - 0.05, reach + 0.3, uAppear * 1.35);
+
+  float alpha = uOpacity * fade * appear * (0.22 + 0.78 * level);
+  float lift = clamp(h * uDepth * 0.42, -0.48, 0.48);
+  fragColor = vec4(level, alpha, emphasis, lift + 0.5);
+}`;
+
+    const rippleFragment = `#version 300 es
+precision highp float;
+uniform sampler2D tState;
+uniform vec2 uTexel;
+uniform vec2 uSize;
+uniform vec2 uFrom;
+uniform vec2 uTo;
+uniform float uRadius;
+uniform float uImpulse;
+uniform float uDamping;
+out vec4 fragColor;
+
+void main() {
+  vec2 uv = gl_FragCoord.xy * uTexel;
+  vec2 state = texture(tState, uv).rg;
+  float left = texture(tState, uv - vec2(uTexel.x, 0.0)).r;
+  float right = texture(tState, uv + vec2(uTexel.x, 0.0)).r;
+  float below = texture(tState, uv - vec2(0.0, uTexel.y)).r;
+  float above = texture(tState, uv + vec2(0.0, uTexel.y)).r;
+  float next = ((left + right + below + above) * 0.5 - state.g) * uDamping;
+  vec2 p = uv * uSize;
+  vec2 segment = uTo - uFrom;
+  float along = clamp(dot(p - uFrom, segment) / max(dot(segment, segment), 1e-4), 0.0, 1.0);
+  float d = length(p - uFrom - segment * along) / uRadius;
+  next -= uImpulse * exp(-d * d * 2.0);
+  fragColor = vec4(next, state.r, 0.0, 1.0);
+}`;
+
+    const markFragment = `#version 300 es
+precision highp float;
+precision highp int;
+uniform sampler2D tField;
+uniform vec2 uOrigin;
+uniform vec2 uPitch;
+uniform vec2 uGrid;
+uniform float uMarkSize;
+uniform vec3 uColor;
+uniform vec3 uAccent;
+out vec4 fragColor;
+
+void main() {
+  vec2 rel = gl_FragCoord.xy - uOrigin;
+  vec4 ink = vec4(0.0);
+  float cx = floor(rel.x / uPitch.x);
+  float row = floor(rel.y / uPitch.y);
+  if (cx >= 0.0 && cx < uGrid.x) {
+    for (int k = -1; k <= 1; k++) {
+      float cy = row + float(k);
+      if (cy < 0.0 || cy >= uGrid.y) continue;
+      vec4 f = texelFetch(tField, ivec2(int(cx), int(cy)), 0);
+      if (f.g < 0.002) continue;
+      vec2 center = (vec2(cx, cy) + 0.5) * uPitch + vec2(0.0, (f.a - 0.5) * uPitch.y);
+      float span = uPitch.y * uMarkSize;
+      float area = max(sqrt(f.r), 0.14);
+      float cov = clamp(0.5 - (length(rel - center) - 0.5 * span * area), 0.0, 1.0);
+      float alpha = cov * f.g;
+      if (alpha > ink.a) ink = vec4(mix(uColor, uAccent, f.b) * alpha, alpha);
+    }
+  }
+  fragColor = ink;
+}`;
+
+    const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: false, depth: false });
+    const gl = renderer.gl;
+
+    if (renderer.isWebgl2) {
+      gl.clearColor(0, 0, 0, 0);
+      const canvas = gl.canvas;
+      canvas.style.display = 'block';
+      canvas.style.width = '100%';
+      canvas.style.height = '100%';
+      container.appendChild(canvas);
+
+      const geometry = new Triangle(gl);
+      const blank = new Texture(gl);
+      const floatTargets = !!gl.getExtension('EXT_color_buffer_float');
+
+      const dispose = (t: RenderTarget) => {
+        gl.deleteFramebuffer(t.buffer);
+        gl.deleteTexture(t.texture.texture);
+      };
+
+      const fieldTargetFor = (w: number, h: number) =>
+        new RenderTarget(gl, { width: w, height: h, depth: false, minFilter: gl.NEAREST, magFilter: gl.NEAREST });
+
+      const rippleTargetFor = (w: number, h: number) =>
+        new RenderTarget(gl, {
+          width: w,
+          height: h,
+          depth: false,
+          type: gl.HALF_FLOAT,
+          format: gl.RGBA,
+          internalFormat: gl.RGBA16F,
+          minFilter: gl.LINEAR,
+          magFilter: gl.LINEAR,
+        });
+
+      let fieldTarget = fieldTargetFor(1, 1);
+      let ripple: { width: number; height: number; read: RenderTarget; write: RenderTarget } | null = null;
+
+      const heading = (20 * Math.PI) / 180;
+      const lightAngle = ((20 + 180) * Math.PI) / 180;
+
+      const fieldUniforms = {
+        uSize: { value: [1, 1] },
+        uDpr: { value: 1 },
+        uOrigin: { value: [0, 0] },
+        uPitch: { value: [1, 1] },
+        uWave: { value: 0 },
+        uTime: { value: 0 },
+        uUnit: { value: WAVE_UNIT },
+        uHeading: { value: [Math.cos(heading), Math.sin(heading)] },
+        uAmp: { value: 0 },
+        uDepth: { value: 0.95 },
+        uLight: { value: [Math.cos(lightAngle) * 0.78, Math.sin(lightAngle) * 0.78, 0.62] },
+        uShine: { value: 0.8 },
+        uContrast: { value: 1.2 },
+        uInk: { value: 1 },
+        uOpacity: { value: 0.34 },
+        uFade: { value: 1 },
+        uFadeSize: { value: 0.45 },
+        uAppear: { value: 0 },
+        tRipple: { value: blank },
+        uRipple: { value: 0 },
+      };
+
+      const fieldMesh = new Mesh(gl, {
+        geometry,
+        program: new Program(gl, { vertex: passVertex, fragment: fieldFragment, uniforms: fieldUniforms, depthTest: false, depthWrite: false }),
+      });
+
+      const rippleUniforms = {
+        tState: { value: blank },
+        uTexel: { value: [1, 1] },
+        uSize: { value: [1, 1] },
+        uFrom: { value: [0, 0] },
+        uTo: { value: [0, 0] },
+        uRadius: { value: 50 },
+        uImpulse: { value: 0 },
+        uDamping: { value: 0.975 },
+      };
+
+      const rippleMesh = new Mesh(gl, {
+        geometry,
+        program: new Program(gl, { vertex: passVertex, fragment: rippleFragment, uniforms: rippleUniforms, depthTest: false, depthWrite: false }),
+      });
+
+      // Soft slate-coral silk tint for Apple Music glassmorphism
+      const markUniforms = {
+        tField: { value: fieldTarget.texture },
+        uOrigin: { value: [0, 0] },
+        uPitch: { value: [1, 1] },
+        uGrid: { value: [1, 1] },
+        uMarkSize: { value: 0.92 },
+        uColor: { value: [0.98, 0.14, 0.24] }, // #FA243C
+        uAccent: { value: [0.35, 0.35, 0.42] },
+      };
+
+      const markMesh = new Mesh(gl, {
+        geometry,
+        program: new Program(gl, { vertex: passVertex, fragment: markFragment, uniforms: markUniforms, depthTest: false, depthWrite: false }),
+      });
+
+      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+      let width = 1;
+      let height = 1;
+      let last = performance.now();
+      let time = 0;
+      let introClock = 0;
+      let rippleUntil = 0;
+      let rippleLive = false;
+      let rippleClock = 0;
+      const pointer = { x: 0, y: 0, inside: false, placed: false, lastX: 0, lastY: 0, burst: 0 };
+
+      const buildRipple = () => {
+        if (!floatTargets) return;
+        const w = clamp(Math.ceil(width / RIPPLE_CELL), 4, 512);
+        const h = clamp(Math.ceil(height / RIPPLE_CELL), 4, 512);
+        if (ripple && ripple.width === w && ripple.height === h) return;
+        if (ripple) {
+          dispose(ripple.read);
+          dispose(ripple.write);
+        }
+        ripple = { width: w, height: h, read: rippleTargetFor(w, h), write: rippleTargetFor(w, h) };
+        rippleLive = false;
+      };
+
+      const applyResize = () => {
+        width = Math.max(1, window.innerWidth);
+        height = Math.max(1, window.innerHeight);
+        renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
+        renderer.setSize(width, height);
+        buildRipple();
+      };
+
+      const stepRipple = (field: NonNullable<typeof ripple>, dt: number) => {
+        rippleClock = Math.min(rippleClock + dt * RIPPLE_RATE, 4);
+        const strength = 0.6;
+        const moved = Math.hypot(pointer.x - pointer.lastX, pointer.y - pointer.lastY);
+        let impulse = (pointer.inside ? Math.min(moved / 14, 1) * 0.35 * strength : 0) + pointer.burst * strength;
+        pointer.burst = 0;
+        rippleUniforms.uTexel.value = [1 / field.width, 1 / field.height];
+        rippleUniforms.uSize.value = [width, height];
+        rippleUniforms.uFrom.value = [pointer.lastX, height - pointer.lastY];
+        rippleUniforms.uTo.value = [pointer.x, height - pointer.y];
+        while (rippleClock >= 1) {
+          rippleClock -= 1;
+          rippleUniforms.tState.value = field.read.texture;
+          rippleUniforms.uImpulse.value = impulse;
+          renderer.render({ scene: rippleMesh, target: field.write, clear: false });
+          const next = field.read;
+          field.read = field.write;
+          field.write = next;
+          impulse = 0;
+        }
+        pointer.lastX = pointer.x;
+        pointer.lastY = pointer.y;
+      };
+
+      const frame = (now: number) => {
+        const dt = Math.min(0.05, Math.max(1 / 240, (now - last) / 1000));
+        last = now;
+        if (!reducedMotion) time += dt * 0.35;
+        introClock = reducedMotion ? 1 : Math.min(1, introClock + dt / INTRO_SECONDS);
+        const appear = 1 - Math.pow(1 - clamp(introClock / 0.75, 0, 1), 3);
+        const rise = clamp((introClock - 0.1) / 0.9, 0, 1);
+        const amp = rise * rise * (3 - 2 * rise);
+
+        const rippling = !reducedMotion && !!ripple;
+        if (rippling && pointer.inside && !pointer.placed) {
+          pointer.lastX = pointer.x;
+          pointer.lastY = pointer.y;
+          pointer.placed = true;
+        }
+        if (rippling && (pointer.inside || pointer.burst > 0)) rippleUntil = now + 5000;
+        if (rippling && now < rippleUntil && ripple) {
+          stepRipple(ripple, dt);
+          rippleLive = true;
+        } else {
+          rippleLive = false;
+        }
+
+        const canvasW = gl.canvas.width;
+        const canvasH = gl.canvas.height;
+        const dpr = canvasW / width;
+        const pitchY = Math.max(4, Math.round(10 * dpr));
+        const pitchX = pitchY;
+        const cols = Math.min(4096, Math.ceil(canvasW / pitchX) + 1);
+        const rows = Math.min(4096, Math.ceil(canvasH / pitchY) + 2);
+        const origin = [Math.floor((canvasW - cols * pitchX) / 2), Math.floor((canvasH - rows * pitchY) / 2)];
+        if (fieldTarget.width !== cols || fieldTarget.height !== rows) {
+          dispose(fieldTarget);
+          fieldTarget = fieldTargetFor(cols, rows);
+          markUniforms.tField.value = fieldTarget.texture;
+        }
+
+        fieldUniforms.uSize.value = [width, height];
+        fieldUniforms.uDpr.value = dpr;
+        fieldUniforms.uOrigin.value = origin;
+        fieldUniforms.uPitch.value = [pitchX, pitchY];
+        fieldUniforms.uTime.value = time;
+        fieldUniforms.uAmp.value = amp;
+        fieldUniforms.uAppear.value = appear;
+        fieldUniforms.tRipple.value = ripple && rippleLive ? ripple.read.texture : blank;
+        fieldUniforms.uRipple.value = rippleLive ? 0.32 : 0;
+        renderer.render({ scene: fieldMesh, target: fieldTarget });
+
+        markUniforms.uOrigin.value = origin;
+        markUniforms.uPitch.value = [pitchX, pitchY];
+        markUniforms.uGrid.value = [cols, rows];
+        renderer.render({ scene: markMesh });
+
+        requestAnimationFrame(frame);
+      };
+
+      window.addEventListener('pointermove', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.inside = true;
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.burst = 1.2;
+      }, { passive: true });
+
+      window.addEventListener('resize', applyResize);
+      applyResize();
+      requestAnimationFrame(frame);
+    }
+  }
+</script>

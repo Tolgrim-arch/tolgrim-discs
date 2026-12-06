@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
 import Footer from '../components/Footer.astro';
 import PlayerBar from '../components/PlayerBar.astro';
+import PatternWavesBg from '../components/PatternWavesBg.astro';
 
 interface Props {
   title: string;
@@ -30,7 +31,8 @@ const {
     />
     <title>{title} — TOLGRIM DISCS</title>
   </head>
-  <body class="bg-bg text-ink min-h-screen selection:bg-accent selection:text-white">
+  <body class="bg-transparent text-ink min-h-screen selection:bg-accent selection:text-white">
+    <PatternWavesBg />
     <Sidebar />
     <div class="flex min-h-screen flex-col pb-24 lg:pl-64">
       <main class="flex-1">

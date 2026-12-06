@@ -52,17 +52,11 @@ const [itunesA, itunesB] = await Promise.all([
     <!-- Editorial Feature Banners (Apple Music Style) -->
     <section class="mt-6 grid gap-5 md:grid-cols-2">
       <!-- Banner 1 -->
-      <article class="group relative overflow-hidden rounded-2xl border border-border bg-[#121216] text-white shadow-md">
-        {
-          itunesA.artworkUrl && (
-            <img
-              src={itunesA.artworkUrl}
-              alt=""
-              aria-hidden="true"
-              class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl transition-transform duration-500 group-hover:scale-125"
-            />
-          )
-        }
+      <article class="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#0E0E16]/75 text-white shadow-xl backdrop-blur-2xl transition-colors hover:border-indigo-400/40">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-indigo-500/15 blur-3xl"
+        ></div>
         <div class="relative flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-end">
           <div class="max-w-sm">
             <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
@@ -107,17 +101,11 @@ const [itunesA, itunesB] = await Promise.all([
       </article>
 
       <!-- Banner 2 -->
-      <article class="group relative overflow-hidden rounded-2xl border border-border bg-[#121216] text-white shadow-md">
-        {
-          itunesB.artworkUrl && (
-            <img
-              src={itunesB.artworkUrl}
-              alt=""
-              aria-hidden="true"
-              class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl transition-transform duration-500 group-hover:scale-125"
-            />
-          )
-        }
+      <article class="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#0E0E16]/75 text-white shadow-xl backdrop-blur-2xl transition-colors hover:border-purple-400/40">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-purple-500/15 blur-3xl"
+        ></div>
         <div class="relative flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-end">
           <div class="max-w-sm">
             <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">

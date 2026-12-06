@@ -1,0 +1,146 @@
+---
+/*
+ * From Uiverse.io by TheAbieza - https://uiverse.io/TheAbieza/nasty-vampirebat-71
+ * MIT License, Copyright (c) TheAbieza
+ */
+interface Props {
+  id?: string;
+}
+
+const { id = 'turntable-spinner' } = Astro.props;
+---
+
+<div id={id} class="uiv-turntable-wrap" data-playing="false" aria-hidden="true">
+  <div class="uiv-container">
+    <div class="uiv-plate">
+      <div class="uiv-black">
+        <div class="uiv-border">
+          <div class="uiv-white">
+            <div class="uiv-center"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="uiv-player">
+      <div class="uiv-rect"></div>
+      <div class="uiv-circ"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .uiv-turntable-wrap {
+    width: 44px;
+    height: 44px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  .uiv-container {
+    width: 175px;
+    height: 175px;
+    background-color: #ABC4AA;
+    border-radius: 10px;
+    position: relative;
+    box-shadow: 5px 5px 0 0 #675D50;
+    transform: scale(0.25);
+    transform-origin: top left;
+  }
+
+  .uiv-plate {
+    width: fit-content;
+  }
+
+  .uiv-plate .uiv-black,
+  .uiv-plate .uiv-white,
+  .uiv-plate .uiv-center,
+  .uiv-plate .uiv-border {
+    border-radius: 100%;
+  }
+
+  .uiv-container,
+  .uiv-plate .uiv-black,
+  .uiv-plate .uiv-white,
+  .uiv-plate .uiv-border {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .uiv-plate .uiv-black {
+    width: 150px;
+    height: 150px;
+    background-color: #675D50;
+    animation: uiv-rotation 2s infinite linear;
+    animation-play-state: paused;
+  }
+
+  .uiv-turntable-wrap[data-playing='true'] .uiv-plate .uiv-black {
+    animation-play-state: running;
+  }
+
+  @keyframes uiv-rotation {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(359deg);
+    }
+  }
+
+  .uiv-plate .uiv-white {
+    width: 70px;
+    height: 70px;
+    background-color: #F3DEBA;
+  }
+
+  .uiv-plate .uiv-center {
+    width: 20px;
+    height: 20px;
+    background-color: #675D50;
+  }
+
+  .uiv-plate .uiv-border {
+    width: 111px;
+    height: 111px;
+    border-top: 3px solid #F3DEBA;
+    border-bottom: 3px solid #F3DEBA;
+    border-left: 3px solid #675D50;
+    border-right: 3px solid #675D50;
+  }
+
+  .uiv-player {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: fit-content;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    margin-bottom: 8px;
+    margin-right: 8px;
+    rotate: -45deg;
+  }
+
+  .uiv-player .uiv-circ {
+    width: 25px;
+    height: 25px;
+    background-color: #F3DEBA;
+    border-radius: 100%;
+    z-index: 1;
+  }
+
+  .uiv-player .uiv-rect {
+    width: 10px;
+    height: 55px;
+    background-color: #F3DEBA;
+    position: absolute;
+    bottom: 0;
+    margin-bottom: 5px;
+  }
+</style>

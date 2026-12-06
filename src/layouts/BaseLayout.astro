@@ -5,6 +5,7 @@ import Sidebar from '../components/Sidebar.astro';
 import Footer from '../components/Footer.astro';
 import PlayerBar from '../components/PlayerBar.astro';
 import HoloMosaicBg from '../components/HoloMosaicBg.astro';
+import AudioBarsLoader from '../components/AudioBarsLoader.astro';
 
 interface Props {
   title: string;
@@ -47,5 +48,41 @@ const {
     <div transition:persist="player-bar">
       <PlayerBar />
     </div>
+
+    <!-- Page Transition Loading Indicator -->
+    <div
+      id="page-loader"
+      transition:persist="page-loader"
+      class="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center bg-[#07070A]/45 opacity-0 backdrop-blur-sm transition-opacity duration-200"
+    >
+      <div class="flex flex-col items-center gap-3 rounded-2xl border border-white/15 bg-[#121218]/90 px-6 py-5 shadow-2xl backdrop-blur-2xl">
+        <AudioBarsLoader id="global-page-loader-bars" />
+        <span class="font-mono text-[10px] tracking-widest text-white/70 uppercase">Cargando...</span>
+      </div>
+    </div>
+
+    <script>
+      const loader = document.getElementById('page-loader');
+      const bars = document.getElementById('global-page-loader-bars');
+
+      document.addEventListener('astro:before-preparation', () => {
+        if (loader) {
+          loader.classList.remove('opacity-0', 'pointer-events-none');
+          loader.classList.add('opacity-100');
+        }
+        if (bars) bars.dataset.active = 'true';
+      });
+
+      const hideLoader = () => {
+        if (loader) {
+          loader.classList.add('opacity-0', 'pointer-events-none');
+          loader.classList.remove('opacity-100');
+        }
+        if (bars) bars.dataset.active = 'false';
+      };
+
+      document.addEventListener('astro:after-swap', hideLoader);
+      document.addEventListener('astro:page-load', hideLoader);
+    </script>
   </body>
 </html>

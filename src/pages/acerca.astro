@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { tracks, artists } from '../lib/archive';
 ---
 
 <BaseLayout
@@ -15,7 +16,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
       <div class="mt-8 space-y-6 text-base leading-relaxed text-ink-muted">
         <p>
-          <strong class="text-ink">TOLGRIM DISCS</strong> reúne 80 canciones de mi gusto personal,
+          <strong class="text-ink">TOLGRIM DISCS</strong> reúne {tracks.length} canciones de mi gusto personal,
           desde Queen, AC/DC, Pink Floyd y The Smiths hasta Michael Jackson, Nirvana, Radiohead,
           Arctic Monkeys, Gorillaz y Tame Impala.
         </p>
@@ -33,13 +34,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           href="/tolgrim-discs/canciones"
           class="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
         >
-          Ir al catálogo completo (80)
+          Ir al catálogo completo ({tracks.length})
         </a>
         <a
           href="/tolgrim-discs/artistas"
           class="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-ink backdrop-blur-md transition-colors hover:border-indigo-400/50 hover:bg-white/10"
         >
-          Explorar los 45 artistas
+          Explorar los {artists.length} artistas
         </a>
       </div>
     </div>

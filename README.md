@@ -1,56 +1,59 @@
-# TOLGRIM DISCS — Archivo Musical Personal
+<div align="center">
+  <img src="public/favicon.svg" width="70" alt="">
+  <h1>Tolgrim Discs</h1>
+  <p><strong>Un archivo musical personal para descubrir, explorar y escuchar.</strong></p>
+  <p>
+    <a href="https://tolgrim-arch.github.io/tolgrim-discs/"><strong>Explorar la demo →</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://tolgrim-arch.github.io/tolgrim-discs/canciones/">Ver el catálogo</a>
+  </p>
+</div>
 
-<p align="center">
-  <a href="https://tolgrim-arch.github.io/tolgrim-discs/" target="_blank">
-    <img src="https://img.shields.io/badge/%E2%96%B6%20ABRIR%20P%C3%81GINA%20EN%20VIVO-TOLGRIM%20DISCS-4F46E5?style=for-the-badge&logo=githubpages&logoColor=white" alt="Abrir TOLGRIM DISCS en GitHub Pages" height="48" />
-  </a>
-</p>
+![Vista de Explorar en Tolgrim Discs, con navegación lateral, portadas y reproductor flotante](docs/screenshots/explorar-desktop.jpg)
 
-WebApp musical estilo Apple Music construida con **Astro** y **Tailwind CSS v4**, que reúne **80 canciones** de **45 artistas** de mi colección personal (Queen, Tyler, The Creator, Eminem, Mother Mother, Elton John, Led Zeppelin, Radiohead, Tame Impala, Pink Floyd, King Crimson y más) con portadas oficiales en alta resolución (`600×600`) y **reproductor de adelantos de audio de 30 segundos** en vivo mediante la **iTunes Search API**.
+Tolgrim Discs reúne **105 canciones de 58 artistas** en una colección navegable por artista, género, país de origen y década. La vista de inicio renueva la selección al entrar o pulsar **Mezclar**. El reproductor flotante permite seguir escuchando un adelanto mientras se navega entre el catálogo y las fichas.
 
----
+## Diseño e implementación
 
-## Evolución del Diseño
+| Decisión | Cómo se traduce en la aplicación |
+| :--- | :--- |
+| **Descubrimiento y búsqueda** | Explorar genera selecciones sin duplicados. El catálogo ofrece búsqueda y filtros por género y década, con un estado vacío y una opción para restablecer los filtros. |
+| **Reproducción continua al navegar** | La barra global conserva su estado entre vistas con `transition:persist` de Astro. Ofrece controles de reproducción, progreso, volumen y salto entre pistas. |
+| **Identidad visual** | Una paleta oscura con acento índigo da protagonismo a las portadas. La interfaz combina tarjetas editoriales, un reproductor inspirado en un tocadiscos y un mosaico WebGL2. |
 
-### v3 — Explorar Aleatorio, Recomendados & 80 Canciones
-Nueva vista **Explorar** con aleatoriedad real en cada carga (Fisher-Yates sin duplicados), sección **Recomendados para ti**, botón **Mezclar** al instante y catálogo ampliado a **80 canciones** y **45 artistas**, además de vistas por **Géneros**, **Origen** y página **404**.
+<details>
+<summary>Ver la evolución de la interfaz</summary>
 
-![TOLGRIM DISCS v3 — Explorar Aleatorio & Recomendados](./docs/screenshots/v3-explorar-aleatorio.jpg)
+| Primera versión | Rediseño oscuro | Vista Explorar |
+| :---: | :---: | :---: |
+| ![Primera versión de Explorar](docs/screenshots/v1-explorar.jpg) | ![Rediseño oscuro con reproductor flotante](docs/screenshots/v2-dark-glass.jpg) | ![Explorar con selecciones aleatorias](docs/screenshots/v3-explorar-aleatorio.jpg) |
 
-### v2 — Modo Oscuro, Glassmorphism & HoloMosaic WebGL2
-Rediseño completo a modo oscuro 60-30-10 con acento índigo eléctrico (`#4F46E5`), cápsula de reproducción flotante con tocadiscos interactivo y fondo `HoloMosaic` perlado.
+</details>
 
-![TOLGRIM DISCS v2 — Modo Oscuro & Glassmorphism](./docs/screenshots/v2-dark-glass.jpg)
+## Arquitectura
 
-### v1 — Vista Explorar & Reproductor Persistente
-Interfaz estilo Apple Music con banners editoriales difuminados, portadas reales vía iTunes Search API y barra de reproducción funcional de 30 segundos.
+La aplicación usa **Astro 5, TypeScript y Tailwind CSS 4**. El catálogo curado vive en JSON y Astro genera las páginas estáticas a partir de esos datos. Durante la compilación, la integración con **iTunes Search API** busca portadas y adelantos por título y artista, con **Deezer** como alternativa cuando corresponde. El navegador reproduce los adelantos disponibles de unos 30 segundos. La disponibilidad depende de los proveedores.
 
-![TOLGRIM DISCS v1 — Vista Explorar](./docs/screenshots/v1-explorar.jpg)
+| Componente | Código |
+| :--- | :--- |
+| Catálogo y relaciones entre canciones, artistas y décadas | [`src/data`](src/data) · [`archive.ts`](src/lib/archive.ts) |
+| Búsqueda de portadas, selección de coincidencias y caché | [`itunes.ts`](src/lib/itunes.ts) |
+| Estructura de navegación y reproductor global | [`BaseLayout.astro`](src/layouts/BaseLayout.astro) · [`PlayerBar.astro`](src/components/PlayerBar.astro) |
+| Fondo WebGL2 y estilos compartidos | [`HoloMosaicBg.astro`](src/components/HoloMosaicBg.astro) · [`global.css`](src/styles/global.css) |
 
----
+GitHub Actions compila el sitio al actualizar `main` y lo publica en [GitHub Pages](https://tolgrim-arch.github.io/tolgrim-discs/). La arquitectura combina generación estática, APIs externas y reproducción en el cliente.
 
-## Stack Tecnológico
-- **Framework:** [Astro](https://astro.build/) (AppShell con sidebar fija, componentes modulares, rutas estáticas y dinámicas).
-- **Estilos:** [Tailwind CSS v4](https://tailwindcss.com/) con `@tailwindcss/vite`, `@import "tailwindcss";` y tokens **60-30-10** en `@theme`.
-- **Datos:** API externa (**iTunes Search API**) + JSON estructurado local (`src/data/tracks.json`, `src/data/artists.json`, `src/data/decades.json`).
+## Desarrollo local
 
----
-
-## Arquitectura y Rutas (6 páginas, 4 vistas dinámicas)
-- `/` — Vista **Explorar** con banners editoriales, selección esencial, tracklist interactivo de Queen y décadas.
-- `/canciones` — Catálogo completo de 43 canciones con búsqueda, filtros por década/género y **estado vacío**.
-- `/canciones/[slug]` — Ficha de canción estilo página de álbum con botón de reproducción conectado al reproductor global.
-- `/artistas/[slug]` — Perfil de banda/artista (24 artistas) con discografía reproducible en formato *tracklist*.
-- `/decadas/[decada]` — Exploración cronológica (`60s`, `70s`, `80s`, `90s`, `00s`, `10s`).
-- `/acerca` — Curaduría personal y arquitectura técnica.
-
----
-
-## Instalación y Uso Local
 ```bash
 git clone https://github.com/Tolgrim-arch/tolgrim-discs.git
 cd tolgrim-discs
-npm install
+npm ci
 npm run dev
-npm run build
 ```
+
+Abre la URL que indica Astro con la ruta base `/tolgrim-discs/`. Usa `npm run build` para generar la versión estática y `npm run preview` para probarla. Las consultas de portadas y adelantos requieren acceso a Internet.
+
+---
+
+Diseño, desarrollo y curaduría por [Damian (Tolgrim)](https://github.com/Tolgrim-arch).

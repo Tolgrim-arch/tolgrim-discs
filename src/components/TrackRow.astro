@@ -1,0 +1,64 @@
+---
+import type { Track } from '../lib/archive';
+import { fetchItunesTrack } from '../lib/itunes';
+
+interface Props {
+  track: Track;
+  index: number;
+}
+
+const { track, index } = Astro.props;
+const itunes = await fetchItunesTrack(track.title, track.artistName);
+---
+
+<div class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface sm:gap-4">
+  <span class="w-5 shrink-0 text-center font-mono text-xs text-ink-muted">
+    {String(index + 1).padStart(2, '0')}
+  </span>
+
+  <button
+    type="button"
+    data-play-track
+    data-title={track.title}
+    data-artist={track.artistName}
+    data-cover={itunes.artworkUrl}
+    data-preview={itunes.previewUrl || ''}
+    data-slug={track.slug}
+    aria-label={`Reproducir ${track.title}`}
+    class="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-border bg-surface"
+  >
+    {
+      itunes.artworkUrl && (
+        <img
+          src={itunes.artworkUrl}
+          alt={track.album}
+          loading="lazy"
+          class="h-full w-full object-cover"
+        />
+      )
+    }
+    <span class="absolute inset-0 flex items-center justify-center bg-black/45 text-white opacity-0 transition-opacity group-hover:opacity-100">
+      <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5.14v14l11-7-11-7z" />
+      </svg>
+    </span>
+  </button>
+
+  <div class="min-w-0 flex-1">
+    <a
+      href={`/canciones/${track.slug}`}
+      class="block truncate text-sm font-semibold text-ink transition-colors hover:text-accent"
+    >
+      {track.title}
+    </a>
+    <p class="truncate text-xs text-ink-muted">
+      {track.album} · {track.year}
+    </p>
+  </div>
+
+  <span class="hidden rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-muted sm:inline-block">
+    {track.genre}
+  </span>
+
+  <span class="shrink-0 font-mono text-xs text-ink-muted">{track.duration}</span>
+</div>

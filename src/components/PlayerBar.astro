@@ -1,0 +1,168 @@
+---
+---
+
+<div
+  id="player-bar"
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-bg/90 px-4 py-3 backdrop-blur-xl lg:left-64"
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+    <!-- Active Track Info -->
+    <div class="flex min-w-0 flex-1 items-center gap-3">
+      <div
+        id="player-cover-wrap"
+        class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-surface text-ink-muted"
+      >
+        <img id="player-cover" src="" alt="" class="hidden h-full w-full object-cover" />
+        <svg id="player-placeholder-icon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+        </svg>
+      </div>
+      <div class="min-w-0">
+        <a id="player-title" href="/canciones" class="block truncate text-sm font-bold text-ink hover:text-accent">
+          Listo para escuchar
+        </a>
+        <p id="player-artist" class="truncate text-xs text-ink-muted">
+          Haz clic en Play en cualquier canción (adelanto 30s)
+        </p>
+      </div>
+    </div>
+
+    <!-- Controls + Progress -->
+    <div class="flex items-center gap-3 sm:gap-4">
+      <button
+        id="player-toggle"
+        type="button"
+        disabled
+        aria-label="Reproducir o pausar"
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-white shadow-sm transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <svg id="player-icon-play" class="ml-0.5 h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5.14v14l11-7-11-7z" />
+        </svg>
+        <svg id="player-icon-pause" class="hidden h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+        </svg>
+      </button>
+
+      <div class="hidden w-48 items-center gap-2 sm:flex md:w-64">
+        <span id="player-current" class="w-8 text-right font-mono text-[10px] text-ink-muted">0:00</span>
+        <input
+          id="player-seek"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          aria-label="Progreso de reproducción"
+          class="h-1.5 w-full cursor-pointer accent-accent"
+        />
+        <span id="player-duration" class="w-8 font-mono text-[10px] text-ink-muted">0:30</span>
+      </div>
+    </div>
+  </div>
+  <audio id="global-audio" preload="none"></audio>
+</div>
+
+<script>
+  const audio = document.getElementById('global-audio') as HTMLAudioElement | null;
+  const toggleBtn = document.getElementById('player-toggle') as HTMLButtonElement | null;
+  const iconPlay = document.getElementById('player-icon-play');
+  const iconPause = document.getElementById('player-icon-pause');
+  const titleEl = document.getElementById('player-title') as HTMLAnchorElement | null;
+  const artistEl = document.getElementById('player-artist');
+  const coverEl = document.getElementById('player-cover') as HTMLImageElement | null;
+  const placeholderIcon = document.getElementById('player-placeholder-icon');
+  const seekEl = document.getElementById('player-seek') as HTMLInputElement | null;
+  const currentEl = document.getElementById('player-current');
+  const durationEl = document.getElementById('player-duration');
+
+  function formatTime(sec: number) {
+    if (!Number.isFinite(sec)) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  }
+
+  function syncIcons(isPlaying: boolean) {
+    iconPlay?.classList.toggle('hidden', isPlaying);
+    iconPause?.classList.toggle('hidden', !isPlaying);
+  }
+
+  function playTrack(detail: {
+    title: string;
+    artist: string;
+    cover: string;
+    previewUrl: string;
+    slug: string;
+  }) {
+    if (!audio) return;
+
+    if (titleEl) {
+      titleEl.textContent = detail.title;
+      titleEl.href = `/canciones/${detail.slug}`;
+    }
+    if (artistEl) {
+      artistEl.textContent = detail.previewUrl
+        ? detail.artist
+        : `${detail.artist} · Adelanto no disponible`;
+    }
+    if (coverEl && detail.cover) {
+      coverEl.src = detail.cover;
+      coverEl.alt = detail.title;
+      coverEl.classList.remove('hidden');
+      placeholderIcon?.classList.add('hidden');
+    }
+
+    if (!detail.previewUrl) {
+      audio.pause();
+      if (toggleBtn) toggleBtn.disabled = true;
+      syncIcons(false);
+      return;
+    }
+
+    if (toggleBtn) toggleBtn.disabled = false;
+    if (audio.src !== detail.previewUrl) {
+      audio.src = detail.previewUrl;
+    }
+    audio.play().then(() => syncIcons(true)).catch(() => syncIcons(false));
+  }
+
+  // Global listener for any play button on the page
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-play-track]');
+    if (!target) return;
+    e.preventDefault();
+    e.stopPropagation();
+    playTrack({
+      title: target.dataset.title || '',
+      artist: target.dataset.artist || '',
+      cover: target.dataset.cover || '',
+      previewUrl: target.dataset.preview || '',
+      slug: target.dataset.slug || '',
+    });
+  });
+
+  toggleBtn?.addEventListener('click', () => {
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().then(() => syncIcons(true)).catch(() => {});
+    } else {
+      audio.pause();
+      syncIcons(false);
+    }
+  });
+
+  audio?.addEventListener('timeupdate', () => {
+    if (!audio.duration) return;
+    const pct = (audio.currentTime / audio.duration) * 100;
+    if (seekEl) seekEl.value = String(pct);
+    if (currentEl) currentEl.textContent = formatTime(audio.currentTime);
+    if (durationEl) durationEl.textContent = formatTime(audio.duration);
+  });
+
+  audio?.addEventListener('ended', () => syncIcons(false));
+
+  seekEl?.addEventListener('input', () => {
+    if (!audio || !audio.duration) return;
+    audio.currentTime = (Number(seekEl.value) / 100) * audio.duration;
+  });
+</script>

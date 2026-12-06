@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
-import Header from '../components/Header.astro';
+import Sidebar from '../components/Sidebar.astro';
 import Footer from '../components/Footer.astro';
+import PlayerBar from '../components/PlayerBar.astro';
 
 interface Props {
   title: string;
@@ -10,7 +11,7 @@ interface Props {
 
 const {
   title,
-  description = "Archivo editorial de las referencias musicales detrás de los personajes y Stands de JoJo's Bizarre Adventure.",
+  description = 'RESONANCE — Archivo editorial de rock clásico, progresivo y metal con portadas y adelantos de audio vía iTunes API.',
 } = Astro.props;
 ---
 
@@ -24,16 +25,19 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <title>{title} — BIZARRE ARCHIVE</title>
+    <title>{title} — RESONANCE</title>
   </head>
-  <body class="bg-bg text-ink flex min-h-screen flex-col selection:bg-accent selection:text-bg">
-    <Header />
-    <main class="flex-1">
-      <slot />
-    </main>
-    <Footer />
+  <body class="bg-bg text-ink min-h-screen selection:bg-accent selection:text-white">
+    <Sidebar />
+    <div class="flex min-h-screen flex-col pb-24 lg:pl-64">
+      <main class="flex-1">
+        <slot />
+      </main>
+      <Footer />
+    </div>
+    <PlayerBar />
   </body>
 </html>

@@ -1,178 +1,219 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrackCard from '../components/TrackCard.astro';
-import AlbumCover from '../components/AlbumCover.astro';
-import { tracks, artists, decades, getTracksByArtist } from '../lib/archive';
+import TrackRow from '../components/TrackRow.astro';
+import { tracks, decades, getTracksByArtist } from '../lib/archive';
+import { fetchItunesTrack } from '../lib/itunes';
 
 const featuredTracks = tracks.filter((t) => t.featured).slice(0, 6);
 const queenTracks = getTracksByArtist('queen');
+
+const spotlightA = tracks[0]; // Killer Queen
+const spotlightB = tracks[5]; // In the Court of the Crimson King
+const [itunesA, itunesB] = await Promise.all([
+  fetchItunesTrack(spotlightA.title, spotlightA.artistName),
+  fetchItunesTrack(spotlightB.title, spotlightB.artistName),
+]);
 ---
 
 <BaseLayout
-  title="Inicio"
-  description="Archivo editorial de 20 canciones esenciales de rock clásico, progresivo y metal con portadas y previews de audio."
+  title="Explorar"
+  description="Explora 20 álbumes y canciones esenciales del rock clásico, progresivo y metal con adelantos de audio reales."
 >
-  <!-- Editorial Hero -->
-  <section class="border-b border-border bg-bg">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-      <div class="grid items-center gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <span class="inline-flex items-center rounded-full bg-accent/10 px-3 py-1 font-mono text-xs font-medium text-accent">
-            Archivo Editorial · 20 Clásicos
-          </span>
-          <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.08] text-ink sm:text-6xl">
-            El sonido que definió cuatro décadas de rock.
-          </h1>
-          <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            Explora una curaduría de 20 piezas esenciales de Queen, King Crimson, Metallica,
-            Pink Floyd, Fleetwood Mac y más, con portadas reales y adelantos de audio vía iTunes API.
-          </p>
-
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a
-              href="/canciones"
-              class="inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-hover"
-            >
-              Explorar catálogo (20)
-            </a>
-            <a
-              href="/artistas/queen"
-              class="inline-flex items-center justify-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/30"
-            >
-              Especial Queen
-            </a>
-          </div>
-        </div>
-
-        <!-- Hero Mosaic of Real Covers -->
-        <div class="grid grid-cols-2 gap-3 lg:col-span-5">
-          {
-            featuredTracks.slice(0, 4).map((track) => (
-              <a href={`/canciones/${track.slug}`} class="group block">
-                <AlbumCover track={track} />
-              </a>
-            ))
-          }
-        </div>
-      </div>
-
-      <!-- Archive Stats -->
-      <div class="mt-14 grid grid-cols-2 gap-6 border-t border-border pt-8 sm:grid-cols-4">
-        <div>
-          <p class="font-display text-3xl font-bold text-accent">{tracks.length}</p>
-          <p class="mt-1 text-xs font-medium text-ink-muted">Canciones curadas</p>
-        </div>
-        <div>
-          <p class="font-display text-3xl font-bold text-ink">{artists.length}</p>
-          <p class="mt-1 text-xs font-medium text-ink-muted">Bandas y artistas</p>
-        </div>
-        <div>
-          <p class="font-display text-3xl font-bold text-ink">{decades.length}</p>
-          <p class="mt-1 text-xs font-medium text-ink-muted">Décadas cubiertas</p>
-        </div>
-        <div>
-          <p class="font-display text-3xl font-bold text-ink">30s</p>
-          <p class="mt-1 text-xs font-medium text-ink-muted">Preview de audio en vivo</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Tracks -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Page Header (Apple Music Browse Style) -->
+    <div class="flex items-end justify-between border-b border-border pb-4">
       <div>
-        <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Selección Curatorial</p>
-        <h2 class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
-          Imprescindibles del archivo
-        </h2>
+        <h1 class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          Explorar
+        </h1>
+        <p class="mt-1 text-sm text-ink-muted">
+          Curaduría editorial · Haz clic en Play en cualquier tema para escucharlo al instante
+        </p>
       </div>
-      <a
-        href="/canciones"
-        class="text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
-      >
+      <a href="/canciones" class="hidden text-sm font-semibold text-accent hover:underline sm:inline">
         Ver las 20 canciones →
       </a>
     </div>
 
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {featuredTracks.map((track) => <TrackCard track={track} />)}
-    </div>
-  </section>
-
-  <!-- Queen Spotlight -->
-  <section class="border-y border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div class="grid items-center gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          <span class="inline-block rounded-full bg-accent/10 px-3 py-1 font-mono text-xs font-medium text-accent">
-            Dossier Especial
-          </span>
-          <h2 class="mt-4 font-display text-3xl font-bold text-ink sm:text-4xl">
-            Queen: teatralidad, ópera rock y precisión de estudio
-          </h2>
-          <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
-            Desde la sofisticación glam de <strong class="text-ink">Killer Queen</strong> hasta la
-            ambición sinfónica de <strong class="text-ink">Bohemian Rhapsody</strong> y el pulso funk
-            de <strong class="text-ink">Another One Bites the Dust</strong>, Queen domina cuatro
-            décadas de historia musical.
-          </p>
-          <a
-            href="/artistas/queen"
-            class="mt-6 inline-flex items-center rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
-          >
-            Abrir dossier de Queen ({queenTracks.length} temas)
-          </a>
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-          {
-            queenTracks.map((track) => (
-              <a
-                href={`/canciones/${track.slug}`}
-                class="group flex items-center gap-4 rounded-2xl border border-border bg-bg p-3.5 transition-all hover:shadow-md"
+    <!-- Editorial Feature Banners (Apple Music Style) -->
+    <section class="mt-6 grid gap-5 md:grid-cols-2">
+      <!-- Banner 1 -->
+      <article class="group relative overflow-hidden rounded-2xl border border-border bg-[#121216] text-white shadow-md">
+        {
+          itunesA.artworkUrl && (
+            <img
+              src={itunesA.artworkUrl}
+              alt=""
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl transition-transform duration-500 group-hover:scale-125"
+            />
+          )
+        }
+        <div class="relative flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-end">
+          <div class="max-w-sm">
+            <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+              Especial Editorial · {spotlightA.year}
+            </span>
+            <h2 class="mt-1 font-display text-2xl font-extrabold leading-tight text-white">
+              {spotlightA.title}
+            </h2>
+            <p class="mt-1 text-sm text-white/75">{spotlightA.artistName} — {spotlightA.album}</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                data-play-track
+                data-title={spotlightA.title}
+                data-artist={spotlightA.artistName}
+                data-cover={itunesA.artworkUrl}
+                data-preview={itunesA.previewUrl || ''}
+                data-slug={spotlightA.slug}
+                class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
               >
-                <div class="w-20 shrink-0">
-                  <AlbumCover track={track} />
-                </div>
-                <div class="min-w-0">
-                  <span class="font-mono text-[11px] text-accent">{track.year} · {track.decade}</span>
-                  <h3 class="mt-0.5 truncate font-display text-base font-bold text-ink group-hover:text-accent">
-                    {track.title}
-                  </h3>
-                  <p class="mt-0.5 truncate text-xs text-ink-muted">{track.album}</p>
-                </div>
+                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+                Reproducir
+              </button>
+              <a
+                href={`/canciones/${spotlightA.slug}`}
+                class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+              >
+                Ver ficha
               </a>
-            ))
+            </div>
+          </div>
+          {
+            itunesA.artworkUrl && (
+              <img
+                src={itunesA.artworkUrl}
+                alt={spotlightA.album}
+                class="h-28 w-28 shrink-0 rounded-xl object-cover shadow-xl sm:h-32 sm:w-32"
+              />
+            )
           }
         </div>
+      </article>
+
+      <!-- Banner 2 -->
+      <article class="group relative overflow-hidden rounded-2xl border border-border bg-[#121216] text-white shadow-md">
+        {
+          itunesB.artworkUrl && (
+            <img
+              src={itunesB.artworkUrl}
+              alt=""
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl transition-transform duration-500 group-hover:scale-125"
+            />
+          )
+        }
+        <div class="relative flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-end">
+          <div class="max-w-sm">
+            <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+              Clásico Progresivo · {spotlightB.year}
+            </span>
+            <h2 class="mt-1 font-display text-2xl font-extrabold leading-tight text-white">
+              {spotlightB.title}
+            </h2>
+            <p class="mt-1 text-sm text-white/75">{spotlightB.artistName} — {spotlightB.album}</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                data-play-track
+                data-title={spotlightB.title}
+                data-artist={spotlightB.artistName}
+                data-cover={itunesB.artworkUrl}
+                data-preview={itunesB.previewUrl || ''}
+                data-slug={spotlightB.slug}
+                class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+              >
+                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+                Reproducir
+              </button>
+              <a
+                href={`/canciones/${spotlightB.slug}`}
+                class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+              >
+                Ver ficha
+              </a>
+            </div>
+          </div>
+          {
+            itunesB.artworkUrl && (
+              <img
+                src={itunesB.artworkUrl}
+                alt={spotlightB.album}
+                class="h-28 w-28 shrink-0 rounded-xl object-cover shadow-xl sm:h-32 sm:w-32"
+              />
+            )
+          }
+        </div>
+      </article>
+    </section>
+
+    <!-- Imprescindibles Shelf -->
+    <section class="mt-12">
+      <div class="flex items-center justify-between">
+        <h2 class="font-display text-xl font-extrabold text-ink sm:text-2xl">
+          Selección Esencial
+        </h2>
+        <a href="/canciones" class="text-xs font-semibold text-accent hover:underline">
+          Ver todo →
+        </a>
       </div>
-    </div>
-  </section>
 
-  <!-- Explore by Decade -->
-  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-    <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">Línea de Tiempo</p>
-    <h2 class="mt-1 font-display text-2xl font-bold text-ink sm:text-3xl">
-      Explora por Década
-    </h2>
+      <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
+        {featuredTracks.map((track) => <TrackCard track={track} />)}
+      </div>
+    </section>
 
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        decades.map((decade) => (
-          <a
-            href={`/decadas/${decade.slug}`}
-            class="group flex flex-col rounded-2xl border border-border bg-surface p-6 transition-all hover:-translate-y-0.5 hover:bg-bg hover:shadow-md"
-          >
-            <span class="font-mono text-xs font-semibold text-accent uppercase">{decade.years}</span>
-            <h3 class="mt-1 font-display text-xl font-bold text-ink group-hover:text-accent">
-              {decade.label}
-            </h3>
-            <p class="mt-2 flex-1 text-xs leading-relaxed text-ink-muted">{decade.vibe}</p>
-            <span class="mt-4 text-xs font-semibold text-accent">Explorar década →</span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
+    <!-- Especial Queen Interactive Tracklist -->
+    <section class="mt-12 rounded-2xl border border-border bg-bg p-5 shadow-xs sm:p-6">
+      <div class="flex flex-col justify-between gap-3 border-b border-border pb-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+            Dossier Destacado
+          </span>
+          <h2 class="mt-0.5 font-display text-xl font-extrabold text-ink sm:text-2xl">
+            Queen — Imprescindibles
+          </h2>
+        </div>
+        <a href="/artistas/queen" class="text-xs font-semibold text-accent hover:underline">
+          Abrir perfil completo de Queen →
+        </a>
+      </div>
+
+      <div class="mt-3 divide-y divide-border/60">
+        {queenTracks.map((track, idx) => <TrackRow track={track} index={idx} />)}
+      </div>
+    </section>
+
+    <!-- Explorar por Década -->
+    <section class="mt-12">
+      <h2 class="font-display text-xl font-extrabold text-ink sm:text-2xl">
+        Explorar por Década
+      </h2>
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          decades.map((decade) => (
+            <a
+              href={`/decadas/${decade.slug}`}
+              class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface p-5 transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:bg-bg hover:shadow-md"
+            >
+              <span
+                aria-hidden="true"
+                class="pointer-events-none absolute -right-2 -bottom-4 font-display text-6xl font-extrabold text-ink/[0.04] transition-colors group-hover:text-accent/10"
+              >
+                {decade.slug}
+              </span>
+              <span class="font-mono text-[11px] font-semibold text-accent">{decade.years}</span>
+              <h3 class="mt-1 font-display text-lg font-bold text-ink group-hover:text-accent">
+                {decade.label}
+              </h3>
+              <p class="mt-1.5 flex-1 text-xs leading-relaxed text-ink-muted">{decade.vibe}</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
 </BaseLayout>

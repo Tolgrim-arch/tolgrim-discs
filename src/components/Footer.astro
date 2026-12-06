@@ -2,41 +2,19 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-20 border-t border-border bg-surface">
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid gap-8 md:grid-cols-3">
+<footer class="mt-16 border-t border-border bg-surface/60">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-start justify-between gap-4 text-xs text-ink-muted sm:flex-row sm:items-center">
       <div>
-        <p class="font-display text-lg font-bold text-ink">SONIC ARCHIVE</p>
-        <p class="mt-2 max-w-xs text-sm leading-relaxed text-ink-muted">
-          Archivo editorial de 20 álbumes y canciones esenciales del rock clásico, progresivo y
-          metal, con portadas y previews reales vía iTunes Search API.
-        </p>
+        <p class="font-display text-sm font-bold text-ink">RESONANCE</p>
+        <p class="mt-0.5">&copy; {year} Archivo Editorial de Música · Portadas y audio vía iTunes API.</p>
       </div>
-
-      <div>
-        <p class="font-mono text-xs font-semibold tracking-wider text-ink uppercase">Explorar</p>
-        <ul class="mt-3 space-y-2 text-sm text-ink-muted">
-          <li><a href="/canciones" class="transition-colors hover:text-accent">Catálogo completo (20)</a></li>
-          <li><a href="/artistas/queen" class="transition-colors hover:text-accent">Especial Queen</a></li>
-          <li><a href="/decadas/70s" class="transition-colors hover:text-accent">Explorar por década</a></li>
-          <li><a href="/acerca" class="transition-colors hover:text-accent">Sobre el proyecto</a></li>
-        </ul>
+      <div class="flex flex-wrap gap-4 font-medium">
+        <a href="/canciones" class="hover:text-accent">Catálogo</a>
+        <a href="/artistas/queen" class="hover:text-accent">Especial Queen</a>
+        <a href="/decadas/70s" class="hover:text-accent">Décadas</a>
+        <a href="/acerca" class="hover:text-accent">Acerca</a>
       </div>
-
-      <div>
-        <p class="font-mono text-xs font-semibold tracking-wider text-ink uppercase">Décadas</p>
-        <ul class="mt-3 space-y-2 text-sm text-ink-muted">
-          <li><a href="/decadas/60s" class="transition-colors hover:text-accent">Años 60 — Psicodelia &amp; Prog</a></li>
-          <li><a href="/decadas/70s" class="transition-colors hover:text-accent">Años 70 — Era Dorada del Vinilo</a></li>
-          <li><a href="/decadas/80s" class="transition-colors hover:text-accent">Años 80 — Metal &amp; Funk Rock</a></li>
-          <li><a href="/decadas/90s" class="transition-colors hover:text-accent">Años 90 — Alternativo &amp; Vanguardia</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
-      <p>&copy; {year} SONIC ARCHIVE. Proyecto académico con fines educativos.</p>
-      <p class="font-mono">Astro + Tailwind CSS v4 · iTunes API</p>
     </div>
   </div>
 </footer>

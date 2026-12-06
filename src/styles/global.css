@@ -8,9 +8,9 @@
   --color-border: rgba(255, 255, 255, 0.12);
   --color-ink: #F5F5F7;
   --color-ink-muted: #A1A1AA;
-  --color-accent: #FF4D6D;
-  --color-accent-hover: #FF758F;
-  --color-accent-alt: #818CF8;
+  --color-accent: #4F46E5;
+  --color-accent-hover: #6366F1;
+  --color-accent-alt: #A855F7;
 
   /* Typography */
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

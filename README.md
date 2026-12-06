@@ -6,6 +6,11 @@ WebApp musical estilo Apple Music construida con **Astro** y **Tailwind CSS v4**
 
 ## Evolución del Diseño
 
+### v2 — Modo Oscuro, Glassmorphism & HoloMosaic WebGL2
+Rediseño completo a modo oscuro 60-30-10 con acento índigo eléctrico (`#4F46E5`), cápsula de reproducción flotante con tocadiscos interactivo y fondo `HoloMosaic` perlado.
+
+![TOLGRIM DISCS v2 — Modo Oscuro & Glassmorphism](./docs/screenshots/v2-dark-glass.jpg)
+
 ### v1 — Vista Explorar & Reproductor Persistente
 Interfaz estilo Apple Music con banners editoriales difuminados, portadas reales vía iTunes Search API y barra de reproducción funcional de 30 segundos.
 

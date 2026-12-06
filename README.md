@@ -1,10 +1,15 @@
 # TOLGRIM DISCS — Archivo Musical Personal
 
-WebApp musical estilo Apple Music construida con **Astro** y **Tailwind CSS v4**, que reúne **43 canciones** de mi colección personal (Queen, AC/DC, The Smiths, Michael Jackson, Radiohead, Arctic Monkeys, Tame Impala, Nirvana, Gorillaz, Pink Floyd, King Crimson y más) con portadas oficiales en alta resolución (`600×600`) y **reproductor de adelantos de audio de 30 segundos** en vivo mediante la **iTunes Search API**.
+WebApp musical estilo Apple Music construida con **Astro** y **Tailwind CSS v4**, que reúne **80 canciones** de **45 artistas** de mi colección personal (Queen, Tyler, The Creator, Eminem, Mother Mother, Elton John, Led Zeppelin, Radiohead, Tame Impala, Pink Floyd, King Crimson y más) con portadas oficiales en alta resolución (`600×600`) y **reproductor de adelantos de audio de 30 segundos** en vivo mediante la **iTunes Search API**.
 
 ---
 
 ## Evolución del Diseño
+
+### v3 — Explorar Aleatorio, Recomendados & 80 Canciones
+Nueva vista **Explorar** con aleatoriedad real en cada carga (Fisher-Yates sin duplicados), sección **Recomendados para ti**, botón **Mezclar** al instante y catálogo ampliado a **80 canciones** y **45 artistas**, además de vistas por **Géneros**, **Origen** y página **404**.
+
+![TOLGRIM DISCS v3 — Explorar Aleatorio & Recomendados](./docs/screenshots/v3-explorar-aleatorio.jpg)
 
 ### v2 — Modo Oscuro, Glassmorphism & HoloMosaic WebGL2
 Rediseño completo a modo oscuro 60-30-10 con acento índigo eléctrico (`#4F46E5`), cápsula de reproducción flotante con tocadiscos interactivo y fondo `HoloMosaic` perlado.

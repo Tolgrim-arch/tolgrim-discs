@@ -21,7 +21,7 @@ export async function fetchItunesTrack(title: string, artist: string): Promise<I
 
   try {
     const query = encodeURIComponent(`${title} ${artist}`);
-    const url = `https://itunes.apple.com/search?term=${query}&entity=song&limit=1`;
+    const url = `https://itunes.apple.com/search?term=${query}&entity=song&limit=10`;
     const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
 
     if (!res.ok) {
@@ -30,7 +30,22 @@ export async function fetchItunesTrack(title: string, artist: string): Promise<I
     }
 
     const data = await res.json();
-    const item = data?.results?.[0];
+    const results: Array<{ trackName?: string; artworkUrl100?: string; previewUrl?: string }> =
+      Array.isArray(data?.results) ? data.results : [];
+
+    const norm = (s: string) =>
+      s
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim();
+
+    const target = norm(title);
+    const item =
+      results.find((r) => r.artworkUrl100 && norm(r.trackName || '') === target) ||
+      results.find((r) => r.artworkUrl100 && norm(r.trackName || '').includes(target)) ||
+      results.find((r) => r.artworkUrl100);
 
     if (!item?.artworkUrl100) {
       cache.set(key, fallback);

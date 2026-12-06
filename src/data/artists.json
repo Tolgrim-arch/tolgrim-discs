@@ -295,5 +295,23 @@
     "genre": "Pop / Country",
     "spotlight": false,
     "bio": "Una de las voces más potentes y emotivas de los años 50 y 60, capaz de pasar del rockabilly a baladas desgarradoras."
+  },
+  {
+    "slug": "atlus-sound-team",
+    "name": "Atlus Sound Team",
+    "origin": "Tokio, Japón",
+    "era": "1996–Presente",
+    "genre": "Acid Jazz / J-Pop",
+    "spotlight": false,
+    "bio": "El equipo musical detrás de la saga Persona, célebre por fusionar acid jazz, hip-hop, pop japonés y arreglos orquestales modernos."
+  },
+  {
+    "slug": "lin-manuel-miranda",
+    "name": "Lin-Manuel Miranda",
+    "origin": "Nueva York, EE. UU.",
+    "era": "2002–Presente",
+    "genre": "Musical / Hip-Hop",
+    "spotlight": false,
+    "bio": "Compositor, letrista y dramaturgo creador de Hamilton, revolucionando el teatro musical al cruzar hip-hop, R&B y narrativa histórica."
   }
 ]

@@ -115,6 +115,7 @@ export function extractCountry(origin: string): string {
   if (origin.includes('Australia')) return 'Australia';
   if (origin.includes('Canadá')) return 'Canadá';
   if (origin.includes('Suecia')) return 'Suecia';
+  if (origin.includes('Japón')) return 'Japón';
   return origin;
 }
 

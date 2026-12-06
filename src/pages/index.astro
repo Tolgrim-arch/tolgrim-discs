@@ -41,7 +41,10 @@ const [itunesA, itunesB] = await Promise.all([
           Curaduría editorial · Haz clic en Play en cualquier tema para escucharlo al instante
         </p>
       </div>
-      <a href="/canciones" class="hidden text-sm font-semibold text-accent hover:underline sm:inline">
+      <a
+        href="/canciones"
+        class="hidden rounded-full border border-white/15 bg-[#0B0B10]/75 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent sm:inline-block"
+      >
         Ver las {tracks.length} canciones →
       </a>
     </div>
@@ -165,7 +168,10 @@ const [itunesA, itunesB] = await Promise.all([
         <h2 class="font-display text-xl font-extrabold text-ink sm:text-2xl">
           Selección Esencial
         </h2>
-        <a href="/canciones" class="text-xs font-semibold text-accent hover:underline">
+        <a
+          href="/canciones"
+          class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+        >
           Ver todo →
         </a>
       </div>

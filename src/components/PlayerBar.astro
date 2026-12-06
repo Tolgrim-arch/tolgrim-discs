@@ -226,6 +226,37 @@ const playlist = (
     if (eqBars) eqBars.dataset.active = String(isPlaying);
   }
 
+  function fetchFreshDeezerPreview(title: string, artist: string): Promise<string | null> {
+    return new Promise((resolve) => {
+      const cb = `__dzCb_${Date.now()}_${Math.floor(Math.random() * 1e5)}`;
+      const script = document.createElement('script');
+      const timer = setTimeout(() => {
+        cleanup();
+        resolve(null);
+      }, 4500);
+
+      const cleanup = () => {
+        clearTimeout(timer);
+        delete (window as unknown as Record<string, unknown>)[cb];
+        script.remove();
+      };
+
+      (window as unknown as Record<string, unknown>)[cb] = (data: { data?: Array<{ preview?: string }> }) => {
+        cleanup();
+        const url = data?.data?.find((d) => d.preview)?.preview || null;
+        resolve(url);
+      };
+
+      const q = `artist:"${artist}" track:"${title}"`;
+      script.src = `https://api.deezer.com/search?q=${encodeURIComponent(q)}&limit=5&output=jsonp&callback=${cb}`;
+      script.onerror = () => {
+        cleanup();
+        resolve(null);
+      };
+      document.head.appendChild(script);
+    });
+  }
+
   function playTrack(detail: TrackItem, mode: 'manual' | 'next' | 'prev' = 'manual') {
     if (!audio) return;
 
@@ -281,10 +312,21 @@ const playlist = (
     }
 
     if (toggleBtn) toggleBtn.disabled = false;
-    if (audio.src !== detail.previewUrl) {
-      audio.src = detail.previewUrl;
+    const startPlayback = (srcUrl: string) => {
+      if (audio.src !== srcUrl) {
+        audio.src = srcUrl;
+      }
+      audio.play().then(() => syncIcons(true)).catch(() => syncIcons(false));
+    };
+
+    if (detail.previewUrl.includes('dzcdn.net')) {
+      fetchFreshDeezerPreview(detail.title, detail.artist).then((freshUrl) => {
+        if (currentTrack?.slug !== detail.slug) return;
+        startPlayback(freshUrl || detail.previewUrl);
+      });
+    } else {
+      startPlayback(detail.previewUrl);
     }
-    audio.play().then(() => syncIcons(true)).catch(() => syncIcons(false));
   }
 
   // Elastic rubber-band helper for Volume Slider

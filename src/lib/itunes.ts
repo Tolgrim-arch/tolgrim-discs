@@ -28,7 +28,9 @@ const norm = (s: string) =>
     .trim();
 
 const isAltVersion = (name?: string) =>
-  /\b(acoustic|remix|refix|live|karaoke|lullaby|tribute|instrumental|cypher|edit)\b/i.test(name || '');
+  /\b(acoustic|remix|refix|live|en vivo|vivo|karaoke|lullaby|tribute|instrumental|cypher|edit|portugues|version 2023)\b/i.test(
+    norm(name || '')
+  );
 
 async function fetchDeezerFallback(
   title: string,
@@ -102,6 +104,7 @@ export async function fetchItunesTrack(title: string, artist: string): Promise<I
 
   const trackTarget = norm(title);
   const artistTarget = norm(artist);
+  const artistExact = (name?: string) => norm(name || '') === artistTarget;
   const artistMatches = (name?: string) => {
     const a = norm(name || '');
     return Boolean(a) && (a === artistTarget || a.includes(artistTarget));
@@ -125,8 +128,25 @@ export async function fetchItunesTrack(title: string, artist: string): Promise<I
       (r) =>
         r.artworkUrl100 &&
         r.previewUrl &&
+        artistExact(r.artistName) &&
+        norm(r.trackName || '') === trackTarget &&
+        !isAltVersion(r.trackName)
+    ) ||
+    results.find(
+      (r) =>
+        r.artworkUrl100 &&
+        r.previewUrl &&
+        artistExact(r.artistName) &&
+        norm(r.trackName || '').includes(trackTarget) &&
+        !isAltVersion(r.trackName)
+    ) ||
+    results.find(
+      (r) =>
+        r.artworkUrl100 &&
+        r.previewUrl &&
         artistMatches(r.artistName) &&
-        norm(r.trackName || '') === trackTarget
+        norm(r.trackName || '') === trackTarget &&
+        !isAltVersion(r.trackName)
     ) ||
     results.find(
       (r) =>

@@ -68,7 +68,7 @@ const initialRotation = remainingInitial.slice(12, 18);
           Mezclar
         </button>
         <a
-          href="/canciones"
+          href="/tolgrim-discs/canciones"
           class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
         >
           Ver las {tracks.length} canciones →
@@ -117,7 +117,7 @@ const initialRotation = remainingInitial.slice(12, 18);
                     Reproducir
                   </button>
                   <a
-                    href={`/canciones/${item.slug}`}
+                    href={`/tolgrim-discs/canciones/${item.slug}`}
                     class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
                   >
                     Ver ficha
@@ -149,7 +149,7 @@ const initialRotation = remainingInitial.slice(12, 18);
           </h2>
         </div>
         <a
-          href="/canciones"
+          href="/tolgrim-discs/canciones"
           class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
         >
           Ver todo →
@@ -176,7 +176,7 @@ const initialRotation = remainingInitial.slice(12, 18);
           </h2>
         </div>
         <a
-          href="/generos"
+          href="/tolgrim-discs/generos"
           class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
         >
           Por género →
@@ -202,7 +202,7 @@ const initialRotation = remainingInitial.slice(12, 18);
             Sonando en TOLGRIM DISCS
           </h2>
         </div>
-        <a href="/artistas" class="text-xs font-semibold text-accent hover:underline">
+        <a href="/tolgrim-discs/artistas" class="text-xs font-semibold text-accent hover:underline">
           Ver los {artists.length} artistas →
         </a>
       </div>
@@ -220,13 +220,13 @@ const initialRotation = remainingInitial.slice(12, 18);
         </h2>
         <div class="flex flex-wrap gap-2">
           <a
-            href="/generos"
+            href="/tolgrim-discs/generos"
             class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
           >
             Explorar Géneros →
           </a>
           <a
-            href="/origen"
+            href="/tolgrim-discs/origen"
             class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
           >
             Explorar por Origen →
@@ -238,7 +238,7 @@ const initialRotation = remainingInitial.slice(12, 18);
         {
           decades.map((decade) => (
             <a
-              href={`/decadas/${decade.slug}`}
+              href={`/tolgrim-discs/decadas/${decade.slug}`}
               class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-md backdrop-blur-2xl transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:bg-white/[0.09] hover:shadow-xl"
             >
               <span
@@ -341,7 +341,7 @@ const initialRotation = remainingInitial.slice(12, 18);
                     Reproducir
                   </button>
                   <a
-                    href="/canciones/${esc(item.slug)}"
+                    href="/tolgrim-discs/canciones/${esc(item.slug)}"
                     class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
                   >
                     Ver ficha
@@ -364,7 +364,7 @@ const initialRotation = remainingInitial.slice(12, 18);
         return `
           <article class="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.05] p-2.5 shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.09] hover:shadow-2xl">
             <div class="relative overflow-hidden rounded-xl">
-              <a href="/canciones/${esc(item.slug)}" class="block aspect-square w-full overflow-hidden rounded-xl bg-surface">
+              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="block aspect-square w-full overflow-hidden rounded-xl bg-surface">
                 ${coverHtml}
               </a>
               <button
@@ -384,15 +384,15 @@ const initialRotation = remainingInitial.slice(12, 18);
               </button>
             </div>
             <div class="mt-3 flex flex-1 flex-col px-1">
-              <a href="/canciones/${esc(item.slug)}" class="truncate font-display text-sm font-bold text-ink transition-colors group-hover:text-accent">
+              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="truncate font-display text-sm font-bold text-ink transition-colors group-hover:text-accent">
                 ${esc(item.title)}
               </a>
-              <a href="/artistas/${esc(item.artistSlug)}" class="mt-0.5 truncate text-xs font-medium text-ink-muted transition-colors hover:text-accent">
+              <a href="/tolgrim-discs/artistas/${esc(item.artistSlug)}" class="mt-0.5 truncate text-xs font-medium text-ink-muted transition-colors hover:text-accent">
                 ${esc(item.artistName)}
               </a>
               <div class="mt-2 flex items-center justify-between gap-2 pt-1 font-mono text-[10px] text-ink-muted">
                 <span>${esc(item.year)}</span>
-                <a href="/decadas/${esc(item.decade)}" class="rounded-full bg-surface px-2 py-0.5 hover:text-accent">
+                <a href="/tolgrim-discs/decadas/${esc(item.decade)}" class="rounded-full bg-surface px-2 py-0.5 hover:text-accent">
                   ${esc(item.decade)}
                 </a>
               </div>
@@ -429,7 +429,7 @@ const initialRotation = remainingInitial.slice(12, 18);
               </span>
             </button>
             <div class="min-w-0 flex-1">
-              <a href="/canciones/${esc(item.slug)}" class="block truncate text-sm font-semibold text-ink transition-colors hover:text-accent">
+              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="block truncate text-sm font-semibold text-ink transition-colors hover:text-accent">
                 ${esc(item.title)}
               </a>
               <p class="truncate text-xs text-ink-muted">

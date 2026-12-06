@@ -26,7 +26,7 @@ const countryTracks = getTracksByCountrySlug(country.slug);
       {
         allCountries.map((item) => (
           <a
-            href={`/origen/${item.slug}`}
+            href={`/tolgrim-discs/origen/${item.slug}`}
             class:list={[
               'rounded-full border px-4 py-1.5 font-mono text-xs transition-colors backdrop-blur-md',
               item.slug === country.slug
@@ -55,7 +55,7 @@ const countryTracks = getTracksByCountrySlug(country.slug);
         {
           countryArtists.map((artist) => (
             <a
-              href={`/artistas/${artist.slug}`}
+              href={`/tolgrim-discs/artistas/${artist.slug}`}
               class="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs text-white/85 transition-colors hover:border-accent hover:text-accent"
             >
               {artist.name}

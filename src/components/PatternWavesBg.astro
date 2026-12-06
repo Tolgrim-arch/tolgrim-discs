@@ -130,8 +130,8 @@ void main() {
   float tone = clamp(diffuse * hollow * 0.78 + spec, 0.0, 1.0);
   tone = clamp((tone - 0.42) * uContrast + 0.42, 0.0, 1.0);
 
-  float level = pow(clamp(1.0 - tone / 0.46, 0.0, 1.0), 2.4) * 0.72;
-  float emphasis = smoothstep(0.55, 0.95, level);
+  float level = pow(tone, 2.2);
+  float emphasis = clamp(spec * 1.6, 0.0, 1.0);
 
   vec2 c = uv * 2.0 - 1.0;
   float fade = 1.0 - smoothstep(1.0 - uFadeSize, 1.18, length(c));
@@ -260,8 +260,8 @@ void main() {
         uLight: { value: [Math.cos(lightAngle) * 0.78, Math.sin(lightAngle) * 0.78, 0.62] },
         uShine: { value: 0.8 },
         uContrast: { value: 1.2 },
-        uInk: { value: 1 },
-        uOpacity: { value: 0.34 },
+        uInk: { value: 0 },
+        uOpacity: { value: 0.42 },
         uFade: { value: 1 },
         uFadeSize: { value: 0.45 },
         uAppear: { value: 0 },
@@ -290,15 +290,15 @@ void main() {
         program: new Program(gl, { vertex: passVertex, fragment: rippleFragment, uniforms: rippleUniforms, depthTest: false, depthWrite: false }),
       });
 
-      // Soft slate-coral silk tint for Apple Music glassmorphism
+      // Luminous indigo-rose silk tint on dark #07070A
       const markUniforms = {
         tField: { value: fieldTarget.texture },
         uOrigin: { value: [0, 0] },
         uPitch: { value: [1, 1] },
         uGrid: { value: [1, 1] },
         uMarkSize: { value: 0.92 },
-        uColor: { value: [0.98, 0.14, 0.24] }, // #FA243C
-        uAccent: { value: [0.35, 0.35, 0.42] },
+        uColor: { value: [0.51, 0.55, 0.97] }, // #818CF8
+        uAccent: { value: [0.96, 0.25, 0.37] }, // #F43F5E
       };
 
       const markMesh = new Mesh(gl, {

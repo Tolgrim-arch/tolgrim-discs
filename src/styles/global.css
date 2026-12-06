@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* 60-30-10 Apple Music Editorial System */
-  --color-bg: #FFFFFF;
-  --color-surface: #F5F5F7;
-  --color-surface-elevated: #FFFFFF;
-  --color-border: #E5E5EA;
-  --color-ink: #1D1D1F;
-  --color-ink-muted: #6E6E73;
-  --color-accent: #FA243C;
-  --color-accent-hover: #E01B32;
-  --color-accent-alt: #0071E3;
+  /* 60-30-10 Dark Glassmorphism System */
+  --color-bg: #07070A;
+  --color-surface: #12121A;
+  --color-surface-elevated: #1A1A26;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-ink: #F5F5F7;
+  --color-ink-muted: #A1A1AA;
+  --color-accent: #F43F5E;
+  --color-accent-hover: #FB7185;
+  --color-accent-alt: #818CF8;
 
   /* Typography */
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

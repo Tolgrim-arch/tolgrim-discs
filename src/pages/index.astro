@@ -2,160 +2,152 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrackCard from '../components/TrackCard.astro';
 import TrackRow from '../components/TrackRow.astro';
-import { tracks, decades, getTracksByArtist } from '../lib/archive';
+import { tracks, artists, decades } from '../lib/archive';
 import { fetchItunesTrack } from '../lib/itunes';
 
-const featuredTracks = tracks.filter((t) => t.featured).slice(0, 6);
-const rotationSlugs = [
-  'there-is-a-light-that-never-goes-out',
-  'man-in-the-mirror',
-  '505',
-  'new-person-same-old-mistakes',
-  'feel-good-inc',
-  'karma-police',
-];
-const rotationTracks = rotationSlugs
-  .map((s) => tracks.find((t) => t.slug === s))
-  .filter((t): t is NonNullable<typeof t> => Boolean(t));
+const itunesResults = await Promise.all(
+  tracks.map((t) => fetchItunesTrack(t.title, t.artistName))
+);
 
-const spotlightA = tracks[0]; // Killer Queen
-const spotlightB = tracks[5]; // In the Court of the Crimson King
-const [itunesA, itunesB] = await Promise.all([
-  fetchItunesTrack(spotlightA.title, spotlightA.artistName),
-  fetchItunesTrack(spotlightB.title, spotlightB.artistName),
-]);
+const catalogPayload = tracks.map((t, i) => ({
+  slug: t.slug,
+  title: t.title,
+  artistName: t.artistName,
+  artistSlug: t.artistSlug,
+  album: t.album,
+  year: t.year,
+  decade: t.decade,
+  genre: t.genre,
+  duration: t.duration,
+  featured: t.featured,
+  artworkUrl: itunesResults[i].artworkUrl || '',
+  previewUrl: itunesResults[i].previewUrl || '',
+  palette: t.palette,
+}));
+
+// Static SSR fallback (non-overlapping slices before client-side randomization)
+const initialHero = [catalogPayload[0], catalogPayload[5]].filter(Boolean);
+const usedInitial = new Set(initialHero.map((t) => t.slug));
+const remainingInitial = tracks.filter((t) => !usedInitial.has(t.slug));
+const initialRecommended = remainingInitial.slice(0, 6);
+const initialDiscovery = remainingInitial.slice(6, 12);
+const initialRotation = remainingInitial.slice(12, 18);
 ---
 
 <BaseLayout
   title="Explorar"
-  description="Explora 20 álbumes y canciones esenciales del rock clásico, progresivo y metal con adelantos de audio reales."
+  description={`Explora ${tracks.length} canciones de ${artists.length} artistas con selección aleatoria, recomendados y adelantos de audio reales en TOLGRIM DISCS.`}
 >
   <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    <!-- Page Header (Apple Music Browse Style) -->
-    <div class="flex items-end justify-between border-b border-border pb-4">
+    <!-- Page Header -->
+    <div class="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <h1 class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
           Explorar
         </h1>
         <p class="mt-1 text-sm text-ink-muted">
-          Curaduría editorial · Haz clic en Play en cualquier tema para escucharlo al instante
+          {tracks.length} canciones · {artists.length} artistas · Selección renovada en cada visita
         </p>
       </div>
-      <a
-        href="/canciones"
-        class="hidden rounded-full border border-white/15 bg-[#0B0B10]/75 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent sm:inline-block"
-      >
-        Ver las {tracks.length} canciones →
-      </a>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="explore-shuffle-btn"
+          type="button"
+          class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-all hover:border-accent hover:bg-accent active:scale-95"
+        >
+          <svg
+            id="explore-shuffle-icon"
+            class="h-3.5 w-3.5 transition-transform duration-300"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+          Mezclar
+        </button>
+        <a
+          href="/canciones"
+          class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+        >
+          Ver las {tracks.length} canciones →
+        </a>
+      </div>
     </div>
 
-    <!-- Editorial Feature Banners (Apple Music Style) -->
-    <section class="mt-6 grid gap-5 md:grid-cols-2">
-      <!-- Banner 1 -->
-      <article class="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#0E0E16]/75 text-white shadow-xl backdrop-blur-2xl transition-colors hover:border-indigo-400/40">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-indigo-500/15 blur-3xl"
-        ></div>
-        <div class="relative flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-end">
-          <div class="max-w-sm">
-            <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
-              Especial Editorial · {spotlightA.year}
-            </span>
-            <h2 class="mt-1 font-display text-2xl font-extrabold leading-tight text-white">
-              {spotlightA.title}
-            </h2>
-            <p class="mt-1 text-sm text-white/75">{spotlightA.artistName} — {spotlightA.album}</p>
-            <div class="mt-5 flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                data-play-track
-                data-title={spotlightA.title}
-                data-artist={spotlightA.artistName}
-                data-cover={itunesA.artworkUrl}
-                data-preview={itunesA.previewUrl || ''}
-                data-slug={spotlightA.slug}
-                class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
-              >
-                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
-                Reproducir
-              </button>
-              <a
-                href={`/canciones/${spotlightA.slug}`}
-                class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
-              >
-                Ver ficha
-              </a>
+    <!-- Hero Editorial: 2 Destacados Aleatorios -->
+    <section
+      id="explore-hero-grid"
+      aria-label="Destacados del momento"
+      class="mt-6 grid gap-5 md:grid-cols-2"
+    >
+      {
+        initialHero.map((item, idx) => (
+          <article class="group relative flex h-full overflow-hidden rounded-2xl border border-white/15 bg-[#0E0E16]/80 text-white shadow-xl backdrop-blur-2xl transition-all duration-300 hover:border-accent/45">
+            <div
+              aria-hidden="true"
+              class={`pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full blur-3xl ${idx === 0 ? 'bg-indigo-500/20' : 'bg-purple-500/20'}`}
+            />
+            <div class="relative flex w-full flex-col-reverse justify-between gap-5 p-6 sm:flex-row sm:items-center">
+              <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
+                <div>
+                  <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+                    {item.genre} · {item.year}
+                  </span>
+                  <h2 class="mt-1.5 line-clamp-2 font-display text-2xl font-extrabold leading-tight text-white">
+                    {item.title}
+                  </h2>
+                  <p class="mt-1.5 truncate text-sm text-white/75">
+                    {item.artistName} — {item.album}
+                  </p>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-2.5">
+                  <button
+                    type="button"
+                    data-play-track
+                    data-title={item.title}
+                    data-artist={item.artistName}
+                    data-cover={item.artworkUrl}
+                    data-preview={item.previewUrl}
+                    data-slug={item.slug}
+                    class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+                  >
+                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+                    Reproducir
+                  </button>
+                  <a
+                    href={`/canciones/${item.slug}`}
+                    class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+                  >
+                    Ver ficha
+                  </a>
+                </div>
+              </div>
+              {item.artworkUrl && (
+                <img
+                  src={item.artworkUrl}
+                  alt={item.album}
+                  class="h-32 w-32 shrink-0 rounded-xl border border-white/10 object-cover shadow-2xl transition-transform duration-300 group-hover:scale-[1.03] sm:h-36 sm:w-36"
+                />
+              )}
             </div>
-          </div>
-          {
-            itunesA.artworkUrl && (
-              <img
-                src={itunesA.artworkUrl}
-                alt={spotlightA.album}
-                class="h-28 w-28 shrink-0 rounded-xl object-cover shadow-xl sm:h-32 sm:w-32"
-              />
-            )
-          }
-        </div>
-      </article>
-
-      <!-- Banner 2 -->
-      <article class="group relative overflow-hidden rounded-2xl border border-white/15 bg-[#0E0E16]/75 text-white shadow-xl backdrop-blur-2xl transition-colors hover:border-purple-400/40">
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-purple-500/15 blur-3xl"
-        ></div>
-        <div class="relative flex flex-col justify-between gap-6 p-6 sm:flex-row sm:items-end">
-          <div class="max-w-sm">
-            <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
-              Clásico Progresivo · {spotlightB.year}
-            </span>
-            <h2 class="mt-1 font-display text-2xl font-extrabold leading-tight text-white">
-              {spotlightB.title}
-            </h2>
-            <p class="mt-1 text-sm text-white/75">{spotlightB.artistName} — {spotlightB.album}</p>
-            <div class="mt-5 flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                data-play-track
-                data-title={spotlightB.title}
-                data-artist={spotlightB.artistName}
-                data-cover={itunesB.artworkUrl}
-                data-preview={itunesB.previewUrl || ''}
-                data-slug={spotlightB.slug}
-                class="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
-              >
-                <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
-                Reproducir
-              </button>
-              <a
-                href={`/canciones/${spotlightB.slug}`}
-                class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
-              >
-                Ver ficha
-              </a>
-            </div>
-          </div>
-          {
-            itunesB.artworkUrl && (
-              <img
-                src={itunesB.artworkUrl}
-                alt={spotlightB.album}
-                class="h-28 w-28 shrink-0 rounded-xl object-cover shadow-xl sm:h-32 sm:w-32"
-              />
-            )
-          }
-        </div>
-      </article>
+          </article>
+        ))
+      }
     </section>
 
-    <!-- Imprescindibles Shelf -->
+    <!-- Recomendados para ti -->
     <section class="mt-12">
-      <div class="flex items-center justify-between">
-        <h2 class="font-display text-xl font-extrabold text-ink sm:text-2xl">
-          Selección Esencial
-        </h2>
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+            Recomendados
+          </span>
+          <h2 class="mt-0.5 font-display text-xl font-extrabold text-ink sm:text-2xl">
+            Recomendados para ti
+          </h2>
+        </div>
         <a
           href="/canciones"
           class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
@@ -164,12 +156,42 @@ const [itunesA, itunesB] = await Promise.all([
         </a>
       </div>
 
-      <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
-        {featuredTracks.map((track) => <TrackCard track={track} />)}
+      <div
+        id="explore-recommended-grid"
+        class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6"
+      >
+        {initialRecommended.map((track) => <TrackCard track={track} />)}
       </div>
     </section>
 
-    <!-- En Rotación (Selección Personal de Tolgrim) -->
+    <!-- Descubrimiento Aleatorio -->
+    <section class="mt-12">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+            Selección del Archivo
+          </span>
+          <h2 class="mt-0.5 font-display text-xl font-extrabold text-ink sm:text-2xl">
+            Descubrimiento Aleatorio
+          </h2>
+        </div>
+        <a
+          href="/generos"
+          class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+        >
+          Por género →
+        </a>
+      </div>
+
+      <div
+        id="explore-discovery-grid"
+        class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6"
+      >
+        {initialDiscovery.map((track) => <TrackCard track={track} />)}
+      </div>
+    </section>
+
+    <!-- En Rotación -->
     <section class="mt-12 rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-lg backdrop-blur-2xl sm:p-6">
       <div class="flex flex-col justify-between gap-3 border-b border-border pb-4 sm:flex-row sm:items-end">
         <div>
@@ -177,24 +199,40 @@ const [itunesA, itunesB] = await Promise.all([
             En Rotación
           </span>
           <h2 class="mt-0.5 font-display text-xl font-extrabold text-ink sm:text-2xl">
-            Favoritas de TOLGRIM DISCS
+            Sonando en TOLGRIM DISCS
           </h2>
         </div>
         <a href="/artistas" class="text-xs font-semibold text-accent hover:underline">
-          Ver los 24 artistas →
+          Ver los {artists.length} artistas →
         </a>
       </div>
 
-      <div class="mt-3 divide-y divide-border/60">
-        {rotationTracks.map((track, idx) => <TrackRow track={track} index={idx} />)}
+      <div id="explore-rotation-list" class="mt-3 divide-y divide-border/60">
+        {initialRotation.map((track, idx) => <TrackRow track={track} index={idx} />)}
       </div>
     </section>
 
-    <!-- Explorar por Década -->
+    <!-- Explorar por Década + Accesos Rápidos -->
     <section class="mt-12">
-      <h2 class="font-display text-xl font-extrabold text-ink sm:text-2xl">
-        Explorar por Década
-      </h2>
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <h2 class="font-display text-xl font-extrabold text-ink sm:text-2xl">
+          Explorar por Década
+        </h2>
+        <div class="flex flex-wrap gap-2">
+          <a
+            href="/generos"
+            class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+          >
+            Explorar Géneros →
+          </a>
+          <a
+            href="/origen"
+            class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+          >
+            Explorar por Origen →
+          </a>
+        </div>
+      </div>
 
       <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
@@ -220,4 +258,244 @@ const [itunesA, itunesB] = await Promise.all([
       </div>
     </section>
   </div>
+
+  <script
+    id="explore-catalog-data"
+    type="application/json"
+    set:html={JSON.stringify(catalogPayload)}
+  />
+
+  <script is:inline>
+    (() => {
+      const esc = (str) =>
+        String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+
+      const shuffle = (arr) => {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      const pickDiverse = (pool, count, usedSlugs) => {
+        const picked = [];
+        const usedArtists = new Set();
+        for (const item of pool) {
+          if (picked.length >= count) break;
+          if (usedSlugs.has(item.slug) || usedArtists.has(item.artistSlug)) continue;
+          picked.push(item);
+          usedSlugs.add(item.slug);
+          usedArtists.add(item.artistSlug);
+        }
+        if (picked.length < count) {
+          for (const item of pool) {
+            if (picked.length >= count) break;
+            if (usedSlugs.has(item.slug)) continue;
+            picked.push(item);
+            usedSlugs.add(item.slug);
+          }
+        }
+        return picked;
+      };
+
+      const renderHeroCard = (item, idx) => {
+        const glowClass = idx === 0 ? 'bg-indigo-500/20' : 'bg-purple-500/20';
+        const imgHtml = item.artworkUrl
+          ? `<img src="${esc(item.artworkUrl)}" alt="${esc(item.album)}" class="h-32 w-32 shrink-0 rounded-xl border border-white/10 object-cover shadow-2xl transition-transform duration-300 group-hover:scale-[1.03] sm:h-36 sm:w-36" />`
+          : '';
+        return `
+          <article class="group relative flex h-full overflow-hidden rounded-2xl border border-white/15 bg-[#0E0E16]/80 text-white shadow-xl backdrop-blur-2xl transition-all duration-300 hover:border-accent/45">
+            <div aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full blur-3xl ${glowClass}"></div>
+            <div class="relative flex w-full flex-col-reverse justify-between gap-5 p-6 sm:flex-row sm:items-center">
+              <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
+                <div>
+                  <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+                    ${esc(item.genre)} · ${esc(item.year)}
+                  </span>
+                  <h2 class="mt-1.5 line-clamp-2 font-display text-2xl font-extrabold leading-tight text-white">
+                    ${esc(item.title)}
+                  </h2>
+                  <p class="mt-1.5 truncate text-sm text-white/75">
+                    ${esc(item.artistName)} — ${esc(item.album)}
+                  </p>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-2.5">
+                  <button
+                    type="button"
+                    data-play-track
+                    data-title="${esc(item.title)}"
+                    data-artist="${esc(item.artistName)}"
+                    data-cover="${esc(item.artworkUrl)}"
+                    data-preview="${esc(item.previewUrl)}"
+                    data-slug="${esc(item.slug)}"
+                    class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
+                  >
+                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
+                    Reproducir
+                  </button>
+                  <a
+                    href="/canciones/${esc(item.slug)}"
+                    class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+                  >
+                    Ver ficha
+                  </a>
+                </div>
+              </div>
+              ${imgHtml}
+            </div>
+          </article>
+        `;
+      };
+
+      const renderTrackCard = (item) => {
+        const bgGrad = Array.isArray(item.palette) && item.palette.length === 2
+          ? `linear-gradient(135deg, ${esc(item.palette[0])}, ${esc(item.palette[1])})`
+          : 'linear-gradient(135deg, #1E1B4B, #312E81)';
+        const coverHtml = item.artworkUrl
+          ? `<img src="${esc(item.artworkUrl)}" alt="${esc(item.album)}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />`
+          : `<div class="flex h-full w-full items-center justify-center p-3 text-center font-display text-xs font-bold text-white/90" style="background:${bgGrad}">${esc(item.title)}</div>`;
+        return `
+          <article class="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.05] p-2.5 shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.09] hover:shadow-2xl">
+            <div class="relative overflow-hidden rounded-xl">
+              <a href="/canciones/${esc(item.slug)}" class="block aspect-square w-full overflow-hidden rounded-xl bg-surface">
+                ${coverHtml}
+              </a>
+              <button
+                type="button"
+                data-play-track
+                data-title="${esc(item.title)}"
+                data-artist="${esc(item.artistName)}"
+                data-cover="${esc(item.artworkUrl)}"
+                data-preview="${esc(item.previewUrl)}"
+                data-slug="${esc(item.slug)}"
+                aria-label="Reproducir adelanto de ${esc(item.title)}"
+                class="absolute right-2.5 bottom-2.5 flex h-10 w-10 translate-y-1 cursor-pointer items-center justify-center rounded-full bg-accent text-white opacity-95 shadow-lg transition-all duration-200 hover:scale-105 hover:bg-accent-hover group-hover:translate-y-0 sm:opacity-0 sm:group-hover:opacity-100"
+              >
+                <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </button>
+            </div>
+            <div class="mt-3 flex flex-1 flex-col px-1">
+              <a href="/canciones/${esc(item.slug)}" class="truncate font-display text-sm font-bold text-ink transition-colors group-hover:text-accent">
+                ${esc(item.title)}
+              </a>
+              <a href="/artistas/${esc(item.artistSlug)}" class="mt-0.5 truncate text-xs font-medium text-ink-muted transition-colors hover:text-accent">
+                ${esc(item.artistName)}
+              </a>
+              <div class="mt-2 flex items-center justify-between gap-2 pt-1 font-mono text-[10px] text-ink-muted">
+                <span>${esc(item.year)}</span>
+                <a href="/decadas/${esc(item.decade)}" class="rounded-full bg-surface px-2 py-0.5 hover:text-accent">
+                  ${esc(item.decade)}
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      };
+
+      const renderTrackRow = (item, idx) => {
+        const imgHtml = item.artworkUrl
+          ? `<img src="${esc(item.artworkUrl)}" alt="${esc(item.album)}" loading="lazy" class="h-full w-full object-cover" />`
+          : '';
+        return `
+          <div class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface sm:gap-4">
+            <span class="w-5 shrink-0 text-center font-mono text-xs text-ink-muted">
+              ${String(idx + 1).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              data-play-track
+              data-title="${esc(item.title)}"
+              data-artist="${esc(item.artistName)}"
+              data-cover="${esc(item.artworkUrl)}"
+              data-preview="${esc(item.previewUrl)}"
+              data-slug="${esc(item.slug)}"
+              aria-label="Reproducir ${esc(item.title)}"
+              class="relative h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-border bg-surface"
+            >
+              ${imgHtml}
+              <span class="absolute inset-0 flex items-center justify-center bg-black/45 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </span>
+            </button>
+            <div class="min-w-0 flex-1">
+              <a href="/canciones/${esc(item.slug)}" class="block truncate text-sm font-semibold text-ink transition-colors hover:text-accent">
+                ${esc(item.title)}
+              </a>
+              <p class="truncate text-xs text-ink-muted">
+                ${esc(item.artistName)} · ${esc(item.album)} · ${esc(item.year)}
+              </p>
+            </div>
+            <span class="hidden rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-muted sm:inline-block">
+              ${esc(item.genre)}
+            </span>
+            <span class="shrink-0 font-mono text-xs text-ink-muted">${esc(item.duration)}</span>
+          </div>
+        `;
+      };
+
+      const randomizeExplore = () => {
+        const dataEl = document.getElementById('explore-catalog-data');
+        const heroEl = document.getElementById('explore-hero-grid');
+        const recEl = document.getElementById('explore-recommended-grid');
+        const discEl = document.getElementById('explore-discovery-grid');
+        const rotEl = document.getElementById('explore-rotation-list');
+        if (!dataEl || !heroEl || !recEl || !discEl || !rotEl) return;
+
+        let catalog;
+        try {
+          catalog = JSON.parse(dataEl.textContent || '[]');
+        } catch {
+          return;
+        }
+        if (!Array.isArray(catalog) || catalog.length === 0) return;
+
+        const pool = shuffle(catalog);
+        const usedSlugs = new Set();
+
+        const hero = pickDiverse(pool, 2, usedSlugs);
+        const recommended = pickDiverse(pool, 6, usedSlugs);
+        const discovery = pickDiverse(pool, 6, usedSlugs);
+        const rotation = pickDiverse(pool, 6, usedSlugs);
+
+        heroEl.innerHTML = hero.map(renderHeroCard).join('');
+        recEl.innerHTML = recommended.map(renderTrackCard).join('');
+        discEl.innerHTML = discovery.map(renderTrackCard).join('');
+        rotEl.innerHTML = rotation.map(renderTrackRow).join('');
+      };
+
+      const initExplore = () => {
+        randomizeExplore();
+        const btn = document.getElementById('explore-shuffle-btn');
+        const icon = document.getElementById('explore-shuffle-icon');
+        if (btn && !btn.dataset.bound) {
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', () => {
+            randomizeExplore();
+            if (icon) {
+              icon.classList.add('rotate-180');
+              setTimeout(() => icon.classList.remove('rotate-180'), 300);
+            }
+          });
+        }
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initExplore, { once: true });
+      } else {
+        initExplore();
+      }
+      document.addEventListener('astro:page-load', initExplore);
+    })();
+  </script>
 </BaseLayout>

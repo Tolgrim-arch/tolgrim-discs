@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VinylArtwork from '../../components/VinylArtwork.astro';
+import TrackCard from '../../components/TrackCard.astro';
+import { tracks, getArtistBySlug, getPartBySlug, getRelatedTracks } from '../../lib/archive';
+
+export function getStaticPaths() {
+  return tracks.map((track) => ({
+    params: { slug: track.slug },
+    props: { track },
+  }));
+}
+
+const { track } = Astro.props;
+const artist = getArtistBySlug(track.artistSlug);
+const part = getPartBySlug(track.partSlug);
+const related = getRelatedTracks(track, 3);
+---
+
+<BaseLayout
+  title={`${track.title} — ${track.artistName}`}
+  description={`${track.title} de ${track.artistName} y su correlación con ${track.standUser} en ${track.partName}.`}
+>
+  <article class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <!-- Breadcrumb -->
+    <nav aria-label="Ruta de navegación" class="mb-8 flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
+      <a href="/" class="hover:text-accent">Inicio</a>
+      <span>/</span>
+      <a href="/canciones" class="hover:text-accent">Catálogo</a>
+      <span>/</span>
+      <span class="text-ink">{track.title}</span>
+    </nav>
+
+    <!-- Header Grid -->
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <VinylArtwork track={track} size="lg" />
+      </div>
+
+      <div class="flex flex-col justify-center lg:col-span-7">
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href={`/partes/${track.partSlug}`}
+            class="rounded-sm border border-accent/40 bg-surface px-2.5 py-1 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-bg"
+          >
+            {track.partName}
+          </a>
+          <span class="rounded-sm border border-border bg-surface px-2.5 py-1 font-mono text-xs text-ink-muted">
+            {track.genre}
+          </span>
+          <span class="font-mono text-xs text-ink-muted">{track.catalogNo}</span>
+        </div>
+
+        <h1 class="mt-4 font-display text-3xl font-extrabold leading-tight text-ink sm:text-5xl">
+          {track.title}
+        </h1>
+
+        <p class="mt-2 text-lg text-ink-muted">
+          por{' '}
+          <a
+            href={`/artistas/${track.artistSlug}`}
+            class="font-semibold text-accent underline-offset-4 hover:underline"
+          >
+            {track.artistName}
+          </a>
+        </p>
+
+        <!-- Musical Metadata Grid -->
+        <dl class="mt-8 grid grid-cols-2 gap-4 border-y border-border py-5 sm:grid-cols-4">
+          <div>
+            <dt class="font-mono text-[10px] text-ink-muted uppercase">Álbum</dt>
+            <dd class="mt-1 text-sm font-medium text-ink">{track.album}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] text-ink-muted uppercase">Año</dt>
+            <dd class="mt-1 font-mono text-sm text-ink">{track.year}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] text-ink-muted uppercase">Duración</dt>
+            <dd class="mt-1 font-mono text-sm text-ink">{track.duration}</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] text-ink-muted uppercase">Stand</dt>
+            <dd class="mt-1 text-sm font-medium text-accent">{track.standName}</dd>
+          </div>
+        </dl>
+
+        <!-- Character & Correlation Cards -->
+        <div class="mt-8 grid gap-5 sm:grid-cols-2">
+          <section class="rounded-sm border border-border bg-surface p-5">
+            <p class="font-mono text-[11px] tracking-widest text-accent uppercase">
+              El Personaje (Sin Spoilers)
+            </p>
+            <h2 class="mt-1.5 font-display text-xl font-bold text-ink">{track.standUser}</h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted">{track.characterBio}</p>
+          </section>
+
+          <section class="rounded-sm border border-accent/30 bg-surface p-5">
+            <p class="font-mono text-[11px] tracking-widest text-accent uppercase">
+              Correlación Música ↔ Manga
+            </p>
+            <h2 class="mt-1.5 font-display text-xl font-bold text-ink">¿Por qué esta canción?</h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted">{track.mangaCorrelation}</p>
+          </section>
+        </div>
+
+        <!-- Cross Navigation -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          {
+            artist && (
+              <a
+                href={`/artistas/${artist.slug}`}
+                class="rounded-sm bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-accent-hover"
+              >
+                Ver perfil de {artist.name}
+              </a>
+            )
+          }
+          {
+            part && (
+              <a
+                href={`/partes/${part.slug}`}
+                class="rounded-sm border border-border bg-surface px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                Explorar {part.number}
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Tracks -->
+    {
+      related.length > 0 && (
+        <section class="mt-20 border-t border-border pt-12">
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">Sigue explorando</p>
+          <h2 class="mt-2 font-display text-2xl font-bold text-ink">Referencias relacionadas</h2>
+          <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <TrackCard track={item} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

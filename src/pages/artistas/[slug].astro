@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TrackCard from '../../components/TrackCard.astro';
+import { artists, getTracksByArtist } from '../../lib/archive';
+
+export function getStaticPaths() {
+  return artists.map((artist) => ({
+    params: { slug: artist.slug },
+    props: { artist },
+  }));
+}
+
+const { artist } = Astro.props;
+const artistTracks = getTracksByArtist(artist.slug);
+---
+
+<BaseLayout
+  title={`${artist.name} — Artista`}
+  description={`Descubre las referencias de ${artist.name} en JoJo's Bizarre Adventure.`}
+>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <nav aria-label="Ruta de navegación" class="mb-8 flex items-center gap-2 font-mono text-xs text-ink-muted">
+      <a href="/" class="hover:text-accent">Inicio</a>
+      <span>/</span>
+      <a href="/canciones" class="hover:text-accent">Catálogo</a>
+      <span>/</span>
+      <span class="text-ink">{artist.name}</span>
+    </nav>
+
+    <header class="rounded-sm border border-border bg-surface p-6 sm:p-10">
+      <div class="flex flex-wrap items-center gap-3">
+        {
+          artist.spotlight && (
+            <span class="rounded-sm bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold text-bg uppercase">
+              Artista Destacado
+            </span>
+          )
+        }
+        <span class="font-mono text-xs text-ink-muted">{artist.origin}</span>
+        <span class="text-border">•</span>
+        <span class="font-mono text-xs text-ink-muted">{artist.era}</span>
+        <span class="text-border">•</span>
+        <span class="font-mono text-xs text-accent">{artist.genre}</span>
+      </div>
+
+      <h1 class="mt-4 font-display text-4xl font-extrabold text-ink sm:text-5xl">
+        {artist.name}
+      </h1>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-ink-muted">
+        {artist.bio}
+      </p>
+    </header>
+
+    <section class="mt-12">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs tracking-widest text-accent uppercase">Discografía en JoJo's</p>
+          <h2 class="mt-1 font-display text-2xl font-bold text-ink">
+            {artistTracks.length} {artistTracks.length === 1 ? 'referencia' : 'referencias'} en el archivo
+          </h2>
+        </div>
+        <a href="/canciones" class="font-mono text-xs text-accent hover:underline">
+          Ver todo el catálogo →
+        </a>
+      </div>
+
+      <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {artistTracks.map((track) => <TrackCard track={track} />)}
+      </div>
+    </section>
+
+    <!-- Other Artists Quick Directory -->
+    <section class="mt-16 border-t border-border pt-10">
+      <p class="font-mono text-xs tracking-widest text-ink-muted uppercase">Otros artistas en el archivo</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {
+          artists.map((item) => (
+            <a
+              href={`/artistas/${item.slug}`}
+              class:list={[
+                'rounded-sm border px-3 py-1.5 font-mono text-xs transition-colors',
+                item.slug === artist.slug
+                  ? 'border-accent bg-accent text-bg font-semibold'
+                  : 'border-border bg-surface text-ink-muted hover:border-accent hover:text-ink',
+              ]}
+            >
+              {item.name}
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </section>
+</BaseLayout>

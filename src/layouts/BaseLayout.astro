@@ -4,7 +4,7 @@ import { ClientRouter } from 'astro:transitions';
 import Sidebar from '../components/Sidebar.astro';
 import Footer from '../components/Footer.astro';
 import PlayerBar from '../components/PlayerBar.astro';
-import PatternWavesBg from '../components/PatternWavesBg.astro';
+import HoloMosaicBg from '../components/HoloMosaicBg.astro';
 
 interface Props {
   title: string;
@@ -34,8 +34,8 @@ const {
     <ClientRouter />
   </head>
   <body class="bg-bg text-ink min-h-screen selection:bg-accent selection:text-white">
-    <div transition:persist="pattern-waves">
-      <PatternWavesBg />
+    <div transition:persist="holo-mosaic">
+      <HoloMosaicBg />
     </div>
     <Sidebar />
     <div class="flex min-h-screen flex-col pb-24 lg:pl-64">

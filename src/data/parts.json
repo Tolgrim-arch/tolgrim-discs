@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "part-4",
+    "number": "Parte 4",
+    "title": "Diamond is Unbreakable",
+    "years": "1992–1995",
+    "setting": "Morioh, Japón (1999)",
+    "vibe": "Misterio cotidiano, colores pastel y suspenso en un pueblo pequeño.",
+    "summary": "A diferencia de aventuras épicas por el mundo, esta parte transcurre en un tranquilo pueblo japonés donde empiezan a ocurrir desapariciones extrañas. Es una de las puertas de entrada más queridas por su equilibrio entre humor, amistad y un villano inolvidable.",
+    "accentColor": "#D4AF37"
+  },
+  {
+    "slug": "part-5",
+    "number": "Parte 5",
+    "title": "Golden Wind",
+    "years": "1995–1999",
+    "setting": "Italia (2001)",
+    "vibe": "Thriller criminal, alta costura y rock progresivo.",
+    "summary": "Un joven idealista se infiltra en la mafia italiana con el objetivo de cambiarla desde adentro. Destaca por sus combates estratégicos, su estética inspirada en la moda europea y algunas de las referencias musicales más intensas de toda la obra.",
+    "accentColor": "#E5B84B"
+  },
+  {
+    "slug": "part-6",
+    "number": "Parte 6",
+    "title": "Stone Ocean",
+    "years": "1999–2003",
+    "setting": "Florida, EE. UU. (2011)",
+    "vibe": "Drama carcelario, surrealismo y destino cósmico.",
+    "summary": "Injustamente condenada a una prisión de máxima seguridad, Jolyne Cujoh descubre una conspiración mucho más grande que su propia condena. Sus referencias musicales abrazan lo teatral, lo místico y lo apocalíptico.",
+    "accentColor": "#9D4EDD"
+  },
+  {
+    "slug": "part-7",
+    "number": "Parte 7",
+    "title": "Steel Ball Run",
+    "years": "2004–2011",
+    "setting": "Estados Unidos (1890)",
+    "vibe": "Western épico, redención personal y conspiración histórica.",
+    "summary": "Un reinicio total ideal para leer sin saber nada previo: una carrera a caballo de costa a costa por Estados Unidos en 1890. Considerada por muchos la obra maestra de Hirohiko Araki, con una banda sonora implícita de rock clásico y folk.",
+    "accentColor": "#C98A3D"
+  }
+]

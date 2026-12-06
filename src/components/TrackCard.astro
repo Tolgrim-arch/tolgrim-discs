@@ -1,0 +1,57 @@
+---
+import type { Track } from '../lib/archive';
+import VinylArtwork from './VinylArtwork.astro';
+
+interface Props {
+  track: Track;
+}
+
+const { track } = Astro.props;
+---
+
+<article
+  class="group flex flex-col rounded-sm border border-border bg-surface p-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/70"
+  data-track-card
+  data-title={track.title.toLowerCase()}
+  data-artist={track.artistName.toLowerCase()}
+  data-stand={track.standName.toLowerCase()}
+  data-user={track.standUser.toLowerCase()}
+  data-genre={track.genre}
+  data-part={track.partSlug}
+>
+  <a href={`/canciones/${track.slug}`} class="block">
+    <VinylArtwork track={track} />
+  </a>
+
+  <div class="mt-4 flex flex-1 flex-col">
+    <div class="flex items-center justify-between gap-2">
+      <a
+        href={`/artistas/${track.artistSlug}`}
+        class="font-mono text-xs text-accent transition-colors hover:text-accent-hover"
+      >
+        {track.artistName}
+      </a>
+      <span class="font-mono text-[11px] text-ink-muted">{track.year}</span>
+    </div>
+
+    <h3 class="mt-1 font-display text-lg font-bold leading-snug text-ink">
+      <a href={`/canciones/${track.slug}`} class="transition-colors group-hover:text-accent">
+        {track.title}
+      </a>
+    </h3>
+
+    <p class="mt-1.5 text-xs text-ink-muted">
+      Personaje: <span class="text-ink">{track.standUser}</span>
+    </p>
+
+    <div class="mt-auto flex items-center justify-between gap-2 pt-4">
+      <a
+        href={`/partes/${track.partSlug}`}
+        class="rounded-sm border border-border bg-bg px-2 py-1 font-mono text-[10px] text-ink-muted transition-colors hover:border-accent/60 hover:text-ink"
+      >
+        {track.partName.split(':')[0]}
+      </a>
+      <span class="font-mono text-[10px] text-ink-muted uppercase">{track.genre}</span>
+    </div>
+  </div>
+</article>

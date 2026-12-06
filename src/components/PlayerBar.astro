@@ -244,6 +244,7 @@ const playlist = (
   const MAX_HISTORY = 5;
   const NO_REPEAT_WINDOW = 10;
   const history: TrackItem[] = [];
+  const forwardQueue: TrackItem[] = [];
   const recentSlugs: string[] = [];
   let currentTrack: TrackItem | null = null;
 
@@ -264,12 +265,20 @@ const playlist = (
     if (eqBars) eqBars.dataset.active = String(isPlaying);
   }
 
-  function playTrack(detail: TrackItem, pushHistory = true) {
+  function playTrack(detail: TrackItem, mode: 'manual' | 'next' | 'prev' = 'manual') {
     if (!audio) return;
 
-    if (pushHistory && currentTrack && currentTrack.slug !== detail.slug) {
+    if (mode === 'manual') {
+      forwardQueue.length = 0;
+    }
+
+    if ((mode === 'manual' || mode === 'next') && currentTrack && currentTrack.slug !== detail.slug) {
       history.push(currentTrack);
       if (history.length > MAX_HISTORY) history.shift();
+    }
+
+    if (mode === 'prev' && currentTrack && currentTrack.slug !== detail.slug) {
+      forwardQueue.push(currentTrack);
     }
 
     currentTrack = detail;
@@ -425,18 +434,25 @@ const playlist = (
   });
 
   function playRandomNext() {
+    if (forwardQueue.length > 0) {
+      const queued = forwardQueue.pop();
+      if (queued) {
+        playTrack(queued, 'next');
+        return;
+      }
+    }
     if (!playlist.length) return;
     const pool = playlist.filter((t) => !recentSlugs.includes(t.slug));
     const candidates = pool.length > 0 ? pool : playlist.filter((t) => t.slug !== currentTrack?.slug);
     const list = candidates.length > 0 ? candidates : playlist;
     const next = list[Math.floor(Math.random() * list.length)];
-    if (next) playTrack(next, true);
+    if (next) playTrack(next, 'next');
   }
 
   restartBtn?.addEventListener('click', () => {
     const prev = history.pop();
     if (prev) {
-      playTrack(prev, false);
+      playTrack(prev, 'prev');
     } else if (audio) {
       audio.currentTime = 0;
     }

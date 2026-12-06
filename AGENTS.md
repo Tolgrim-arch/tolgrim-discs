@@ -21,5 +21,6 @@ Before writing or modifying any code, always align with:
 
 ## Git & Delivery Discipline
 - Commit progressively using **Conventional Commits** (`feat:`, `style:`, `data:`, `fix:`, `docs:`). Never dump everything in 1–2 giant commits.
+- **Co-authoring (Mandatory):** Always include `Co-authored-by: Codex <noreply@openai.com>` in every commit message.
 - Keep `.gitignore` clean (never commit `node_modules/`, `.astro/`, `dist/`, or `RUBRICA.md`).
 - **Hard deadline:** Monday, Dec 7, 23:59. Zero commits on `main` after the deadline.

@@ -27,6 +27,7 @@ const {
     <link rel="icon" type="image/svg+xml" href="/tolgrim-discs/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://is1-ssl.mzstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -38,9 +39,11 @@ const {
     <div transition:persist="holo-mosaic">
       <HoloMosaicBg />
     </div>
-    <Sidebar />
+    <div transition:name="sidebar" transition:animate="none">
+      <Sidebar />
+    </div>
     <div class="relative z-10 flex min-h-screen flex-col pb-44 lg:pl-64">
-      <main class="flex-1">
+      <main class="flex-1" transition:name="page-content">
         <slot />
       </main>
       <Footer />
@@ -64,16 +67,24 @@ const {
     <script>
       const loader = document.getElementById('page-loader');
       const bars = document.getElementById('global-page-loader-bars');
+      let loaderTimer: ReturnType<typeof setTimeout> | null = null;
 
       document.addEventListener('astro:before-preparation', () => {
-        if (loader) {
-          loader.classList.remove('opacity-0', 'pointer-events-none');
-          loader.classList.add('opacity-100');
-        }
-        if (bars) bars.dataset.active = 'true';
+        if (loaderTimer) clearTimeout(loaderTimer);
+        loaderTimer = setTimeout(() => {
+          if (loader) {
+            loader.classList.remove('opacity-0', 'pointer-events-none');
+            loader.classList.add('opacity-100');
+          }
+          if (bars) bars.dataset.active = 'true';
+        }, 280);
       });
 
       const hideLoader = () => {
+        if (loaderTimer) {
+          clearTimeout(loaderTimer);
+          loaderTimer = null;
+        }
         if (loader) {
           loader.classList.add('opacity-0', 'pointer-events-none');
           loader.classList.remove('opacity-100');

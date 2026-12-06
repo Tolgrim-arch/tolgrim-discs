@@ -54,6 +54,7 @@ function isActive(href: string) {
       mainLinks.map((link) => (
         <a
           href={link.href}
+          data-astro-prefetch="load"
           class:list={[
             'rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
             isActive(link.href)
@@ -165,6 +166,7 @@ function isActive(href: string) {
             <li>
               <a
                 href={link.href}
+                data-astro-prefetch="load"
                 class:list={[
                   'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
                   isActive(link.href)

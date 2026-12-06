@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TurntableSpinner from '../components/TurntableSpinner.astro';
+---
+
+<BaseLayout
+  title="404 — Pista no encontrada"
+  description="La página o canción que buscas no existe en TOLGRIM DISCS."
+>
+  <section class="mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-16 text-center sm:px-6 lg:px-8">
+    <div class="w-full rounded-3xl border border-white/15 bg-[#0E0E16]/80 p-8 shadow-2xl backdrop-blur-2xl sm:p-12">
+      <div class="flex justify-center">
+        <TurntableSpinner id="not-found-vinyl" size="md" />
+      </div>
+
+      <p class="mt-6 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+        Error 404 · Lado B vacío
+      </p>
+      <h1 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">
+        Esta pista no está en el disco
+      </h1>
+      <p class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
+        La ruta que intentaste abrir no existe o fue movida. Puedes volver a explorar la colección o
+        buscar directamente en el catálogo.
+      </p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a
+          href="/"
+          class="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+        >
+          Volver a Explorar
+        </a>
+        <a
+          href="/canciones"
+          class="rounded-full border border-white/15 bg-white/5 px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-indigo-400/50 hover:bg-white/10"
+        >
+          Ir al Catálogo (43)
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

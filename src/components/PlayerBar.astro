@@ -5,7 +5,7 @@ import TurntableSpinner from './TurntableSpinner.astro';
 <!-- Expandable Full-Size Turntable Popover ("Now Playing") -->
 <div
   id="turntable-popover"
-  class="fixed right-4 bottom-20 z-50 hidden w-72 rounded-3xl border border-white/15 bg-[#0B0B10]/85 p-5 shadow-2xl backdrop-blur-2xl sm:right-6"
+  class="fixed right-4 bottom-24 z-50 hidden w-72 rounded-3xl border border-white/15 bg-[#0B0B10]/85 p-5 shadow-2xl backdrop-blur-2xl sm:right-6"
 >
   <div class="flex items-center justify-between">
     <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
@@ -37,12 +37,12 @@ import TurntableSpinner from './TurntableSpinner.astro';
   </div>
 </div>
 
-<!-- Persistent Bottom Player Bar -->
+<!-- Floating Glassmorphic Player Bar -->
 <div
   id="player-bar"
-  class="fixed inset-x-0 bottom-0 z-50 border-t border-white/10 bg-[#0B0B10]/75 px-4 py-3 backdrop-blur-2xl lg:left-64"
+  class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-5xl rounded-2xl border border-white/15 bg-[#0B0B10]/70 px-4 py-3 shadow-2xl backdrop-blur-2xl sm:inset-x-6 sm:bottom-4 lg:left-68 lg:right-6"
 >
-  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+  <div class="flex items-center justify-between gap-4">
     <!-- Active Track Info -->
     <div class="flex min-w-0 flex-1 items-center gap-3">
       <button

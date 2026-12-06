@@ -113,6 +113,8 @@ export function extractCountry(origin: string): string {
   if (origin.includes('Reino Unido')) return 'Reino Unido';
   if (origin.includes('EE. UU.')) return 'Estados Unidos';
   if (origin.includes('Australia')) return 'Australia';
+  if (origin.includes('Canadá')) return 'Canadá';
+  if (origin.includes('Suecia')) return 'Suecia';
   return origin;
 }
 

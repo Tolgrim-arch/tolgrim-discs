@@ -214,5 +214,86 @@
     "genre": "Hard Rock",
     "spotlight": false,
     "bio": "Fundada por Ritchie Blackmore con la voz de Ronnie James Dio, pilares del hard rock épico."
+  },
+  {
+    "slug": "mother-mother",
+    "name": "Mother Mother",
+    "origin": "Quadra Island, Canadá",
+    "era": "2005–Presente",
+    "genre": "Indie Rock",
+    "spotlight": false,
+    "bio": "Banda canadiense de indie rock teatral conocida por sus armonías vocales frenéticas, riffs angulares y letras cargadas de ironía y energía."
+  },
+  {
+    "slug": "elton-john",
+    "name": "Elton John",
+    "origin": "Pinner, Reino Unido",
+    "era": "1962–Presente",
+    "genre": "Pop / Glam Rock",
+    "spotlight": false,
+    "bio": "Uno de los compositores e intérpretes más exitosos de la historia, maestro del piano rock y las baladas atemporales."
+  },
+  {
+    "slug": "jackson-5",
+    "name": "Jackson 5",
+    "origin": "Gary, Indiana, EE. UU.",
+    "era": "1964–1990",
+    "genre": "Pop / Soul",
+    "spotlight": false,
+    "bio": "El fenómeno Motown que presentó al mundo a un joven Michael Jackson, dejando himnos inmortales del pop y el soul."
+  },
+  {
+    "slug": "blue-swede",
+    "name": "Blue Swede",
+    "origin": "Estocolmo, Suecia",
+    "era": "1973–1975",
+    "genre": "Pop Rock",
+    "spotlight": false,
+    "bio": "Banda sueca recordada mundialmente por su icónica versión de 'Hooked on a Feeling' y su coro inolvidable."
+  },
+  {
+    "slug": "redbone",
+    "name": "Redbone",
+    "origin": "Los Ángeles, EE. UU.",
+    "era": "1969–Presente",
+    "genre": "Funk Rock / Swamp Rock",
+    "spotlight": false,
+    "bio": "Pioneros del rock nativo americano que fusionaron funk, soul y guitarras en clásicos eternos de los 70."
+  },
+  {
+    "slug": "led-zeppelin",
+    "name": "Led Zeppelin",
+    "origin": "Londres, Reino Unido",
+    "era": "1968–1980",
+    "genre": "Hard Rock",
+    "spotlight": false,
+    "bio": "Referente absoluto del hard rock y el blues pesado, con riffs monumentales y una sección rítmica legendaria."
+  },
+  {
+    "slug": "ramones",
+    "name": "Ramones",
+    "origin": "Nueva York, EE. UU.",
+    "era": "1974–1996",
+    "genre": "Punk Rock",
+    "spotlight": false,
+    "bio": "Los arquitectos del punk rock moderno: velocidad, tres acordes, chaquetas de cuero y himnos directos al grano."
+  },
+  {
+    "slug": "the-clash",
+    "name": "The Clash",
+    "origin": "Londres, Reino Unido",
+    "era": "1976–1986",
+    "genre": "Punk Rock",
+    "spotlight": false,
+    "bio": "La banda más versátil de la primera ola punk británica, mezclando rock, reggae, dub y actitud rebelde."
+  },
+  {
+    "slug": "brenda-lee",
+    "name": "Brenda Lee",
+    "origin": "Atlanta, EE. UU.",
+    "era": "1956–Presente",
+    "genre": "Pop / Country",
+    "spotlight": false,
+    "bio": "Una de las voces más potentes y emotivas de los años 50 y 60, capaz de pasar del rockabilly a baladas desgarradoras."
   }
 ]

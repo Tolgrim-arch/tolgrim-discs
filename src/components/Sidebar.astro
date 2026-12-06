@@ -2,26 +2,26 @@
 const currentPath = Astro.url.pathname;
 
 const mainLinks = [
-  { href: '/', label: 'Explorar', icon: 'compass' },
-  { href: '/canciones', label: 'Catálogo (80)', icon: 'grid' },
-  { href: '/artistas', label: 'Artistas (45)', icon: 'users' },
-  { href: '/generos/indie-rock', label: 'Géneros', icon: 'tag' },
-  { href: '/origen/reino-unido', label: 'Origen', icon: 'globe' },
-  { href: '/decadas/80s', label: 'Décadas', icon: 'clock' },
-  { href: '/acerca', label: 'Acerca', icon: 'info' },
+  { href: '/tolgrim-discs/', label: 'Explorar', icon: 'compass' },
+  { href: '/tolgrim-discs/canciones', label: 'Catálogo (80)', icon: 'grid' },
+  { href: '/tolgrim-discs/artistas', label: 'Artistas (45)', icon: 'users' },
+  { href: '/tolgrim-discs/generos/indie-rock', label: 'Géneros', icon: 'tag' },
+  { href: '/tolgrim-discs/origen/reino-unido', label: 'Origen', icon: 'globe' },
+  { href: '/tolgrim-discs/decadas/80s', label: 'Décadas', icon: 'clock' },
+  { href: '/tolgrim-discs/acerca', label: 'Acerca', icon: 'info' },
 ];
 
 const decadeLinks = [
-  { href: '/decadas/60s', label: 'Años 60' },
-  { href: '/decadas/70s', label: 'Años 70' },
-  { href: '/decadas/80s', label: 'Años 80' },
-  { href: '/decadas/90s', label: 'Años 90' },
-  { href: '/decadas/00s', label: 'Años 2000' },
-  { href: '/decadas/10s', label: 'Años 2010+' },
+  { href: '/tolgrim-discs/decadas/60s', label: 'Años 60' },
+  { href: '/tolgrim-discs/decadas/70s', label: 'Años 70' },
+  { href: '/tolgrim-discs/decadas/80s', label: 'Años 80' },
+  { href: '/tolgrim-discs/decadas/90s', label: 'Años 90' },
+  { href: '/tolgrim-discs/decadas/00s', label: 'Años 2000' },
+  { href: '/tolgrim-discs/decadas/10s', label: 'Años 2010+' },
 ];
 
 function isActive(href: string) {
-  if (href === '/') return currentPath === '/';
+  if (href === '/tolgrim-discs/') return currentPath === '/tolgrim-discs/' || currentPath === '/tolgrim-discs';
   return currentPath.startsWith(href);
 }
 ---

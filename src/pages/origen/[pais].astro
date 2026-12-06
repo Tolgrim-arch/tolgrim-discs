@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TrackCard from '../../components/TrackCard.astro';
+import { getCountries, getArtistsByCountrySlug, getTracksByCountrySlug } from '../../lib/archive';
+
+export function getStaticPaths() {
+  return getCountries().map((country) => ({
+    params: { pais: country.slug },
+    props: { country },
+  }));
+}
+
+const { country } = Astro.props;
+const allCountries = getCountries();
+const countryArtists = getArtistsByCountrySlug(country.slug);
+const countryTracks = getTracksByCountrySlug(country.slug);
+---
+
+<BaseLayout
+  title={`${country.name} — Origen`}
+  description={`Artistas y canciones de ${country.name} en TOLGRIM DISCS.`}
+>
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Country Switcher Pills -->
+    <div class="flex flex-wrap gap-2 border-b border-white/10 pb-5">
+      {
+        allCountries.map((item) => (
+          <a
+            href={`/origen/${item.slug}`}
+            class:list={[
+              'rounded-full border px-4 py-1.5 font-mono text-xs transition-colors backdrop-blur-md',
+              item.slug === country.slug
+                ? 'border-accent bg-accent text-white font-semibold'
+                : 'border-white/15 bg-white/5 text-ink-muted hover:border-indigo-400/50 hover:text-white',
+            ]}
+          >
+            {item.name} ({item.tracksCount})
+          </a>
+        ))
+      }
+    </div>
+
+    <header class="mt-6 rounded-3xl border border-white/15 bg-[#0E0E16]/75 p-6 shadow-xl backdrop-blur-2xl sm:p-8">
+      <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
+        Categoría · País / Origen
+      </p>
+      <h1 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-5xl">
+        {country.name}
+      </h1>
+      <p class="mt-2 text-sm text-ink-muted">
+        {countryArtists.length} artistas · {countryTracks.length} canciones en la colección.
+      </p>
+
+      <div class="mt-5 flex flex-wrap gap-2">
+        {
+          countryArtists.map((artist) => (
+            <a
+              href={`/artistas/${artist.slug}`}
+              class="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs text-white/85 transition-colors hover:border-accent hover:text-accent"
+            >
+              {artist.name}
+            </a>
+          ))
+        }
+      </div>
+    </header>
+
+    <section class="mt-8">
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {countryTracks.map((track) => <TrackCard track={track} />)}
+      </div>
+    </section>
+  </section>
+</BaseLayout>

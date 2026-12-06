@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TrackCard from '../../components/TrackCard.astro';
+import { getGenres, getTracksByGenreSlug } from '../../lib/archive';
+
+export function getStaticPaths() {
+  return getGenres().map((genre) => ({
+    params: { genero: genre.slug },
+    props: { genre },
+  }));
+}
+
+const { genre } = Astro.props;
+const allGenres = getGenres();
+const genreTracks = getTracksByGenreSlug(genre.slug);
+---
+
+<BaseLayout
+  title={`${genre.name} — Género`}
+  description={`Canciones de ${genre.name} en la colección TOLGRIM DISCS.`}
+>
+  <section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Genre Switcher Pills -->
+    <div class="flex flex-wrap gap-2 border-b border-white/10 pb-5">
+      {
+        allGenres.map((item) => (
+          <a
+            href={`/generos/${item.slug}`}
+            class:list={[
+              'rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors backdrop-blur-md',
+              item.slug === genre.slug
+                ? 'border-accent bg-accent text-white font-semibold'
+                : 'border-white/15 bg-white/5 text-ink-muted hover:border-indigo-400/50 hover:text-white',
+            ]}
+          >
+            {item.name} ({item.count})
+          </a>
+        ))
+      }
+    </div>
+
+    <header class="mt-6 rounded-3xl border border-white/15 bg-[#0E0E16]/75 p-6 shadow-xl backdrop-blur-2xl sm:p-8">
+      <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
+        Categoría · Género Musical
+      </p>
+      <h1 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-5xl">
+        {genre.name}
+      </h1>
+      <p class="mt-2 text-sm text-ink-muted">
+        {genreTracks.length} {genreTracks.length === 1 ? 'canción' : 'canciones'} en TOLGRIM DISCS.
+      </p>
+    </header>
+
+    <section class="mt-8">
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {genreTracks.map((track) => <TrackCard track={track} />)}
+      </div>
+    </section>
+  </section>
+</BaseLayout>

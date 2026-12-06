@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import TrackRow from '../../components/TrackRow.astro';
-import { artists, getTracksByArtist } from '../../lib/archive';
+import { artists, getTracksByArtist, extractCountry, slugify } from '../../lib/archive';
 import { fetchItunesTrack } from '../../lib/itunes';
 
 export function getStaticPaths() {
@@ -63,7 +63,12 @@ const leadItunes = leadTrack
                 </span>
               )
             }
-            <span class="font-mono text-xs text-white/75">{artist.origin}</span>
+            <a
+              href={`/origen/${slugify(extractCountry(artist.origin))}`}
+              class="font-mono text-xs text-white/80 underline-offset-4 transition-colors hover:text-accent hover:underline"
+            >
+              {artist.origin}
+            </a>
             <span class="text-white/30">•</span>
             <span class="font-mono text-xs text-white/75">{artist.era}</span>
             <span class="text-white/30">•</span>

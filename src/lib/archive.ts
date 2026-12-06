@@ -74,3 +74,68 @@ export function getRelatedTracks(track: Track, limit = 3): Track[] {
 export function getUniqueGenres(): string[] {
   return Array.from(new Set(tracks.map((t) => t.genre))).sort();
 }
+
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+
+export interface GenreInfo {
+  slug: string;
+  name: string;
+  count: number;
+}
+
+export function getGenres(): GenreInfo[] {
+  return getUniqueGenres().map((name) => ({
+    slug: slugify(name),
+    name,
+    count: tracks.filter((t) => t.genre === name).length,
+  }));
+}
+
+export function getTracksByGenreSlug(genreSlug: string): Track[] {
+  return tracks.filter((t) => slugify(t.genre) === genreSlug);
+}
+
+export interface CountryInfo {
+  slug: string;
+  name: string;
+  artistsCount: number;
+  tracksCount: number;
+}
+
+export function extractCountry(origin: string): string {
+  if (origin.includes('Reino Unido')) return 'Reino Unido';
+  if (origin.includes('EE. UU.')) return 'Estados Unidos';
+  if (origin.includes('Australia')) return 'Australia';
+  return origin;
+}
+
+export function getCountries(): CountryInfo[] {
+  const names = Array.from(new Set(artists.map((a) => extractCountry(a.origin)))).sort();
+  return names.map((name) => {
+    const countryArtists = artists.filter((a) => extractCountry(a.origin) === name);
+    const artistSlugs = new Set(countryArtists.map((a) => a.slug));
+    const countryTracks = tracks.filter((t) => artistSlugs.has(t.artistSlug));
+    return {
+      slug: slugify(name),
+      name,
+      artistsCount: countryArtists.length,
+      tracksCount: countryTracks.length,
+    };
+  });
+}
+
+export function getArtistsByCountrySlug(countrySlug: string): Artist[] {
+  return artists.filter((a) => slugify(extractCountry(a.origin)) === countrySlug);
+}
+
+export function getTracksByCountrySlug(countrySlug: string): Track[] {
+  const artistSlugs = new Set(getArtistsByCountrySlug(countrySlug).map((a) => a.slug));
+  return tracks.filter((t) => artistSlugs.has(t.artistSlug));
+}

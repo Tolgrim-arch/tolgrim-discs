@@ -20,41 +20,6 @@ const playlist = (
 ).filter((t) => Boolean(t.previewUrl));
 ---
 
-<!-- Expandable Full-Size Turntable Popover ("Now Playing") -->
-<div
-  id="turntable-popover"
-  class="fixed right-4 bottom-28 z-50 hidden w-72 rounded-3xl border border-white/15 bg-[#121218]/90 p-5 shadow-2xl backdrop-blur-2xl sm:right-6"
->
-  <div class="flex items-center justify-between">
-    <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
-      Tocadiscos en vivo
-    </span>
-    <button
-      id="turntable-close"
-      type="button"
-      aria-label="Cerrar tocadiscos"
-      class="rounded-full p-1 text-ink-muted transition-colors hover:bg-white/10 hover:text-white"
-    >
-      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
-  </div>
-
-  <div class="mt-4 flex justify-center">
-    <TurntableSpinner id="player-turntable-full" size="full" coverImgId="turntable-label-cover" />
-  </div>
-
-  <div class="mt-4 text-center">
-    <p id="popover-title" class="truncate font-display text-base font-extrabold text-white">
-      Listo para girar
-    </p>
-    <p id="popover-artist" class="mt-0.5 truncate text-xs text-ink-muted">
-      Elige cualquier canción del archivo
-    </p>
-  </div>
-</div>
-
 <!-- Floating Glassmorphic Player Card (Compact Apple / ElasticSlider Style) -->
 <div
   id="player-bar"
@@ -62,16 +27,20 @@ const playlist = (
   class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-lg rounded-2xl border border-white/15 bg-[#121218]/85 px-4 py-3.5 shadow-2xl backdrop-blur-2xl sm:bottom-4 lg:left-64"
 >
   <div class="flex items-center gap-4">
-    <!-- Single Turntable Preview (Click to expand) -->
-    <button
-      id="turntable-trigger"
-      type="button"
-      title="Abrir tocadiscos en grande"
-      aria-label="Abrir tocadiscos en grande"
-      class="shrink-0 rounded-xl transition-transform hover:scale-105"
-    >
-      <TurntableSpinner id="player-turntable" size="md" coverImgId="turntable-mini-cover" />
-    </button>
+    <!-- Album Sleeve + Peeking Spinning Vinyl Disc -->
+    <div class="relative mr-4 h-16 w-16 shrink-0 select-none">
+      <div class="pointer-events-none absolute top-1/2 -right-5 z-0 -translate-y-1/2">
+        <TurntableSpinner id="player-turntable" size="md" coverImgId="turntable-mini-cover" />
+      </div>
+      <div class="relative z-10 h-16 w-16 overflow-hidden rounded-lg border border-white/15 bg-[#181822] shadow-[4px_4px_14px_rgba(0,0,0,0.65)]">
+        <img id="player-cover" src="" alt="" class="hidden h-full w-full object-cover" />
+        <div id="player-placeholder-icon" class="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-500/25 to-purple-500/20 text-white/50">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+          </svg>
+        </div>
+      </div>
+    </div>
 
     <!-- Main Right Column: Title, Elastic Progress, Controls & Elastic Volume -->
     <div class="min-w-0 flex-1">
@@ -215,15 +184,8 @@ const playlist = (
   const volHigh = document.getElementById('elastic-vol-high');
 
   const turntableMini = document.getElementById('player-turntable');
-  const turntableFull = document.getElementById('player-turntable-full');
   const eqBars = document.getElementById('player-eq-bars');
-  const labelCoverFull = document.getElementById('turntable-label-cover') as HTMLImageElement | null;
   const labelCoverMini = document.getElementById('turntable-mini-cover') as HTMLImageElement | null;
-  const popover = document.getElementById('turntable-popover');
-  const popoverTitle = document.getElementById('popover-title');
-  const popoverArtist = document.getElementById('popover-artist');
-  const triggerBtn = document.getElementById('turntable-trigger');
-  const closeBtn = document.getElementById('turntable-close');
 
   const playerBarEl = document.getElementById('player-bar');
   type TrackItem = {
@@ -261,7 +223,6 @@ const playlist = (
     iconPlay?.classList.toggle('hidden', isPlaying);
     iconPause?.classList.toggle('hidden', !isPlaying);
     if (turntableMini) turntableMini.dataset.playing = String(isPlaying);
-    if (turntableFull) turntableFull.dataset.playing = String(isPlaying);
     if (eqBars) eqBars.dataset.active = String(isPlaying);
   }
 
@@ -298,8 +259,6 @@ const playlist = (
         ? detail.artist
         : `${detail.artist} · Adelanto no disponible`;
     }
-    if (popoverTitle) popoverTitle.textContent = detail.title;
-    if (popoverArtist) popoverArtist.textContent = detail.artist;
 
     if (detail.cover) {
       if (coverEl) {
@@ -307,10 +266,6 @@ const playlist = (
         coverEl.alt = detail.title;
         coverEl.classList.remove('hidden');
         placeholderIcon?.classList.add('hidden');
-      }
-      if (labelCoverFull) {
-        labelCoverFull.src = detail.cover;
-        labelCoverFull.classList.remove('hidden');
       }
       if (labelCoverMini) {
         labelCoverMini.src = detail.cover;
@@ -405,9 +360,6 @@ const playlist = (
   });
   seekHit?.addEventListener('pointerup', () => (seekDragging = false));
   seekHit?.addEventListener('pointercancel', () => (seekDragging = false));
-
-  triggerBtn?.addEventListener('click', () => popover?.classList.toggle('hidden'));
-  closeBtn?.addEventListener('click', () => popover?.classList.add('hidden'));
 
   document.addEventListener('click', (e) => {
     const target = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-play-track]');

@@ -24,15 +24,15 @@ const playlist = (
 <div
   id="player-bar"
   data-playlist={JSON.stringify(playlist)}
-  class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-lg rounded-2xl border border-white/15 bg-[#121218]/85 px-4 py-3.5 shadow-2xl backdrop-blur-2xl sm:bottom-4 lg:left-64"
+  class="fixed inset-x-3 bottom-2 z-50 mx-auto max-w-2xl rounded-2xl border border-white/15 bg-[#121218]/85 px-5 py-2.5 shadow-2xl backdrop-blur-2xl sm:bottom-2.5 lg:left-64"
 >
   <div class="flex items-center gap-4">
     <!-- Album Sleeve + Peeking Spinning Vinyl Disc -->
-    <div class="relative mr-4 h-16 w-16 shrink-0 select-none">
-      <div class="pointer-events-none absolute top-1/2 -right-5 z-0 -translate-y-1/2">
+    <div class="relative mr-9 h-20 w-20 shrink-0 select-none">
+      <div class="pointer-events-none absolute top-1/2 -right-9 z-0 -translate-y-1/2 scale-[0.94]">
         <TurntableSpinner id="player-turntable" size="md" coverImgId="turntable-mini-cover" />
       </div>
-      <div class="relative z-10 h-16 w-16 overflow-hidden rounded-lg border border-white/15 bg-[#181822] shadow-[4px_4px_14px_rgba(0,0,0,0.65)]">
+      <div class="relative z-10 h-20 w-20 overflow-hidden rounded-lg border border-white/15 bg-[#181822] shadow-[4px_4px_14px_rgba(0,0,0,0.65)]">
         <img id="player-cover" src="" alt="" class="hidden h-full w-full object-cover" />
         <div id="player-placeholder-icon" class="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-500/25 to-purple-500/20 text-white/50">
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">

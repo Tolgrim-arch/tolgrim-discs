@@ -13,13 +13,18 @@ Deadline: **Monday, Dec 7, 23:59 hrs**.
 - [ ] **Commit:** `feat: scaffold Astro project with Tailwind CSS v4.3 and base layout`
 
 ## Phase 2: Structured Data Layer (Tracks, Artists & Parts)
-- [ ] Create `src/data/artists.json` featuring iconic bands/artists:
-  - **Queen** (dedicated spotlight: *Killer Queen*, *Another One Bites the Dust*, *Bohemian Rhapsody* — linked to Yoshikage Kira & Ungalo).
-  - **King Crimson** (*In the Court of the Crimson King* / *Epitaph* — Diavolo).
-  - **Fleetwood Mac** (*Tusk* — Johnny Joestar).
-  - **Metallica** (*Metallica* / *Master of Puppets* — Risotto Nero).
-  - **Pink Floyd** (*Shine On You Crazy Diamond* — Josuke Higashikata).
-  - **AC/DC** (*Dirty Deeds Done Dirt Cheap* — Funny Valentine).
+- [ ] Create `src/data/artists.json` featuring 10 iconic bands/artists (12+ tracks total):
+  - **Queen** (dedicated spotlight: *Killer Queen*, *Another One Bites the Dust*, *Bohemian Rhapsody* — Yoshikage Kira & Ungalo).
+  - **King Crimson** (*In the Court of the Crimson King* / *Epitaph* — Diavolo, Part 5).
+  - **Fleetwood Mac** (*Tusk* — Johnny Joestar, Part 7).
+  - **Metallica** (*Metallica* / *Master of Puppets* — Risotto Nero, Part 5).
+  - **Pink Floyd** (*Shine On You Crazy Diamond* — Josuke Higashikata, Part 4).
+  - **Red Hot Chili Peppers** (*Red Hot Chili Pepper* — Akira Otoishi, Part 4).
+  - **The Rolling Stones** (*Sticky Fingers* — Bruno Bucciarati, Part 5).
+  - **Prince** (*The Gold Experience* — Giorno Giovanna, Part 5).
+  - **Foo Fighters** (*Foo Fighters* — F.F., Part 6).
+  - **David Bowie** (*Scary Monsters* — Diego Brando, Part 7).
+  - **AC/DC** (*Dirty Deeds Done Dirt Cheap* — Funny Valentine, Part 7).
 - [ ] Create `src/data/tracks.json` with full schema: `slug`, `title`, `artistSlug`, `album`, `year`, `genre`, `duration`, `standName`, `standUser`, `partSlug`, `partName`, `characterBio` (spoiler-free, in Spanish), `mangaCorrelation` (in Spanish), `cover`.
 - [ ] Create `src/data/parts.json` with Part metadata (Part 4, Part 5, Part 6, Part 7) and newcomer-friendly synopsis in Spanish.
 - [ ] Create `src/lib/archive.ts` helper functions for clean cross-referencing (tracks by artist, tracks by Part, related tracks, safe lookups).

@@ -313,5 +313,95 @@
     "genre": "Musical / Hip-Hop",
     "spotlight": false,
     "bio": "Compositor, letrista y dramaturgo creador de Hamilton, revolucionando el teatro musical al cruzar hip-hop, R&B y narrativa histórica."
+  },
+  {
+    "slug": "tyler-the-creator",
+    "name": "Tyler, The Creator",
+    "origin": "Los Ángeles, EE. UU.",
+    "era": "2007–Presente",
+    "genre": "Hip-Hop",
+    "spotlight": false,
+    "bio": "Productor y rapero californiano reconocido por su evolución sonora hacia arreglos cinematográficos, neo-soul y hip-hop alternativo."
+  },
+  {
+    "slug": "eminem",
+    "name": "Eminem",
+    "origin": "Detroit, EE. UU.",
+    "era": "1988–Presente",
+    "genre": "Hip-Hop",
+    "spotlight": false,
+    "bio": "Uno de los letristas más técnicos e influyentes del rap mundial, famoso por su velocidad lírica, humor ácido y storytelling intenso."
+  },
+  {
+    "slug": "sidney-gish",
+    "name": "Sidney Gish",
+    "origin": "Boston, EE. UU.",
+    "era": "2016–Presente",
+    "genre": "Indie Pop",
+    "spotlight": false,
+    "bio": "Cantautora de indie pop lo-fi conocida por sus letras ingeniosas, guitarras limpias y arreglos grabados en dormitorio."
+  },
+  {
+    "slug": "imogen-heap",
+    "name": "Imogen Heap",
+    "origin": "Londres, Reino Unido",
+    "era": "1994–Presente",
+    "genre": "Electropop",
+    "spotlight": false,
+    "bio": "Productora y vocalista británica pionera en el uso del vocoder, capas electrónicas etéreas y tecnología musical experimental."
+  },
+  {
+    "slug": "the-cardigans",
+    "name": "The Cardigans",
+    "origin": "Jönköping, Suecia",
+    "era": "1992–Presente",
+    "genre": "Indie Pop",
+    "spotlight": false,
+    "bio": "Banda sueca que conquistó los 90 combinando melodías pop luminosas con letras irónicas y producción impecable."
+  },
+  {
+    "slug": "calvin-harris",
+    "name": "Calvin Harris",
+    "origin": "Dumfries, Reino Unido",
+    "era": "2002–Presente",
+    "genre": "Electrónica",
+    "spotlight": false,
+    "bio": "DJ y productor escocés que fusionó música electrónica de estadios con funk, disco y colaboraciones de primer nivel."
+  },
+  {
+    "slug": "dominic-fike",
+    "name": "Dominic Fike",
+    "origin": "Naples, EE. UU.",
+    "era": "2017–Presente",
+    "genre": "Indie Pop",
+    "spotlight": false,
+    "bio": "Cantante y guitarrista estadounidense que cruza indie pop, hip-hop y rock alternativo con melodías pegadizas."
+  },
+  {
+    "slug": "brooksie",
+    "name": "Brooksie",
+    "origin": "Los Ángeles, EE. UU.",
+    "era": "2019–Presente",
+    "genre": "Indie Pop",
+    "spotlight": false,
+    "bio": "Proyecto de pop alternativo contemporáneo marcado por líneas de bajo limpias, sintetizadores suaves y estética nocturna."
+  },
+  {
+    "slug": "hayley-kiyoko",
+    "name": "Hayley Kiyoko",
+    "origin": "Los Ángeles, EE. UU.",
+    "era": "2007–Presente",
+    "genre": "Pop",
+    "spotlight": false,
+    "bio": "Cantante, compositora y directora de synth-pop moderno con estribillos emocionales y producción bailable."
+  },
+  {
+    "slug": "she-and-him",
+    "name": "She & Him",
+    "origin": "Los Ángeles, EE. UU.",
+    "era": "2006–Presente",
+    "genre": "Indie Folk",
+    "spotlight": false,
+    "bio": "Dúo formado por Zooey Deschanel y M. Ward que rescata el sonido cálido del folk pop de los años 60."
   }
 ]

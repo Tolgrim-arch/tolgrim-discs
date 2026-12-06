@@ -71,17 +71,23 @@ function isActive(href: string) {
     aria-label="Abrir navegación"
     aria-expanded="false"
     aria-controls="mobile-drawer"
-    class="rounded-xl border border-white/15 bg-white/5 p-2 text-ink transition-colors hover:bg-white/10 md:hidden"
+    data-open="false"
+    class="group relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-ink transition-all duration-300 hover:bg-white/10 active:scale-95 md:hidden"
   >
-    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-      <path id="menu-open-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-      <path id="menu-close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-    </svg>
+    <span class="relative flex h-4 w-5 flex-col items-center justify-between">
+      <span class="menu-line-1 block h-0.5 w-full origin-center rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+      <span class="menu-line-2 block h-0.5 w-full origin-center rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+      <span class="menu-line-3 block h-0.5 w-full origin-center rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>
+    </span>
   </button>
 </header>
 
-<!-- Mobile Drawer -->
-<div id="mobile-drawer" class="fixed inset-x-0 top-[57px] z-40 hidden border-b border-white/10 bg-[#0B0B10]/90 px-4 py-4 shadow-2xl backdrop-blur-2xl lg:hidden">
+<!-- Mobile Drawer (Smooth Morph & Glassmorphic) -->
+<div
+  id="mobile-drawer"
+  data-open="false"
+  class="pointer-events-none fixed inset-x-3 top-[68px] z-40 origin-top -translate-y-3 scale-[0.97] rounded-2xl border border-white/15 bg-[#0B0B10]/90 px-4 py-4 opacity-0 shadow-2xl backdrop-blur-2xl transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden"
+>
   <nav aria-label="Navegación móvil" class="space-y-4">
     <div class="space-y-1">
       {
@@ -233,18 +239,34 @@ function isActive(href: string) {
   </div>
 </aside>
 
+<style>
+  #mobile-menu-btn[data-open='true'] .menu-line-1 {
+    transform: translateY(7px) rotate(45deg);
+  }
+  #mobile-menu-btn[data-open='true'] .menu-line-2 {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  #mobile-menu-btn[data-open='true'] .menu-line-3 {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  #mobile-drawer[data-open='true'] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+</style>
+
 <script>
   document.addEventListener('astro:page-load', () => {
     const btn = document.getElementById('mobile-menu-btn');
     const drawer = document.getElementById('mobile-drawer');
-    const openIcon = document.getElementById('menu-open-icon');
-    const closeIcon = document.getElementById('menu-close-icon');
 
     btn?.addEventListener('click', () => {
-      const isHidden = drawer?.classList.toggle('hidden');
-      btn.setAttribute('aria-expanded', String(!isHidden));
-      openIcon?.classList.toggle('hidden', !isHidden);
-      closeIcon?.classList.toggle('hidden', Boolean(isHidden));
+      const next = btn.dataset.open !== 'true';
+      btn.dataset.open = String(next);
+      btn.setAttribute('aria-expanded', String(next));
+      if (drawer) drawer.dataset.open = String(next);
     });
   });
 </script>

@@ -1,7 +1,7 @@
 ---
 /*
- * From Uiverse.io by TheAbieza - https://uiverse.io/TheAbieza/nasty-vampirebat-71
- * MIT License, Copyright (c) TheAbieza
+ * Inspired by Uiverse.io by TheAbieza - https://uiverse.io/TheAbieza/nasty-vampirebat-71
+ * Redesigned as a crisp, high-DPI dark vinyl disc for TOLGRIM DISCS.
  */
 interface Props {
   id?: string;
@@ -9,144 +9,117 @@ interface Props {
   coverImgId?: string;
 }
 
-const { id = 'turntable-spinner', size = 'sm', coverImgId } = Astro.props;
+const { id = 'turntable-spinner', size = 'md', coverImgId } = Astro.props;
 ---
 
 <div
   id={id}
   class:list={[
-    'uiv-turntable-wrap',
-    size === 'full' ? 'uiv-size-full' : size === 'md' ? 'uiv-size-md' : 'uiv-size-sm',
+    'vinyl-disc',
+    size === 'full' ? 'vinyl-full' : size === 'sm' ? 'vinyl-sm' : 'vinyl-md',
   ]}
   data-playing="false"
   aria-hidden="true"
 >
-  <div class="uiv-container">
-    <div class="uiv-plate">
-      <div class="uiv-black">
-        <div class="uiv-border">
-          <div class="uiv-white">
-            {
-              coverImgId && (
-                <img
-                  id={coverImgId}
-                  src=""
-                  alt=""
-                  class="uiv-label-cover hidden"
-                />
-              )
-            }
-            <div class="uiv-center"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="uiv-player">
-      <div class="uiv-rect"></div>
-      <div class="uiv-circ"></div>
+  <div class="vinyl-rotor">
+    <div class="vinyl-sheen"></div>
+    <div class="vinyl-label">
+      {
+        coverImgId && (
+          <img
+            id={coverImgId}
+            src=""
+            alt=""
+            class="vinyl-cover hidden"
+          />
+        )
+      }
+      <div class="vinyl-spindle"></div>
     </div>
   </div>
 </div>
 
 <style>
-  .uiv-turntable-wrap {
+  .vinyl-disc {
     position: relative;
+    border-radius: 9999px;
     flex-shrink: 0;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(255, 255, 255, 0.22);
   }
 
-  .uiv-size-sm {
+  .vinyl-sm {
     width: 44px;
     height: 44px;
-    overflow: hidden;
-    border-radius: 6px;
   }
 
-  .uiv-size-md {
-    width: 80px;
-    height: 80px;
-    overflow: hidden;
-    border-radius: 10px;
+  .vinyl-md {
+    width: 76px;
+    height: 76px;
   }
 
-  .uiv-size-full {
-    width: 180px;
-    height: 180px;
+  .vinyl-full {
+    width: 176px;
+    height: 176px;
   }
 
-  .uiv-container {
-    width: 175px;
-    height: 175px;
-    background: linear-gradient(145deg, #1E1E2C 0%, #101018 100%);
-    border-radius: 18px;
-    border: 2px solid rgba(255, 255, 255, 0.14);
+  .vinyl-rotor {
     position: relative;
-    box-shadow: inset 0 2px 12px rgba(255, 255, 255, 0.06);
-  }
-
-  .uiv-size-sm .uiv-container {
-    transform: scale(0.25);
-    transform-origin: top left;
-  }
-
-  .uiv-size-md .uiv-container {
-    transform: scale(0.455);
-    transform-origin: top left;
-  }
-
-  .uiv-plate {
-    width: fit-content;
-  }
-
-  .uiv-plate .uiv-black,
-  .uiv-plate .uiv-white,
-  .uiv-plate .uiv-center,
-  .uiv-plate .uiv-border {
-    border-radius: 100%;
-  }
-
-  .uiv-container,
-  .uiv-plate .uiv-black,
-  .uiv-plate .uiv-white,
-  .uiv-plate .uiv-border {
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .uiv-plate .uiv-black {
-    width: 148px;
-    height: 148px;
-    background: radial-gradient(circle, #181822 0%, #08080C 68%, #1C1C28 100%);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
-    animation: uiv-rotation 2.8s infinite linear;
+    background:
+      repeating-radial-gradient(
+        circle at center,
+        #181822 0px,
+        #181822 2px,
+        #0b0b10 3px,
+        #0b0b10 5px
+      );
+    animation: vinyl-spin 3.2s linear infinite;
     animation-play-state: paused;
   }
 
-  .uiv-turntable-wrap[data-playing='true'] .uiv-plate .uiv-black {
+  .vinyl-disc[data-playing='true'] .vinyl-rotor {
     animation-play-state: running;
   }
 
-  @keyframes uiv-rotation {
-    from {
-      transform: rotate(0deg);
-    }
-
-    to {
-      transform: rotate(359deg);
-    }
+  .vinyl-sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: conic-gradient(
+      from 30deg,
+      transparent 0deg,
+      rgba(255, 255, 255, 0.22) 32deg,
+      transparent 68deg,
+      transparent 180deg,
+      rgba(165, 180, 252, 0.24) 212deg,
+      transparent 248deg,
+      transparent 360deg
+    );
+    pointer-events: none;
   }
 
-  .uiv-plate .uiv-white {
-    width: 78px;
-    height: 78px;
-    background: linear-gradient(135deg, #4F46E5, #818CF8);
+  .vinyl-label {
     position: relative;
+    width: 48%;
+    height: 48%;
+    border-radius: 9999px;
     overflow: hidden;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4F46E5, #A855F7);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28);
+    z-index: 2;
   }
 
-  .uiv-label-cover {
+  .vinyl-cover {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -154,56 +127,22 @@ const { id = 'turntable-spinner', size = 'sm', coverImgId } = Astro.props;
     object-fit: cover;
   }
 
-  .uiv-plate .uiv-center {
-    width: 16px;
-    height: 16px;
-    background-color: #0B0B10;
-    border: 2px solid rgba(255, 255, 255, 0.35);
+  .vinyl-spindle {
     position: relative;
-    z-index: 2;
+    width: 24%;
+    height: 24%;
+    border-radius: 9999px;
+    background: #09090d;
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.45);
+    z-index: 3;
   }
 
-  .uiv-plate .uiv-border {
-    width: 114px;
-    height: 114px;
-    border-top: 2px solid rgba(165, 180, 252, 0.55);
-    border-bottom: 2px solid rgba(165, 180, 252, 0.55);
-    border-left: 2px solid rgba(255, 255, 255, 0.06);
-    border-right: 2px solid rgba(255, 255, 255, 0.06);
-  }
-
-  .uiv-player {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    width: fit-content;
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    margin-bottom: 10px;
-    margin-right: 10px;
-    rotate: -42deg;
-  }
-
-  .uiv-player .uiv-circ {
-    width: 24px;
-    height: 24px;
-    background: radial-gradient(circle at 35% 35%, #A5B4FC, #4F46E5);
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    border-radius: 100%;
-    z-index: 1;
-    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.5);
-  }
-
-  .uiv-player .uiv-rect {
-    width: 8px;
-    height: 54px;
-    background: linear-gradient(180deg, #F8FAFC 0%, #94A3B8 100%);
-    border-radius: 999px;
-    position: absolute;
-    bottom: 0;
-    margin-bottom: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  @keyframes vinyl-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
   }
 </style>

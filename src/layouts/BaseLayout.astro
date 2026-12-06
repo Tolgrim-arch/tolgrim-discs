@@ -36,7 +36,7 @@ const {
     <ClientRouter />
   </head>
   <body class="bg-transparent text-ink min-h-screen selection:bg-accent selection:text-white">
-    <div transition:persist="holo-mosaic">
+    <div transition:persist="holo-mosaic" transition:name="holo-mosaic" transition:animate="none">
       <HoloMosaicBg />
     </div>
     <div transition:name="sidebar" transition:animate="none">
@@ -48,7 +48,7 @@ const {
       </main>
       <Footer />
     </div>
-    <div transition:persist="player-bar">
+    <div transition:persist="player-bar" transition:name="player-bar" transition:animate="none">
       <PlayerBar />
     </div>
 

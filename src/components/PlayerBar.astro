@@ -471,5 +471,7 @@ const playlist = (
     if (remainingEl) remainingEl.textContent = `-${formatTime(audio.duration - audio.currentTime)}`;
   });
 
-  audio?.addEventListener('ended', () => syncIcons(false));
+  audio?.addEventListener('ended', () => {
+    playRandomNext();
+  });
 </script>

@@ -17,7 +17,10 @@
     "characterBio": "Yoshikage Kira es un oficinista de 33 años obsesionado con llevar una vida tranquila, rutinaria y sin llamar la atención en el pueblo de Morioh. Detrás de sus trajes impecables y modales refinados se esconde uno de los antagonistas más perturbadores del manga.",
     "mangaCorrelation": "La letra de Freddie Mercury describe a una figura elegante, refinada y letal al instante ('dynamite with a laser beam'). Esa mezcla de sofisticación aristocrática y peligro explosivo define tanto la fachada de Kira como el poder de su Stand para convertir cualquier objeto en una bomba silenciosa.",
     "featured": true,
-    "palette": ["#2B193D", "#D4AF37"]
+    "palette": [
+      "#2B193D",
+      "#D4AF37"
+    ]
   },
   {
     "slug": "another-one-bites-the-dust",
@@ -37,7 +40,10 @@
     "characterBio": "Cuando la identidad secreta de Yoshikage Kira se ve acorralada, su desesperación por proteger su paz cotidiana lo lleva a evolucionar su habilidad hasta un nivel casi invencible.",
     "mangaCorrelation": "El bajo hipnótico y repetitivo de John Deacon transmite la sensación de un reloj implacable del que nadie escapa. En el manga, la habilidad atrapa el tiempo en un bucle mortal donde cada persona que descubre el secreto 'muerde el polvo' una y otra vez.",
     "featured": true,
-    "palette": ["#1F1A2E", "#E63946"]
+    "palette": [
+      "#1F1A2E",
+      "#E63946"
+    ]
   },
   {
     "slug": "shine-on-you-crazy-diamond",
@@ -57,7 +63,10 @@
     "characterBio": "Josuke es un estudiante de secundaria amable, bromista y protector de su pueblo natal (aunque pierde la calma al instante si alguien insulta su peinado). Representa el corazón cálido y humano de Morioh.",
     "mangaCorrelation": "La suite de Pink Floyd es un homenaje lleno de nostalgia y afecto hacia un amigo perdido. De forma paralela, el poder de Crazy Diamond consiste en restaurar y sanar cualquier objeto o persona rota, simbolizando la empatía de Josuke frente a la destrucción.",
     "featured": true,
-    "palette": ["#1B263B", "#72B5E8"]
+    "palette": [
+      "#1B263B",
+      "#72B5E8"
+    ]
   },
   {
     "slug": "red-hot-chili-pepper",
@@ -77,7 +86,10 @@
     "characterBio": "Akira Otoishi es un guitarrista arrogante y ambicioso que sueña con convertirse en una estrella de rock mientras siembra el caos en Morioh desde las sombras usando la red eléctrica de la ciudad.",
     "mangaCorrelation": "Así como el sonido de los Chili Peppers estalla con energía eléctrica, velocidad y descaro juvenil, este Stand se alimenta directamente de la electricidad y viaja por cables de alta tensión con una actitud tan explosiva como un solo de guitarra.",
     "featured": false,
-    "palette": ["#2D1418", "#F4A261"]
+    "palette": [
+      "#2D1418",
+      "#F4A261"
+    ]
   },
   {
     "slug": "highway-star",
@@ -97,7 +109,10 @@
     "characterBio": "Yuya Fungami es un motociclista vanidoso y carismático que, tras un accidente, utiliza su Stand a distancia para drenar vitalidad de otros mientras descansa en un hospital.",
     "mangaCorrelation": "El clásico de Deep Purple es puro vértigo sobre el asfalto. En el manga da nombre a una persecución icónica a 60 km/h por las calles de Morioh, donde detenerse significa ser alcanzado sin remedio.",
     "featured": false,
-    "palette": ["#1E1B2E", "#9D4EDD"]
+    "palette": [
+      "#1E1B2E",
+      "#9D4EDD"
+    ]
   },
   {
     "slug": "in-the-court-of-the-crimson-king",
@@ -117,7 +132,10 @@
     "characterBio": "Diavolo es el jefe invisible de la mafia italiana Passione. Nadie conoce su rostro ni su pasado; vive consumido por la paranoia de borrar cualquier rastro de su propia existencia.",
     "mangaCorrelation": "La obra maestra de King Crimson evoca la corte de un monarca paranoico rodeado de caos y profecías ('Epitaph'). Su Stand borra fragmentos de tiempo y solo deja los resultados, encarnando la obsesión de Diavolo por controlar el destino sin ser visto.",
     "featured": true,
-    "palette": ["#3A0F1A", "#E63946"]
+    "palette": [
+      "#3A0F1A",
+      "#E63946"
+    ]
   },
   {
     "slug": "metallica",
@@ -137,7 +155,10 @@
     "characterBio": "Risotto Nero es el líder frío, calculador y silencioso de La Squadra, un grupo de asesinos que busca venganza contra el jefe de la mafia italiana.",
     "mangaCorrelation": "El nombre de la banda se traduce en una habilidad literal y brutal: manipular el hierro presente en la sangre y el entorno mediante magnetismo. Al igual que el thrash metal de Metallica, Risotto es oscuro, implacable y quirúrgicamente agresivo.",
     "featured": true,
-    "palette": ["#16181F", "#94A3B8"]
+    "palette": [
+      "#16181F",
+      "#94A3B8"
+    ]
   },
   {
     "slug": "sticky-fingers",
@@ -157,7 +178,10 @@
     "characterBio": "Bruno Bucciarati es un capo de la mafia con un código moral inquebrantable. Protege a los marginados de Nápoles y se convierte en el mentor y líder espiritual del grupo protagonista.",
     "mangaCorrelation": "La portada original del vinilo de 1971 incluía una cremallera metálica real. Araki transformó ese ícono del diseño pop en un poder capaz de abrir cierres en paredes, objetos o cuerpos, reflejando el rol de Bruno como quien 'abre caminos' donde nadie más puede.",
     "featured": false,
-    "palette": ["#16243D", "#D4AF37"]
+    "palette": [
+      "#16243D",
+      "#D4AF37"
+    ]
   },
   {
     "slug": "the-gold-experience",
@@ -177,7 +201,10 @@
     "characterBio": "Giorno Giovanna es un joven de 15 años sereno, elegante y decidido a escalar hasta la cima de la mafia italiana para limpiar las calles de Nápoles.",
     "mangaCorrelation": "El álbum de Prince rebosa lujo, sensualidad y renovación creativa. Gold Experience otorga vida a objetos inanimados —convirtiendo piedras en flores o animales—, un reflejo directo del idealismo luminoso de Giorno en medio de un mundo criminal.",
     "featured": false,
-    "palette": ["#2E230B", "#E5C158"]
+    "palette": [
+      "#2E230B",
+      "#E5C158"
+    ]
   },
   {
     "slug": "black-sabbath",
@@ -197,7 +224,10 @@
     "characterBio": "Polpo es un capo mafioso que opera desde una celda de lujo y somete a los aspirantes de la organización a una prueba silenciosa con un encendedor que jamás debe apagarse.",
     "mangaCorrelation": "La canción inaugural del heavy metal abre con campanas fúnebres y una figura oscura observando desde las sombras. El Stand homónimo solo puede moverse de sombra en sombra, convirtiendo la luz del sol en la única salvación.",
     "featured": false,
-    "palette": ["#12101A", "#7C3AED"]
+    "palette": [
+      "#12101A",
+      "#7C3AED"
+    ]
   },
   {
     "slug": "purple-haze",
@@ -217,7 +247,10 @@
     "characterBio": "Pannacotta Fugo es un joven prodigio de intelecto brillante que lucha constantemente contra ataques de ira reprimida que ni él mismo logra dominar.",
     "mangaCorrelation": "La distorsión salvaje y la 'neblina púrpura' que nubla la mente en la canción de Hendrix se materializan en un Stand feroz que libera un virus letal sin distinguir entre aliados y enemigos, simbolizando la furia incontrolable de Fugo.",
     "featured": false,
-    "palette": ["#26133B", "#C084FC"]
+    "palette": [
+      "#26133B",
+      "#C084FC"
+    ]
   },
   {
     "slug": "aerosmith",
@@ -237,7 +270,10 @@
     "characterBio": "Narancia es el miembro más impulsivo, leal y entusiasta del escuadrón de Bucciarati. Pese a una infancia dura en la calle, conserva una energía desbordante.",
     "mangaCorrelation": "El espíritu callejero, veloz y ruidoso de la banda de Boston encaja con un Stand en forma de avión de combate en miniatura equipado con radar, siempre listo para lanzarse al ataque sin pensarlo dos veces.",
     "featured": false,
-    "palette": ["#2C1912", "#F97316"]
+    "palette": [
+      "#2C1912",
+      "#F97316"
+    ]
   },
   {
     "slug": "bohemian-rhapsody",
@@ -257,7 +293,10 @@
     "characterBio": "Ungalo es un personaje atormentado por el resentimiento hacia la realidad, que encuentra en su poder la forma definitiva de desatar la fantasía sobre el mundo entero.",
     "mangaCorrelation": "'Is this the real life? Is this just fantasy?' La pregunta inicial del himno de Queen es literalmente el núcleo de este arco: todos los personajes ficticios de cuentos, pinturas y literatura cobran vida y borran la frontera entre realidad y ficción.",
     "featured": true,
-    "palette": ["#1B1630", "#D4AF37"]
+    "palette": [
+      "#1B1630",
+      "#D4AF37"
+    ]
   },
   {
     "slug": "made-in-heaven",
@@ -277,7 +316,10 @@
     "characterBio": "Enrico Pucci es un sacerdote carismático y convencido de que sus acciones extremas conducirán a la humanidad hacia una paz espiritual definitiva.",
     "mangaCorrelation": "El último álbum de estudio de Queen suena celestial, solemne y definitivo. En Stone Ocean, la referencia adopta un tono épico y trascendental: acelerar el tiempo del universo entero bajo la convicción de estar cumpliendo una voluntad divina.",
     "featured": false,
-    "palette": ["#1E2235", "#F8FAFC"]
+    "palette": [
+      "#1E2235",
+      "#F8FAFC"
+    ]
   },
   {
     "slug": "foo-fighters",
@@ -297,7 +339,10 @@
     "characterBio": "F.F. comienza como una colonia de plancton que adquiere conciencia propia y aprende, gracias a la amistad, qué significa realmente tener recuerdos, identidad y un alma.",
     "mangaCorrelation": "Así como la banda nació como un proyecto de renacimiento personal tras una pérdida, F.F. representa la curiosidad vital, la lealtad incondicional y el deseo de existir con plenitud.",
     "featured": false,
-    "palette": ["#0F2A2A", "#2DD4BF"]
+    "palette": [
+      "#0F2A2A",
+      "#2DD4BF"
+    ]
   },
   {
     "slug": "whitesnake",
@@ -317,7 +362,10 @@
     "characterBio": "Antes de revelar su plan maestro, el padre Pucci mueve los hilos dentro de la prisión Green Dolphin Street con paciencia, manipulación psicológica y serenidad inquietante.",
     "mangaCorrelation": "La serpiente blanca simboliza tentación y engaño calculado. Su habilidad de extraer memorias y poderes en forma de discos físicos refleja la frialdad con la que Pucci reescribe el destino de los demás.",
     "featured": false,
-    "palette": ["#1D1D24", "#CBD5E1"]
+    "palette": [
+      "#1D1D24",
+      "#CBD5E1"
+    ]
   },
   {
     "slug": "tusk",
@@ -337,7 +385,10 @@
     "characterBio": "Johnny Joestar es un ex-jockey prodigio que perdió el uso de sus piernas y su propósito de vida. Al inscribirse en la carrera Steel Ball Run, inicia un viaje brutal de redención personal.",
     "mangaCorrelation": "El álbum 'Tusk' fue una apuesta experimental y cruda tras el éxito comercial de Fleetwood Mac. Igual que esa evolución sin red de seguridad, el Stand de Johnny evoluciona en cuatro actos progresivos que reflejan su crecimiento físico y emocional.",
     "featured": true,
-    "palette": ["#2E1929", "#F472B6"]
+    "palette": [
+      "#2E1929",
+      "#F472B6"
+    ]
   },
   {
     "slug": "scary-monsters",
@@ -357,7 +408,10 @@
     "characterBio": "Diego Brando es un jinete británico brillante, ambicioso y despiadado que compite en la Steel Ball Run decidido a conquistar la cima social que siempre se le negó.",
     "mangaCorrelation": "La canción de Bowie mezcla tensión frenética, alienación y una transformación salvaje. En el manga, Diego adopta un poder prehistórico y depredador que potencia su instinto competitivo y su carisma inquietante.",
     "featured": false,
-    "palette": ["#142B22", "#34D399"]
+    "palette": [
+      "#142B22",
+      "#34D399"
+    ]
   },
   {
     "slug": "dirty-deeds-done-dirt-cheap",
@@ -377,7 +431,10 @@
     "characterBio": "Funny Valentine es el vigésimo tercer presidente de los Estados Unidos y el cerebro oculto detrás de la carrera transcontinental. Convencido de su deber patriótico, está dispuesto a todo por su nación.",
     "mangaCorrelation": "El contraste es magistral: un presidente solemne con discurso noble cuyo Stand lleva el nombre de un himno irreverente de AC/DC sobre hacer el trabajo sucio sin remordimientos, exponiendo la hipocresía detrás del poder político.",
     "featured": false,
-    "palette": ["#2A172B", "#60A5FA"]
+    "palette": [
+      "#2A172B",
+      "#60A5FA"
+    ]
   },
   {
     "slug": "catch-the-rainbow",
@@ -397,7 +454,10 @@
     "characterBio": "Blackmore es un agente leal y melancólico al servicio del presidente, reconocible por su máscara y su extraña fascinación por los días de tormenta.",
     "mangaCorrelation": "La balada de Rainbow transmite belleza efímera y melancolía. Su Stand le permite caminar sobre las gotas de lluvia suspendidas en el aire —una imagen poética e inolvidable que solo existe mientras dura la tormenta.",
     "featured": false,
-    "palette": ["#132238", "#38BDF8"]
+    "palette": [
+      "#132238",
+      "#38BDF8"
+    ]
   },
   {
     "slug": "dont-stop-me-now",
@@ -413,7 +473,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2B193D", "#FA243C"]
+    "palette": [
+      "#2B193D",
+      "#FA243C"
+    ]
   },
   {
     "slug": "under-pressure",
@@ -429,7 +492,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E1B2E", "#F59E0B"]
+    "palette": [
+      "#1E1B2E",
+      "#F59E0B"
+    ]
   },
   {
     "slug": "somebody-to-love",
@@ -445,7 +511,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#16141F", "#E5C158"]
+    "palette": [
+      "#16141F",
+      "#E5C158"
+    ]
   },
   {
     "slug": "tnt",
@@ -461,7 +530,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2D1418", "#EF4444"]
+    "palette": [
+      "#2D1418",
+      "#EF4444"
+    ]
   },
   {
     "slug": "ballbreaker",
@@ -477,7 +549,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#18181B", "#F97316"]
+    "palette": [
+      "#18181B",
+      "#F97316"
+    ]
   },
   {
     "slug": "heaven-knows-im-miserable-now",
@@ -493,7 +568,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#1B263B", "#60A5FA"]
+    "palette": [
+      "#1B263B",
+      "#60A5FA"
+    ]
   },
   {
     "slug": "there-is-a-light-that-never-goes-out",
@@ -509,7 +587,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#0F2A2A", "#34D399"]
+    "palette": [
+      "#0F2A2A",
+      "#34D399"
+    ]
   },
   {
     "slug": "man-in-the-mirror",
@@ -525,7 +606,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#18181B", "#FA243C"]
+    "palette": [
+      "#18181B",
+      "#FA243C"
+    ]
   },
   {
     "slug": "chicago",
@@ -541,7 +625,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2E230B", "#E5C158"]
+    "palette": [
+      "#2E230B",
+      "#E5C158"
+    ]
   },
   {
     "slug": "bad",
@@ -557,7 +644,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#12101A", "#E63946"]
+    "palette": [
+      "#12101A",
+      "#E63946"
+    ]
   },
   {
     "slug": "creep",
@@ -573,7 +663,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E293B", "#FACC15"]
+    "palette": [
+      "#1E293B",
+      "#FACC15"
+    ]
   },
   {
     "slug": "karma-police",
@@ -589,7 +682,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#1E293B", "#38BDF8"]
+    "palette": [
+      "#1E293B",
+      "#38BDF8"
+    ]
   },
   {
     "slug": "505",
@@ -605,7 +701,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#26133B", "#F472B6"]
+    "palette": [
+      "#26133B",
+      "#F472B6"
+    ]
   },
   {
     "slug": "do-i-wanna-know",
@@ -621,7 +720,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#0B0A0F", "#F8FAFC"]
+    "palette": [
+      "#0B0A0F",
+      "#F8FAFC"
+    ]
   },
   {
     "slug": "new-person-same-old-mistakes",
@@ -637,7 +739,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#2E1929", "#A855F7"]
+    "palette": [
+      "#2E1929",
+      "#A855F7"
+    ]
   },
   {
     "slug": "borderline",
@@ -653,7 +758,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#3A0F1A", "#F97316"]
+    "palette": [
+      "#3A0F1A",
+      "#F97316"
+    ]
   },
   {
     "slug": "loser",
@@ -669,7 +777,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E1B2E", "#EC4899"]
+    "palette": [
+      "#1E1B2E",
+      "#EC4899"
+    ]
   },
   {
     "slug": "dracula",
@@ -685,7 +796,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1A1025", "#EF4444"]
+    "palette": [
+      "#1A1025",
+      "#EF4444"
+    ]
   },
   {
     "slug": "come-as-you-are",
@@ -701,7 +815,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#0C2D48", "#38BDF8"]
+    "palette": [
+      "#0C2D48",
+      "#38BDF8"
+    ]
   },
   {
     "slug": "smells-like-teen-spirit",
@@ -717,7 +834,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#0C2D48", "#0EA5E9"]
+    "palette": [
+      "#0C2D48",
+      "#0EA5E9"
+    ]
   },
   {
     "slug": "feel-good-inc",
@@ -733,7 +853,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#16181F", "#22C55E"]
+    "palette": [
+      "#16181F",
+      "#22C55E"
+    ]
   },
   {
     "slug": "clint-eastwood",
@@ -749,7 +872,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#142B22", "#84CC16"]
+    "palette": [
+      "#142B22",
+      "#84CC16"
+    ]
   },
   {
     "slug": "on-melancholy-hill",
@@ -765,7 +891,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2E1929", "#FB923C"]
+    "palette": [
+      "#2E1929",
+      "#FB923C"
+    ]
   },
   {
     "slug": "hayloft",
@@ -781,7 +910,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#1E1B2E", "#F43F5E"]
+    "palette": [
+      "#1E1B2E",
+      "#F43F5E"
+    ]
   },
   {
     "slug": "body",
@@ -797,7 +929,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E1B2E", "#FB7185"]
+    "palette": [
+      "#1E1B2E",
+      "#FB7185"
+    ]
   },
   {
     "slug": "problems",
@@ -813,7 +948,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#18181B", "#A855F7"]
+    "palette": [
+      "#18181B",
+      "#A855F7"
+    ]
   },
   {
     "slug": "verbatim",
@@ -829,7 +967,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#16181F", "#38BDF8"]
+    "palette": [
+      "#16181F",
+      "#38BDF8"
+    ]
   },
   {
     "slug": "oh-ana",
@@ -845,7 +986,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E1B2E", "#818CF8"]
+    "palette": [
+      "#1E1B2E",
+      "#818CF8"
+    ]
   },
   {
     "slug": "arms-tonite",
@@ -861,7 +1005,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2E1929", "#EC4899"]
+    "palette": [
+      "#2E1929",
+      "#EC4899"
+    ]
   },
   {
     "slug": "cold-heart",
@@ -877,7 +1024,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#132238", "#38BDF8"]
+    "palette": [
+      "#132238",
+      "#38BDF8"
+    ]
   },
   {
     "slug": "im-still-standing",
@@ -893,7 +1043,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2B193D", "#FACC15"]
+    "palette": [
+      "#2B193D",
+      "#FACC15"
+    ]
   },
   {
     "slug": "rocket-man",
@@ -909,7 +1062,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1B263B", "#60A5FA"]
+    "palette": [
+      "#1B263B",
+      "#60A5FA"
+    ]
   },
   {
     "slug": "the-chain",
@@ -925,7 +1081,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#18181B", "#E5C158"]
+    "palette": [
+      "#18181B",
+      "#E5C158"
+    ]
   },
   {
     "slug": "i-want-you-back",
@@ -941,7 +1100,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2E230B", "#F59E0B"]
+    "palette": [
+      "#2E230B",
+      "#F59E0B"
+    ]
   },
   {
     "slug": "hooked-on-a-feeling",
@@ -957,7 +1119,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1B263B", "#F97316"]
+    "palette": [
+      "#1B263B",
+      "#F97316"
+    ]
   },
   {
     "slug": "come-and-get-your-love",
@@ -973,7 +1138,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2D1418", "#F43F5E"]
+    "palette": [
+      "#2D1418",
+      "#F43F5E"
+    ]
   },
   {
     "slug": "immigrant-song",
@@ -989,7 +1157,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E1B2E", "#F97316"]
+    "palette": [
+      "#1E1B2E",
+      "#F97316"
+    ]
   },
   {
     "slug": "blitzkrieg-bop",
@@ -1005,7 +1176,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#18181B", "#E2E8F0"]
+    "palette": [
+      "#18181B",
+      "#E2E8F0"
+    ]
   },
   {
     "slug": "should-i-stay-or-should-i-go",
@@ -1021,7 +1195,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#16181F", "#EF4444"]
+    "palette": [
+      "#16181F",
+      "#EF4444"
+    ]
   },
   {
     "slug": "if-you-love-me",
@@ -1037,7 +1214,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2E1929", "#A855F7"]
+    "palette": [
+      "#2E1929",
+      "#A855F7"
+    ]
   },
   {
     "slug": "its-going-down-now",
@@ -1053,7 +1233,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#0F172A", "#38BDF8"]
+    "palette": [
+      "#0F172A",
+      "#38BDF8"
+    ]
   },
   {
     "slug": "color-your-night",
@@ -1069,7 +1252,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#0F172A", "#818CF8"]
+    "palette": [
+      "#0F172A",
+      "#818CF8"
+    ]
   },
   {
     "slug": "full-moon-full-life",
@@ -1085,7 +1271,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E1B4B", "#60A5FA"]
+    "palette": [
+      "#1E1B4B",
+      "#60A5FA"
+    ]
   },
   {
     "slug": "non-stop",
@@ -1101,7 +1290,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1C1917", "#F59E0B"]
+    "palette": [
+      "#1C1917",
+      "#F59E0B"
+    ]
   },
   {
     "slug": "see-you-again-tyler",
@@ -1117,7 +1309,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#2E230B", "#FACC15"]
+    "palette": [
+      "#2E230B",
+      "#FACC15"
+    ]
   },
   {
     "slug": "like-him",
@@ -1133,7 +1328,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#142B22", "#4ADE80"]
+    "palette": [
+      "#142B22",
+      "#4ADE80"
+    ]
   },
   {
     "slug": "without-me",
@@ -1149,7 +1347,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2D1418", "#EF4444"]
+    "palette": [
+      "#2D1418",
+      "#EF4444"
+    ]
   },
   {
     "slug": "lose-yourself",
@@ -1165,7 +1366,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": true,
-    "palette": ["#18181B", "#94A3B8"]
+    "palette": [
+      "#18181B",
+      "#94A3B8"
+    ]
   },
   {
     "slug": "the-real-slim-shady",
@@ -1181,7 +1385,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E293B", "#E2E8F0"]
+    "palette": [
+      "#1E293B",
+      "#E2E8F0"
+    ]
   },
   {
     "slug": "superman",
@@ -1197,7 +1404,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#3A0F1A", "#F43F5E"]
+    "palette": [
+      "#3A0F1A",
+      "#F43F5E"
+    ]
   },
   {
     "slug": "godzilla",
@@ -1213,7 +1423,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2D1418", "#DC2626"]
+    "palette": [
+      "#2D1418",
+      "#DC2626"
+    ]
   },
   {
     "slug": "venom",
@@ -1229,7 +1442,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#0F172A", "#64748B"]
+    "palette": [
+      "#0F172A",
+      "#64748B"
+    ]
   },
   {
     "slug": "impostor-syndrome",
@@ -1245,7 +1461,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E1B2E", "#F472B6"]
+    "palette": [
+      "#1E1B2E",
+      "#F472B6"
+    ]
   },
   {
     "slug": "headlock",
@@ -1261,7 +1480,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#132238", "#38BDF8"]
+    "palette": [
+      "#132238",
+      "#38BDF8"
+    ]
   },
   {
     "slug": "lovefool",
@@ -1277,7 +1499,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2E1929", "#FB7185"]
+    "palette": [
+      "#2E1929",
+      "#FB7185"
+    ]
   },
   {
     "slug": "feels",
@@ -1293,7 +1518,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#0F2A2A", "#2DD4BF"]
+    "palette": [
+      "#0F2A2A",
+      "#2DD4BF"
+    ]
   },
   {
     "slug": "babydoll",
@@ -1309,7 +1537,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#1E1B4B", "#818CF8"]
+    "palette": [
+      "#1E1B4B",
+      "#818CF8"
+    ]
   },
   {
     "slug": "not-into-you",
@@ -1325,7 +1556,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#18181B", "#A855F7"]
+    "palette": [
+      "#18181B",
+      "#A855F7"
+    ]
   },
   {
     "slug": "demons",
@@ -1341,7 +1575,10 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#26133B", "#C084FC"]
+    "palette": [
+      "#26133B",
+      "#C084FC"
+    ]
   },
   {
     "slug": "i-thought-i-saw-your-face-today",
@@ -1357,6 +1594,484 @@
     "characterBio": "",
     "mangaCorrelation": "",
     "featured": false,
-    "palette": ["#2E230B", "#F59E0B"]
+    "palette": [
+      "#2E230B",
+      "#F59E0B"
+    ]
+  },
+  {
+    "slug": "little-dark-age",
+    "catalogNo": "TD-081",
+    "title": "Little Dark Age",
+    "artistSlug": "mgmt",
+    "artistName": "MGMT",
+    "album": "Little Dark Age",
+    "year": 2018,
+    "decade": "10s",
+    "genre": "Electropop",
+    "duration": "4:59",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": true,
+    "palette": [
+      "#1E1B4B",
+      "#A855F7"
+    ]
+  },
+  {
+    "slug": "perfecta",
+    "catalogNo": "TD-082",
+    "title": "Perfecta",
+    "artistSlug": "miranda",
+    "artistName": "Miranda!",
+    "album": "El Disco de Tu Corazón",
+    "year": 2007,
+    "decade": "00s",
+    "genre": "Electropop",
+    "duration": "3:45",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": true,
+    "palette": [
+      "#3B0764",
+      "#EC4899"
+    ]
+  },
+  {
+    "slug": "don",
+    "catalogNo": "TD-083",
+    "title": "Don",
+    "artistSlug": "miranda",
+    "artistName": "Miranda!",
+    "album": "Sin Restricciones",
+    "year": 2004,
+    "decade": "00s",
+    "genre": "Electropop",
+    "duration": "3:03",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#1E1B4B",
+      "#F43F5E"
+    ]
+  },
+  {
+    "slug": "tu-misterioso-alguien",
+    "catalogNo": "TD-084",
+    "title": "Tu Misterioso Alguien",
+    "artistSlug": "miranda",
+    "artistName": "Miranda!",
+    "album": "Es Imposible!",
+    "year": 2009,
+    "decade": "00s",
+    "genre": "Electropop",
+    "duration": "4:04",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#172554",
+      "#818CF8"
+    ]
+  },
+  {
+    "slug": "my-way",
+    "catalogNo": "TD-085",
+    "title": "My Way",
+    "artistSlug": "frank-sinatra",
+    "artistName": "Frank Sinatra",
+    "album": "My Way",
+    "year": 1969,
+    "decade": "60s",
+    "genre": "Pop",
+    "duration": "4:35",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": true,
+    "palette": [
+      "#1C1917",
+      "#D97706"
+    ]
+  },
+  {
+    "slug": "fly-me-to-the-moon",
+    "catalogNo": "TD-086",
+    "title": "Fly Me to the Moon",
+    "artistSlug": "frank-sinatra",
+    "artistName": "Frank Sinatra",
+    "album": "It Might as Well Be Swing",
+    "year": 1964,
+    "decade": "60s",
+    "genre": "Pop",
+    "duration": "2:27",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#0F172A",
+      "#38BDF8"
+    ]
+  },
+  {
+    "slug": "thats-life",
+    "catalogNo": "TD-087",
+    "title": "That's Life",
+    "artistSlug": "frank-sinatra",
+    "artistName": "Frank Sinatra",
+    "album": "That's Life",
+    "year": 1966,
+    "decade": "60s",
+    "genre": "Pop",
+    "duration": "3:07",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#27272A",
+      "#F59E0B"
+    ]
+  },
+  {
+    "slug": "sunflower",
+    "catalogNo": "TD-088",
+    "title": "Sunflower",
+    "artistSlug": "post-malone",
+    "artistName": "Post Malone",
+    "album": "Spider-Man: Into the Spider-Verse",
+    "year": 2018,
+    "decade": "10s",
+    "genre": "Hip-Hop",
+    "duration": "2:38",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": true,
+    "palette": [
+      "#2E1065",
+      "#FACC15"
+    ]
+  },
+  {
+    "slug": "a-man-without-love",
+    "catalogNo": "TD-089",
+    "title": "A Man Without Love",
+    "artistSlug": "engelbert-humperdinck",
+    "artistName": "Engelbert Humperdinck",
+    "album": "A Man Without Love",
+    "year": 1968,
+    "decade": "60s",
+    "genre": "Pop",
+    "duration": "3:21",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#1E293B",
+      "#60A5FA"
+    ]
+  },
+  {
+    "slug": "sweet-child-o-mine",
+    "catalogNo": "TD-090",
+    "title": "Sweet Child O' Mine",
+    "artistSlug": "guns-n-roses",
+    "artistName": "Guns N' Roses",
+    "album": "Appetite for Destruction",
+    "year": 1987,
+    "decade": "80s",
+    "genre": "Hard Rock",
+    "duration": "5:56",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": true,
+    "palette": [
+      "#2D1216",
+      "#EF4444"
+    ]
+  },
+  {
+    "slug": "november-rain",
+    "catalogNo": "TD-091",
+    "title": "November Rain",
+    "artistSlug": "guns-n-roses",
+    "artistName": "Guns N' Roses",
+    "album": "Use Your Illusion I",
+    "year": 1991,
+    "decade": "90s",
+    "genre": "Hard Rock",
+    "duration": "8:57",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#2E1A0B",
+      "#F59E0B"
+    ]
+  },
+  {
+    "slug": "welcome-to-the-jungle",
+    "catalogNo": "TD-092",
+    "title": "Welcome to the Jungle",
+    "artistSlug": "guns-n-roses",
+    "artistName": "Guns N' Roses",
+    "album": "Appetite for Destruction",
+    "year": 1987,
+    "decade": "80s",
+    "genre": "Hard Rock",
+    "duration": "4:33",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#18181B",
+      "#DC2626"
+    ]
+  },
+  {
+    "slug": "knockin-on-heavens-door",
+    "catalogNo": "TD-093",
+    "title": "Knockin' on Heaven's Door",
+    "artistSlug": "guns-n-roses",
+    "artistName": "Guns N' Roses",
+    "album": "Use Your Illusion II",
+    "year": 1991,
+    "decade": "90s",
+    "genre": "Hard Rock",
+    "duration": "5:36",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#172554",
+      "#60A5FA"
+    ]
+  },
+  {
+    "slug": "paradise-city",
+    "catalogNo": "TD-094",
+    "title": "Paradise City",
+    "artistSlug": "guns-n-roses",
+    "artistName": "Guns N' Roses",
+    "album": "Appetite for Destruction",
+    "year": 1987,
+    "decade": "80s",
+    "genre": "Hard Rock",
+    "duration": "6:46",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#142B22",
+      "#22C55E"
+    ]
+  },
+  {
+    "slug": "i-was-made-for-lovin-you",
+    "catalogNo": "TD-095",
+    "title": "I Was Made for Lovin' You",
+    "artistSlug": "kiss",
+    "artistName": "KISS",
+    "album": "Dynasty",
+    "year": 1979,
+    "decade": "70s",
+    "genre": "Hard Rock",
+    "duration": "4:31",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": true,
+    "palette": [
+      "#1E1B4B",
+      "#EC4899"
+    ]
+  },
+  {
+    "slug": "rock-and-roll-all-nite",
+    "catalogNo": "TD-096",
+    "title": "Rock and Roll All Nite",
+    "artistSlug": "kiss",
+    "artistName": "KISS",
+    "album": "Dressed to Kill",
+    "year": 1975,
+    "decade": "70s",
+    "genre": "Hard Rock",
+    "duration": "2:49",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#18181B",
+      "#F43F5E"
+    ]
+  },
+  {
+    "slug": "llueve-sobre-la-ciudad",
+    "catalogNo": "TD-097",
+    "title": "Llueve Sobre la Ciudad",
+    "artistSlug": "los-bunkers",
+    "artistName": "Los Bunkers",
+    "album": "Vida de Perros",
+    "year": 2005,
+    "decade": "00s",
+    "genre": "Rock Alternativo",
+    "duration": "3:57",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": true,
+    "palette": [
+      "#0F172A",
+      "#6366F1"
+    ]
+  },
+  {
+    "slug": "bailando-solo",
+    "catalogNo": "TD-098",
+    "title": "Bailando Solo",
+    "artistSlug": "los-bunkers",
+    "artistName": "Los Bunkers",
+    "album": "La Velocidad de la Luz",
+    "year": 2013,
+    "decade": "10s",
+    "genre": "Rock Alternativo",
+    "duration": "4:29",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#2E1065",
+      "#A855F7"
+    ]
+  },
+  {
+    "slug": "ven-aqui",
+    "catalogNo": "TD-099",
+    "title": "Ven Aquí",
+    "artistSlug": "los-bunkers",
+    "artistName": "Los Bunkers",
+    "album": "Vida de Perros",
+    "year": 2005,
+    "decade": "00s",
+    "genre": "Rock Alternativo",
+    "duration": "3:37",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#1E293B",
+      "#38BDF8"
+    ]
+  },
+  {
+    "slug": "de-musica-ligera",
+    "catalogNo": "TD-100",
+    "title": "De Música Ligera",
+    "artistSlug": "soda-stereo",
+    "artistName": "Soda Stereo",
+    "album": "Canción Animal",
+    "year": 1990,
+    "decade": "90s",
+    "genre": "Rock Alternativo",
+    "duration": "3:32",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": true,
+    "palette": [
+      "#2D1418",
+      "#F97316"
+    ]
+  },
+  {
+    "slug": "tratame-suavemente",
+    "catalogNo": "TD-101",
+    "title": "Trátame Suavemente",
+    "artistSlug": "soda-stereo",
+    "artistName": "Soda Stereo",
+    "album": "Soda Stereo",
+    "year": 1984,
+    "decade": "80s",
+    "genre": "Rock Alternativo",
+    "duration": "3:22",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#172554",
+      "#818CF8"
+    ]
+  },
+  {
+    "slug": "footloose",
+    "catalogNo": "TD-102",
+    "title": "Footloose",
+    "artistSlug": "kenny-loggins",
+    "artistName": "Kenny Loggins",
+    "album": "Footloose (Original Soundtrack)",
+    "year": 1984,
+    "decade": "80s",
+    "genre": "Pop",
+    "duration": "3:47",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#2E1A0B",
+      "#FB923C"
+    ]
+  },
+  {
+    "slug": "wake-me-up-before-you-go-go",
+    "catalogNo": "TD-103",
+    "title": "Wake Me Up Before You Go-Go",
+    "artistSlug": "wham",
+    "artistName": "Wham!",
+    "album": "Make It Big",
+    "year": 1984,
+    "decade": "80s",
+    "genre": "Pop",
+    "duration": "3:51",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#3B0764",
+      "#F472B6"
+    ]
+  },
+  {
+    "slug": "youre-the-one-that-i-want",
+    "catalogNo": "TD-104",
+    "title": "You're the One That I Want",
+    "artistSlug": "john-travolta",
+    "artistName": "John Travolta",
+    "album": "Grease (Original Soundtrack)",
+    "year": 1978,
+    "decade": "70s",
+    "genre": "Musical",
+    "duration": "2:49",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#18181B",
+      "#EC4899"
+    ]
+  },
+  {
+    "slug": "i-love-rock-n-roll",
+    "catalogNo": "TD-105",
+    "title": "I Love Rock 'N Roll",
+    "artistSlug": "joan-jett-and-the-blackhearts",
+    "artistName": "Joan Jett & the Blackhearts",
+    "album": "I Love Rock 'N Roll",
+    "year": 1981,
+    "decade": "80s",
+    "genre": "Hard Rock",
+    "duration": "2:55",
+    "characterBio": "",
+    "mangaCorrelation": "",
+    "featured": false,
+    "palette": [
+      "#2D1216",
+      "#EF4444"
+    ]
   }
 ]

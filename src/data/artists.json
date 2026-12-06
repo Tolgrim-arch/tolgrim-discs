@@ -403,5 +403,122 @@
     "genre": "Indie Folk",
     "spotlight": false,
     "bio": "Dúo formado por Zooey Deschanel y M. Ward que rescata el sonido cálido del folk pop de los años 60."
+  },
+  {
+    "slug": "mgmt",
+    "name": "MGMT",
+    "origin": "Middletown, Estados Unidos",
+    "era": "2002–presente",
+    "genre": "Electropop / Rock Psicodélico",
+    "spotlight": false,
+    "bio": "Dúo estadounidense de synth-pop y neopsicodelia famoso por sus himnos electrónicos nostálgicos y producción retrofuturista."
+  },
+  {
+    "slug": "miranda",
+    "name": "Miranda!",
+    "origin": "Buenos Aires, Argentina",
+    "era": "2001–presente",
+    "genre": "Electropop",
+    "spotlight": true,
+    "bio": "Banda icónica del electropop argentino reconocida por su teatralidad, estribillos pegadizos y sonido bailable."
+  },
+  {
+    "slug": "frank-sinatra",
+    "name": "Frank Sinatra",
+    "origin": "Hoboken, Estados Unidos",
+    "era": "1935–1995",
+    "genre": "Pop",
+    "spotlight": true,
+    "bio": "Una de las voces más influyentes del siglo XX, referente absoluto del pop tradicional y el swing orquestal."
+  },
+  {
+    "slug": "post-malone",
+    "name": "Post Malone",
+    "origin": "Siracusa, Estados Unidos",
+    "era": "2011–presente",
+    "genre": "Hip-Hop / Pop",
+    "spotlight": false,
+    "bio": "Cantante, rapero y compositor estadounidense conocido por fusionar hip-hop melódico, pop y rock contemporáneo."
+  },
+  {
+    "slug": "engelbert-humperdinck",
+    "name": "Engelbert Humperdinck",
+    "origin": "Leicester, Reino Unido",
+    "era": "1956–presente",
+    "genre": "Pop",
+    "spotlight": false,
+    "bio": "Cantante británico de baladas clásicas y pop orquestal célebre por su potencia vocal en los años 60."
+  },
+  {
+    "slug": "guns-n-roses",
+    "name": "Guns N' Roses",
+    "origin": "Los Ángeles, Estados Unidos",
+    "era": "1985–presente",
+    "genre": "Hard Rock",
+    "spotlight": true,
+    "bio": "Gigantes del hard rock estadounidense liderados por Axl Rose y Slash, autores de algunos de los riffs más memorables de la historia."
+  },
+  {
+    "slug": "kiss",
+    "name": "KISS",
+    "origin": "Nueva York, Estados Unidos",
+    "era": "1973–2023",
+    "genre": "Hard Rock / Glam Rock",
+    "spotlight": false,
+    "bio": "Banda legendaria de hard rock y shock rock conocida por su maquillaje icónico, himnos de estadio y energía en vivo."
+  },
+  {
+    "slug": "los-bunkers",
+    "name": "Los Bunkers",
+    "origin": "Concepción, Chile",
+    "era": "1999–presente",
+    "genre": "Rock Alternativo",
+    "spotlight": true,
+    "bio": "Una de las bandas más influyentes del rock chileno y latinoamericano, combinando melodías clásicas con guitarras contemporáneas."
+  },
+  {
+    "slug": "soda-stereo",
+    "name": "Soda Stereo",
+    "origin": "Buenos Aires, Argentina",
+    "era": "1982–1997",
+    "genre": "Rock Alternativo",
+    "spotlight": true,
+    "bio": "Trío fundamental del rock en español liderado por Gustavo Cerati, pioneros en estética y sonido en toda Latinoamérica."
+  },
+  {
+    "slug": "kenny-loggins",
+    "name": "Kenny Loggins",
+    "origin": "Everett, Estados Unidos",
+    "era": "1966–presente",
+    "genre": "Pop",
+    "spotlight": false,
+    "bio": "Cantautor estadounidense célebre como el rey de las bandas sonoras ochenteras gracias a himnos llenos de energía."
+  },
+  {
+    "slug": "wham",
+    "name": "Wham!",
+    "origin": "Bushey, Reino Unido",
+    "era": "1981–1986",
+    "genre": "Pop",
+    "spotlight": false,
+    "bio": "Dúo británico formado por George Michael y Andrew Ridgeley, emblema del pop luminoso y bailable de los años 80."
+  },
+  {
+    "slug": "john-travolta",
+    "name": "John Travolta",
+    "origin": "Englewood, Estados Unidos",
+    "era": "1972–presente",
+    "genre": "Musical / Pop",
+    "spotlight": false,
+    "bio": "Actor y cantante estadounidense inmortalizado en el cine musical por sus duetos clásicos en Grease."
+  },
+  {
+    "slug": "joan-jett-and-the-blackhearts",
+    "name": "Joan Jett & the Blackhearts",
+    "origin": "Filadelfia, Estados Unidos",
+    "era": "1979–presente",
+    "genre": "Hard Rock",
+    "spotlight": false,
+    "bio": "Banda liderada por la pionera del rock Joan Jett, símbolo de actitud punk y guitarras directas."
   }
 ]

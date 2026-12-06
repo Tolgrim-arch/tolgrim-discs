@@ -4,6 +4,15 @@ WebApp musical estilo Apple Music construida con **Astro** y **Tailwind CSS v4**
 
 ---
 
+## Evolución del Diseño
+
+### v1 — Vista Explorar & Reproductor Persistente
+Interfaz estilo Apple Music con banners editoriales difuminados, portadas reales vía iTunes Search API y barra de reproducción funcional de 30 segundos.
+
+![TOLGRIM DISCS v1 — Vista Explorar](./docs/screenshots/v1-explorar.jpg)
+
+---
+
 ## Stack Tecnológico
 - **Framework:** [Astro](https://astro.build/) (AppShell con sidebar fija, componentes modulares, rutas estáticas y dinámicas).
 - **Estilos:** [Tailwind CSS v4](https://tailwindcss.com/) con `@tailwindcss/vite`, `@import "tailwindcss";` y tokens **60-30-10** en `@theme`.

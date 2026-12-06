@@ -32,8 +32,8 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
       <span class="text-ink">{track.title}</span>
     </nav>
 
-    <!-- Apple Music Album Header -->
-    <div class="grid items-center gap-8 lg:grid-cols-12">
+    <!-- Apple Music Album Header (Glassmorphic Card) -->
+    <div class="grid items-center gap-8 rounded-3xl border border-white/15 bg-[#0E0E16]/75 p-6 shadow-2xl backdrop-blur-2xl sm:p-8 lg:grid-cols-12">
       <div class="mx-auto w-full max-w-xs lg:col-span-4 lg:max-w-none">
         <div class="rounded-2xl shadow-xl">
           <AlbumCover track={track} size="lg" />
@@ -94,30 +94,30 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
           }
         </div>
 
-        <!-- Metadata Strip -->
-        <dl class="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-5 sm:grid-cols-4">
-          <div>
+        <!-- Metadata Strip (Individual Glassmorphic Cards) -->
+        <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 backdrop-blur-md">
             <dt class="font-mono text-[10px] text-ink-muted uppercase">Álbum</dt>
-            <dd class="mt-0.5 text-sm font-semibold text-ink">{track.album}</dd>
+            <dd class="mt-1 text-sm font-semibold text-white">{track.album}</dd>
           </div>
-          <div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 backdrop-blur-md">
             <dt class="font-mono text-[10px] text-ink-muted uppercase">Lanzamiento</dt>
-            <dd class="mt-0.5 font-mono text-sm text-ink">{track.year}</dd>
+            <dd class="mt-1 font-mono text-sm font-semibold text-white">{track.year}</dd>
           </div>
-          <div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 backdrop-blur-md">
             <dt class="font-mono text-[10px] text-ink-muted uppercase">Duración</dt>
-            <dd class="mt-0.5 font-mono text-sm text-ink">{track.duration}</dd>
+            <dd class="mt-1 font-mono text-sm font-semibold text-white">{track.duration}</dd>
           </div>
-          <div>
+          <div class="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 backdrop-blur-md">
             <dt class="font-mono text-[10px] text-ink-muted uppercase">Catálogo</dt>
-            <dd class="mt-0.5 font-mono text-sm text-ink-muted">{track.catalogNo}</dd>
+            <dd class="mt-1 font-mono text-sm font-semibold text-white">{track.catalogNo}</dd>
           </div>
         </dl>
       </div>
     </div>
 
     <!-- Editorial Note -->
-    <section class="mt-10 rounded-2xl border border-border bg-surface p-6">
+    <section class="mt-6 rounded-2xl border border-white/15 bg-[#0E0E16]/75 p-6 shadow-xl backdrop-blur-2xl">
       <p class="font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
         Nota Editorial
       </p>

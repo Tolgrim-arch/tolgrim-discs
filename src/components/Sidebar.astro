@@ -43,30 +43,10 @@ function isActive(href: string) {
         </defs>
       </svg>
     </span>
-    <span class="font-display text-base font-extrabold tracking-tight text-white">
+    <span class="whitespace-nowrap font-display text-base font-extrabold tracking-tight text-white">
       TOLGRIM <span class="bg-gradient-to-r from-indigo-300 to-purple-300 bg-clip-text text-transparent">DISCS</span>
     </span>
   </a>
-
-  <!-- Tablet inline nav (768px - 1023px) -->
-  <nav aria-label="Navegación tablet" class="hidden items-center gap-1 md:flex">
-    {
-      mainLinks.map((link) => (
-        <a
-          href={link.href}
-          data-astro-prefetch="load"
-          class:list={[
-            'rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
-            isActive(link.href)
-              ? 'bg-accent text-white'
-              : 'text-ink-muted hover:bg-surface hover:text-ink',
-          ]}
-        >
-          {link.label}
-        </a>
-      ))
-    }
-  </nav>
 
   <button
     id="mobile-menu-btn"
@@ -75,7 +55,7 @@ function isActive(href: string) {
     aria-expanded="false"
     aria-controls="mobile-drawer"
     data-open="false"
-    class="group relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-ink transition-all duration-300 hover:bg-white/10 active:scale-95 md:hidden"
+    class="group relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-ink transition-all duration-300 hover:bg-white/10 active:scale-95 lg:hidden"
   >
     <span class="relative flex h-4 w-5 flex-col items-center justify-between">
       <span class="menu-line-1 block h-0.5 w-full origin-center rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"></span>

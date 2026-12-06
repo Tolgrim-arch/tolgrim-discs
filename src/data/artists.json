@@ -6,133 +6,70 @@
     "era": "1970–Presente",
     "genre": "Glam Rock / Art Rock",
     "spotlight": true,
-    "bio": "Una de las bandas más teatrales e influyentes de la historia del rock. En JoJo's Bizarre Adventure, Queen es prácticamente el ADN de sus villanos más memorables: elegancia, dramatismo operático y peligro inminente."
+    "bio": "Una de las bandas más teatrales e influyentes de la historia del rock. Elegancia, dramatismo operático, armonías vocales inconfundibles y una discografía llena de himnos inmortales."
   },
   {
-    "slug": "pink-floyd",
-    "name": "Pink Floyd",
-    "origin": "Londres, Reino Unido",
-    "era": "1965–2014",
-    "genre": "Rock Progresivo",
+    "slug": "michael-jackson",
+    "name": "Michael Jackson",
+    "origin": "Gary, Indiana, EE. UU.",
+    "era": "1964–2009",
+    "genre": "Pop / R&B / Funk",
+    "spotlight": true,
+    "bio": "El Rey del Pop. Revolucionó la producción musical, el videoclip y la puesta en escena con discos impecables que siguen sonando tan frescos hoy como en su estreno."
+  },
+  {
+    "slug": "the-smiths",
+    "name": "The Smiths",
+    "origin": "Mánchester, Reino Unido",
+    "era": "1982–1987",
+    "genre": "Indie Rock / Jangle Pop",
     "spotlight": false,
-    "bio": "Pioneros del rock psicodélico y progresivo, famosos por sus atmósferas emocionales y piezas extensas. Su tributo a Syd Barrett inspira el nombre del protagonista de la Parte 4."
+    "bio": "Pioneros absolutos del indie británico. La guitarra cristalina de Johnny Marr y las letras irónicas y melancólicas de Morrissey definieron a toda una generación."
   },
   {
-    "slug": "red-hot-chili-peppers",
-    "name": "Red Hot Chili Peppers",
-    "origin": "Los Ángeles, EE. UU.",
-    "era": "1983–Presente",
-    "genre": "Funk Rock",
-    "spotlight": false,
-    "bio": "Energía cruda, bajo explosivo y actitud irreverente. Su estilo eléctrico y veloz se traduce literalmente en uno de los antagonistas más rockeros de Morioh."
-  },
-  {
-    "slug": "deep-purple",
-    "name": "Deep Purple",
-    "origin": "Hertford, Reino Unido",
-    "era": "1968–Presente",
-    "genre": "Hard Rock",
-    "spotlight": false,
-    "bio": "Pilares del hard rock de los 70, reconocidos por sus riffs veloces y solos de órgano Hammond. Su himno de velocidad da vida a una de las persecuciones más tensas del manga."
-  },
-  {
-    "slug": "king-crimson",
-    "name": "King Crimson",
-    "origin": "Londres, Reino Unido",
-    "era": "1968–2021",
-    "genre": "Rock Progresivo",
-    "spotlight": false,
-    "bio": "Arquitectos del rock progresivo moderno. Su sonido complejo, inquietante y adelantado a su época inspira uno de los poderes más enigmáticos y temidos de toda la serie."
-  },
-  {
-    "slug": "metallica",
-    "name": "Metallica",
-    "origin": "Los Ángeles, EE. UU.",
-    "era": "1981–Presente",
-    "genre": "Thrash Metal",
-    "spotlight": false,
-    "bio": "Referente absoluto del metal pesado. Su peso sonoro, oscuridad y precisión metálica encajan a la perfección con el líder del escuadrón de asesinos de la Parte 5."
-  },
-  {
-    "slug": "the-rolling-stones",
-    "name": "The Rolling Stones",
-    "origin": "Londres, Reino Unido",
-    "era": "1962–Presente",
-    "genre": "Rock & Roll",
-    "spotlight": false,
-    "bio": "Leyendas vivas del rock. La famosa portada con cremallera real de su álbum de 1971 diseñada por Andy Warhol inspiró directamente la habilidad visual más icónica de Golden Wind."
-  },
-  {
-    "slug": "prince",
-    "name": "Prince",
-    "origin": "Minneapolis, EE. UU.",
-    "era": "1975–2016",
-    "genre": "Funk / Pop / Rock",
-    "spotlight": false,
-    "bio": "Genio multidisciplinario y uno de los artistas favoritos declarados de Hirohiko Araki. Su estilo sofisticado y vitalista moldea el espíritu del protagonista de la Parte 5."
-  },
-  {
-    "slug": "black-sabbath",
-    "name": "Black Sabbath",
-    "origin": "Birmingham, Reino Unido",
-    "era": "1968–2017",
-    "genre": "Heavy Metal",
-    "spotlight": false,
-    "bio": "Creadores del heavy metal. Sus riffs sombríos y estética gótica se reflejan en un Stand que acecha únicamente en las sombras."
-  },
-  {
-    "slug": "jimi-hendrix",
-    "name": "Jimi Hendrix",
-    "origin": "Seattle, EE. UU.",
-    "era": "1963–1970",
-    "genre": "Rock Psicodélico",
-    "spotlight": false,
-    "bio": "El guitarrista que redefinió la electricidad y el caos controlado en la música. Su clásico psicodélico da nombre a una habilidad tan brillante como incontrolable."
-  },
-  {
-    "slug": "aerosmith",
-    "name": "Aerosmith",
-    "origin": "Boston, EE. UU.",
-    "era": "1970–2024",
-    "genre": "Hard Rock",
-    "spotlight": false,
-    "bio": "Energía juvenil, rebeldía y guitarras directas. Su nombre bautiza al Stand más impulsivo y ruidoso de la pandilla italiana."
-  },
-  {
-    "slug": "foo-fighters",
-    "name": "Foo Fighters",
-    "origin": "Seattle, EE. UU.",
-    "era": "1994–Presente",
+    "slug": "radiohead",
+    "name": "Radiohead",
+    "origin": "Abingdon, Reino Unido",
+    "era": "1985–Presente",
     "genre": "Rock Alternativo",
     "spotlight": false,
-    "bio": "Banda nacida de la resiliencia y la energía vital de Dave Grohl. En Stone Ocean, el nombre representa la lucha por existir y valorar la vida propia."
+    "bio": "Una de las bandas más respetadas y camaleónicas del rock moderno, capaces de pasar del rock guitarrero crudo de los 90 a paisajes sonoros profundamente emotivos."
   },
   {
-    "slug": "whitesnake",
-    "name": "Whitesnake",
-    "origin": "Londres, Reino Unido",
-    "era": "1978–Presente",
-    "genre": "Hard Rock / Glam Metal",
+    "slug": "arctic-monkeys",
+    "name": "Arctic Monkeys",
+    "origin": "Sheffield, Reino Unido",
+    "era": "2002–Presente",
+    "genre": "Indie Rock",
     "spotlight": false,
-    "bio": "Hard rock cargado de misticismo, seducción y ambición. Inspira la primera forma del antagonista principal de Stone Ocean."
+    "bio": "Desde riffs nocturnos y directos hasta baladas intensas con letras cinematográficas, Alex Turner y compañía se convirtieron en el referente del indie rock del siglo XXI."
   },
   {
-    "slug": "fleetwood-mac",
-    "name": "Fleetwood Mac",
-    "origin": "Londres, Reino Unido",
-    "era": "1967–Presente",
-    "genre": "Rock / Folk Rock",
+    "slug": "tame-impala",
+    "name": "Tame Impala",
+    "origin": "Perth, Australia",
+    "era": "2007–Presente",
+    "genre": "Rock Psicodélico / Synth-Pop",
     "spotlight": false,
-    "bio": "Conocidos por su intensidad emocional y experimentación. El álbum 'Tusk' marca un punto de quiebre arriesgado, igual que la evolución del protagonista de Steel Ball Run."
+    "bio": "El proyecto solista de Kevin Parker revitalizó la psicodelia para el siglo XXI mezclando sintetizadores envolventes, bajos hipnóticos y producción de estudio obsesiva."
   },
   {
-    "slug": "david-bowie",
-    "name": "David Bowie",
-    "origin": "Londres, Reino Unido",
-    "era": "1962–2016",
-    "genre": "Art Rock / Glam",
+    "slug": "nirvana",
+    "name": "Nirvana",
+    "origin": "Aberdeen, EE. UU.",
+    "era": "1987–1994",
+    "genre": "Grunge / Rock Alternativo",
     "spotlight": false,
-    "bio": "El camaleón del rock. Su constante reinvención visual y lírica influyó profundamente en la moda de JoJo's y bautiza a uno de los rivales más feroces de la Parte 7."
+    "bio": "La banda que cambió el rumbo de la música de los 90 de la noche a la mañana. Energía cruda, melodías inolvidables y la voz inconfundible de Kurt Cobain."
+  },
+  {
+    "slug": "gorillaz",
+    "name": "Gorillaz",
+    "origin": "Londres, Reino Unido",
+    "era": "1998–Presente",
+    "genre": "Pop Alternativo / Hip-Hop",
+    "spotlight": false,
+    "bio": "Creados por Damon Albarn y Jamie Hewlett, rompieron las barreras entre el rock alternativo, el hip-hop, la electrónica y la animación."
   },
   {
     "slug": "ac-dc",
@@ -141,15 +78,141 @@
     "era": "1973–Presente",
     "genre": "Hard Rock",
     "spotlight": false,
-    "bio": "Directos, contundentes y sin rodeos. Su clásico sobre hacer el trabajo sucio a bajo costo sirve de irónico contrapunto para un líder político obsesionado con el patriotismo."
+    "bio": "Directos, contundentes y sin rodeos. Riffs inolvidables de guitarra eléctrica y energía pura de estadio durante más de cinco décadas."
+  },
+  {
+    "slug": "pink-floyd",
+    "name": "Pink Floyd",
+    "origin": "Londres, Reino Unido",
+    "era": "1965–2014",
+    "genre": "Rock Progresivo",
+    "spotlight": false,
+    "bio": "Pioneros del rock psicodélico y progresivo, famosos por sus atmósferas emocionales, solos de guitarra espaciales y álbumes conceptuales."
+  },
+  {
+    "slug": "red-hot-chili-peppers",
+    "name": "Red Hot Chili Peppers",
+    "origin": "Los Ángeles, EE. UU.",
+    "era": "1983–Presente",
+    "genre": "Funk Rock",
+    "spotlight": false,
+    "bio": "Energía cruda, bajo explosivo y actitud californiana que fusiona funk, punk y rock alternativo."
+  },
+  {
+    "slug": "deep-purple",
+    "name": "Deep Purple",
+    "origin": "Hertford, Reino Unido",
+    "era": "1968–Presente",
+    "genre": "Hard Rock",
+    "spotlight": false,
+    "bio": "Pilares del hard rock de los 70, reconocidos por sus riffs veloces y solos de órgano Hammond."
+  },
+  {
+    "slug": "king-crimson",
+    "name": "King Crimson",
+    "origin": "Londres, Reino Unido",
+    "era": "1968–2021",
+    "genre": "Rock Progresivo",
+    "spotlight": false,
+    "bio": "Arquitectos del rock progresivo moderno. Su sonido complejo, inquietante y adelantado a su época marcó un antes y un después."
+  },
+  {
+    "slug": "metallica",
+    "name": "Metallica",
+    "origin": "Los Ángeles, EE. UU.",
+    "era": "1981–Presente",
+    "genre": "Thrash Metal",
+    "spotlight": false,
+    "bio": "Referente absoluto del metal pesado, combinando velocidad, oscuridad y precisión técnica."
+  },
+  {
+    "slug": "the-rolling-stones",
+    "name": "The Rolling Stones",
+    "origin": "Londres, Reino Unido",
+    "era": "1962–Presente",
+    "genre": "Rock & Roll",
+    "spotlight": false,
+    "bio": "Leyendas vivas del rock and roll con más de seis décadas de riffs inmortales."
+  },
+  {
+    "slug": "prince",
+    "name": "Prince",
+    "origin": "Minneapolis, EE. UU.",
+    "era": "1975–2016",
+    "genre": "Funk / Pop / Rock",
+    "spotlight": false,
+    "bio": "Genio multidisciplinario, multiinstrumentista y referente absoluto del funk, el pop y el rock."
+  },
+  {
+    "slug": "black-sabbath",
+    "name": "Black Sabbath",
+    "origin": "Birmingham, Reino Unido",
+    "era": "1968–2017",
+    "genre": "Heavy Metal",
+    "spotlight": false,
+    "bio": "Creadores del heavy metal. Sus riffs sombríos y estética gótica definieron todo un género."
+  },
+  {
+    "slug": "jimi-hendrix",
+    "name": "Jimi Hendrix",
+    "origin": "Seattle, EE. UU.",
+    "era": "1963–1970",
+    "genre": "Rock Psicodélico",
+    "spotlight": false,
+    "bio": "El guitarrista que redefinió la electricidad y la expresión sonora en la música moderna."
+  },
+  {
+    "slug": "aerosmith",
+    "name": "Aerosmith",
+    "origin": "Boston, EE. UU.",
+    "era": "1970–2024",
+    "genre": "Hard Rock",
+    "spotlight": false,
+    "bio": "Energía callejera, guitarras directas y grandes himnos del hard rock estadounidense."
+  },
+  {
+    "slug": "foo-fighters",
+    "name": "Foo Fighters",
+    "origin": "Seattle, EE. UU.",
+    "era": "1994–Presente",
+    "genre": "Rock Alternativo",
+    "spotlight": false,
+    "bio": "Banda liderada por Dave Grohl que llevó el rock alternativo a los estadios de todo el mundo."
+  },
+  {
+    "slug": "whitesnake",
+    "name": "Whitesnake",
+    "origin": "Londres, Reino Unido",
+    "era": "1978–Presente",
+    "genre": "Hard Rock",
+    "spotlight": false,
+    "bio": "Hard rock melódico cargado de potencia vocal y guitarras clásicas de los 80."
+  },
+  {
+    "slug": "fleetwood-mac",
+    "name": "Fleetwood Mac",
+    "origin": "Londres, Reino Unido",
+    "era": "1967–Presente",
+    "genre": "Rock / Folk Rock",
+    "spotlight": false,
+    "bio": "Conocidos por su intensidad emocional, armonías impecables y experimentación en estudio."
+  },
+  {
+    "slug": "david-bowie",
+    "name": "David Bowie",
+    "origin": "Londres, Reino Unido",
+    "era": "1962–2016",
+    "genre": "Art Rock / Glam",
+    "spotlight": false,
+    "bio": "El camaleón del rock. Su constante reinvención visual y musical lo convirtió en un ícono irrepetible."
   },
   {
     "slug": "rainbow",
     "name": "Rainbow",
     "origin": "Londres, Reino Unido",
     "era": "1975–2019",
-    "genre": "Hard Rock / Heavy Metal",
+    "genre": "Hard Rock",
     "spotlight": false,
-    "bio": "Fundada por Ritchie Blackmore con la voz de Ronnie James Dio. Su balada épica y melancólica da origen a una de las habilidades más poéticas de Steel Ball Run."
+    "bio": "Fundada por Ritchie Blackmore con la voz de Ronnie James Dio, pilares del hard rock épico."
   }
 ]

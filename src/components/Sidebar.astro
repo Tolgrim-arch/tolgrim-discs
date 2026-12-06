@@ -3,7 +3,7 @@ const currentPath = Astro.url.pathname;
 
 const mainLinks = [
   { href: '/', label: 'Explorar', icon: 'compass' },
-  { href: '/canciones', label: 'Catálogo (20)', icon: 'grid' },
+  { href: '/canciones', label: 'Catálogo (43)', icon: 'grid' },
   { href: '/artistas/queen', label: 'Especial Queen', icon: 'star' },
   { href: '/acerca', label: 'Acerca', icon: 'info' },
 ];
@@ -13,6 +13,8 @@ const decadeLinks = [
   { href: '/decadas/70s', label: 'Años 70' },
   { href: '/decadas/80s', label: 'Años 80' },
   { href: '/decadas/90s', label: 'Años 90' },
+  { href: '/decadas/00s', label: 'Años 2000' },
+  { href: '/decadas/10s', label: 'Años 2010+' },
 ];
 
 function isActive(href: string) {
@@ -25,9 +27,9 @@ function isActive(href: string) {
 <header class="sticky top-0 z-40 flex items-center justify-between border-b border-border bg-bg/90 px-4 py-3 backdrop-blur-xl lg:hidden">
   <a href="/" class="flex items-center gap-2.5">
     <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-accent font-mono text-xs font-bold text-white">
-      R
+      TD
     </span>
-    <span class="font-display text-base font-extrabold tracking-tight text-ink">RESONANCE</span>
+    <span class="font-display text-base font-extrabold tracking-tight text-ink">TOLGRIM DISCS</span>
   </a>
 
   <button
@@ -87,12 +89,12 @@ function isActive(href: string) {
 <!-- Desktop Fixed Sidebar -->
 <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border bg-surface/90 px-4 py-6 backdrop-blur-xl lg:flex">
   <a href="/" class="flex items-center gap-3 px-2">
-    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-accent font-display text-base font-extrabold text-white shadow-sm shadow-accent/30">
-      R
+    <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-accent font-display text-sm font-extrabold text-white shadow-sm shadow-accent/30">
+      TD
     </span>
     <div class="leading-none">
-      <span class="block font-display text-base font-extrabold tracking-tight text-ink">RESONANCE</span>
-      <span class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Archivo Musical</span>
+      <span class="block font-display text-base font-extrabold tracking-tight text-ink">TOLGRIM DISCS</span>
+      <span class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Mi Colección</span>
     </div>
   </a>
 

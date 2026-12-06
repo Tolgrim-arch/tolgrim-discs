@@ -17,14 +17,28 @@
     "slug": "80s",
     "label": "Años 80",
     "years": "1980–1989",
-    "vibe": "Thrash metal técnico, funk rock y producción de alto impacto.",
-    "summary": "El sonido se vuelve más preciso y ambicioso. Conviven el pulso bailable de Queen con la velocidad del thrash metal de Metallica y el art rock de David Bowie."
+    "vibe": "Pop monumental, post-punk melancólico, thrash metal y funk rock.",
+    "summary": "Conviven el reinado pop de Michael Jackson, la sensibilidad indie de The Smiths, el pulso bailable de Queen y la potencia de Metallica."
   },
   {
     "slug": "90s",
     "label": "Años 90",
     "years": "1990–1999",
-    "vibe": "Rock alternativo, funk moderno y despedidas memorables.",
-    "summary": "Una década de reinvención marcada por el auge del rock alternativo de Foo Fighters, el pop vanguardista de Prince y el cierre discográfico de Queen."
+    "vibe": "Grunge, rock alternativo, britpop y despedidas memorables.",
+    "summary": "Una generación marcada por la honestidad cruda de Nirvana, la melancolía existencial de Radiohead y el rock alternativo de Foo Fighters."
+  },
+  {
+    "slug": "00s",
+    "label": "Años 2000",
+    "years": "2000–2009",
+    "vibe": "Indie rock británico, hip-hop alternativo y universos virtuales.",
+    "summary": "El cambio de milenio trajo la fusión de géneros de Gorillaz y el renacimiento del rock de guitarras con Arctic Monkeys."
+  },
+  {
+    "slug": "10s",
+    "label": "Años 2010+",
+    "years": "2010–Presente",
+    "vibe": "Neopsicodelia, synth-pop moderno y clásicos contemporáneos.",
+    "summary": "Producción envolvente y texturas hipnóticas lideradas por Tame Impala, Arctic Monkeys, Gorillaz y lanzamientos póstumos icónicos."
   }
 ]

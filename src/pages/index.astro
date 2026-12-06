@@ -26,8 +26,8 @@ const catalogPayload = tracks.map((t, i) => ({
 }));
 
 // Static SSR fallback (non-overlapping slices before client-side randomization)
-const initialHero = [catalogPayload[0], catalogPayload[5]].filter(Boolean);
-const usedInitial = new Set(initialHero.map((t) => t.slug));
+const initialQuickPicks = catalogPayload.slice(0, 6);
+const usedInitial = new Set(initialQuickPicks.map((t) => t.slug));
 const remainingInitial = tracks.filter((t) => !usedInitial.has(t.slug));
 const initialRecommended = remainingInitial.slice(0, 6);
 const initialDiscovery = remainingInitial.slice(6, 12);
@@ -36,17 +36,23 @@ const initialRotation = remainingInitial.slice(12, 18);
 
 <BaseLayout
   title="Explorar"
-  description={`Explora ${tracks.length} canciones de ${artists.length} artistas con selección aleatoria, recomendados y adelantos de audio reales en TOLGRIM DISCS.`}
+  description={`TOLGRIM DISCS — Archivo personal de gustos musicales: ${tracks.length} canciones de ${artists.length} artistas con selección aleatoria y adelantos de audio reales.`}
 >
   <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-    <!-- Page Header -->
-    <div class="flex flex-col gap-4 border-b border-border pb-5 sm:flex-row sm:items-end sm:justify-between">
+    <!-- Spotify-style Personal Greeting Header -->
+    <div class="flex flex-col gap-4 pb-6 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <h1 class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-          Explorar
+        <span class="font-mono text-[10px] font-semibold tracking-[0.2em] text-accent uppercase">
+          TOLGRIM DISCS · Colección Personal
+        </span>
+        <h1
+          id="explore-greeting"
+          class="mt-1 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+        >
+          Explorar mi archivo
         </h1>
         <p class="mt-1 text-sm text-ink-muted">
-          {tracks.length} canciones · {artists.length} artistas · Selección renovada en cada visita
+          {tracks.length} canciones · {artists.length} artistas · Mis gustos personales en rotación aleatoria
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
@@ -69,90 +75,76 @@ const initialRotation = remainingInitial.slice(12, 18);
         </button>
         <a
           href="/tolgrim-discs/canciones"
-          class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+          class="rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:bg-white/[0.12] hover:text-accent"
         >
           Ver las {tracks.length} canciones →
         </a>
       </div>
     </div>
 
-    <!-- Hero Editorial: 2 Destacados Aleatorios -->
+    <!-- Spotify Quick-Picks 2x3 Compact Grid -->
     <section
-      id="explore-hero-grid"
-      aria-label="Destacados del momento"
-      class="mt-6 grid gap-5 md:grid-cols-2"
+      id="explore-quickpicks-grid"
+      aria-label="Accesos rápidos aleatorios"
+      class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
     >
       {
-        initialHero.map((item, idx) => (
-          <article class="group relative flex h-full overflow-hidden rounded-2xl border border-white/15 bg-[#0E0E16]/80 text-white shadow-xl backdrop-blur-2xl transition-all duration-300 hover:border-accent/45">
-            <div
-              aria-hidden="true"
-              class={`pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full blur-3xl ${idx === 0 ? 'bg-indigo-500/20' : 'bg-purple-500/20'}`}
-            />
-            <div class="relative flex w-full flex-col-reverse justify-between gap-5 p-6 sm:flex-row sm:items-center">
-              <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
-                <div>
-                  <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
-                    {item.genre} · {item.year}
-                  </span>
-                  <h2 class="mt-1.5 line-clamp-2 font-display text-2xl font-extrabold leading-tight text-white">
-                    {item.title}
-                  </h2>
-                  <p class="mt-1.5 truncate text-sm text-white/75">
-                    {item.artistName} — {item.album}
-                  </p>
-                </div>
-                <div class="mt-5 flex flex-wrap gap-2.5">
-                  <button
-                    type="button"
-                    data-play-track
-                    data-title={item.title}
-                    data-artist={item.artistName}
-                    data-cover={item.artworkUrl}
-                    data-preview={item.previewUrl}
-                    data-slug={item.slug}
-                    class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
-                  >
-                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
-                    Reproducir
-                  </button>
-                  <a
-                    href={`/tolgrim-discs/canciones/${item.slug}`}
-                    class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
-                  >
-                    Ver ficha
-                  </a>
-                </div>
-              </div>
+        initialQuickPicks.map((item) => (
+          <div class="group relative flex items-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-white/[0.07] pr-3 shadow-md backdrop-blur-2xl transition-all duration-200 hover:border-white/20 hover:bg-white/[0.14]">
+            <a href={`/tolgrim-discs/canciones/${item.slug}`} class="h-16 w-16 shrink-0 overflow-hidden bg-surface">
               {item.artworkUrl && (
                 <img
                   src={item.artworkUrl}
                   alt={item.album}
-                  class="h-32 w-32 shrink-0 rounded-xl border border-white/10 object-cover shadow-2xl transition-transform duration-300 group-hover:scale-[1.03] sm:h-36 sm:w-36"
+                  class="h-full w-full object-cover"
                 />
               )}
+            </a>
+            <div class="min-w-0 flex-1 py-2">
+              <a
+                href={`/tolgrim-discs/canciones/${item.slug}`}
+                class="block truncate font-display text-sm font-bold text-white transition-colors group-hover:text-white"
+              >
+                {item.title}
+              </a>
+              <p class="truncate text-xs text-ink-muted">{item.artistName}</p>
             </div>
-          </article>
+            <button
+              type="button"
+              data-play-track
+              data-title={item.title}
+              data-artist={item.artistName}
+              data-cover={item.artworkUrl}
+              data-preview={item.previewUrl}
+              data-slug={item.slug}
+              aria-label={`Reproducir ${item.title}`}
+              class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent text-white opacity-95 shadow-xl shadow-black/50 transition-all duration-200 hover:scale-105 hover:bg-accent-hover sm:opacity-0 sm:group-hover:opacity-100"
+            >
+              <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </button>
+          </div>
         ))
       }
     </section>
 
     <!-- Recomendados para ti -->
-    <section class="mt-12">
+    <section class="mt-10">
       <div class="flex items-end justify-between gap-4">
         <div>
           <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
-            Recomendados
+            Curaduría Personal
           </span>
-          <h2 class="mt-0.5 font-display text-xl font-extrabold text-ink sm:text-2xl">
+          <h2 class="mt-0.5 font-display text-xl font-extrabold text-white sm:text-2xl">
             Recomendados para ti
           </h2>
         </div>
         <a
           href="/tolgrim-discs/canciones"
-          class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+          class="text-xs font-semibold text-ink-muted transition-colors hover:text-white hover:underline"
         >
-          Ver todo →
+          Mostrar todo
         </a>
       </div>
 
@@ -165,21 +157,21 @@ const initialRotation = remainingInitial.slice(12, 18);
     </section>
 
     <!-- Descubrimiento Aleatorio -->
-    <section class="mt-12">
+    <section class="mt-10">
       <div class="flex items-end justify-between gap-4">
         <div>
           <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
-            Selección del Archivo
+            Del Archivo de Tolgrim
           </span>
-          <h2 class="mt-0.5 font-display text-xl font-extrabold text-ink sm:text-2xl">
+          <h2 class="mt-0.5 font-display text-xl font-extrabold text-white sm:text-2xl">
             Descubrimiento Aleatorio
           </h2>
         </div>
         <a
-          href="/tolgrim-discs/generos"
-          class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+          href="/tolgrim-discs/generos/indie-rock"
+          class="text-xs font-semibold text-ink-muted transition-colors hover:text-white hover:underline"
         >
-          Por género →
+          Explorar géneros
         </a>
       </div>
 
@@ -191,14 +183,14 @@ const initialRotation = remainingInitial.slice(12, 18);
       </div>
     </section>
 
-    <!-- En Rotación -->
-    <section class="mt-12 rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-lg backdrop-blur-2xl sm:p-6">
-      <div class="flex flex-col justify-between gap-3 border-b border-border pb-4 sm:flex-row sm:items-end">
+    <!-- En Rotación (Spotify Tracklist Table) -->
+    <section class="mt-10 rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-lg backdrop-blur-2xl sm:p-6">
+      <div class="flex flex-col justify-between gap-3 pb-4 sm:flex-row sm:items-end">
         <div>
           <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
             En Rotación
           </span>
-          <h2 class="mt-0.5 font-display text-xl font-extrabold text-ink sm:text-2xl">
+          <h2 class="mt-0.5 font-display text-xl font-extrabold text-white sm:text-2xl">
             Sonando en TOLGRIM DISCS
           </h2>
         </div>
@@ -207,27 +199,35 @@ const initialRotation = remainingInitial.slice(12, 18);
         </a>
       </div>
 
-      <div id="explore-rotation-list" class="mt-3 divide-y divide-border/60">
+      <!-- Spotify Table Column Headers -->
+      <div class="flex items-center gap-3 border-b border-white/10 px-3 pb-2 font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase sm:gap-4">
+        <span class="w-6 text-center">#</span>
+        <span class="flex-1">Título</span>
+        <span class="hidden sm:inline-block">Género</span>
+        <span class="w-10 text-right">⏱</span>
+      </div>
+
+      <div id="explore-rotation-list" class="mt-2 space-y-0.5">
         {initialRotation.map((track, idx) => <TrackRow track={track} index={idx} />)}
       </div>
     </section>
 
     <!-- Explorar por Década + Accesos Rápidos -->
-    <section class="mt-12">
+    <section class="mt-10">
       <div class="flex flex-wrap items-end justify-between gap-3">
-        <h2 class="font-display text-xl font-extrabold text-ink sm:text-2xl">
+        <h2 class="font-display text-xl font-extrabold text-white sm:text-2xl">
           Explorar por Década
         </h2>
         <div class="flex flex-wrap gap-2">
           <a
-            href="/tolgrim-discs/generos"
-            class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+            href="/tolgrim-discs/generos/indie-rock"
+            class="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
           >
             Explorar Géneros →
           </a>
           <a
-            href="/tolgrim-discs/origen"
-            class="rounded-full border border-white/15 bg-[#0B0B10]/75 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
+            href="/tolgrim-discs/origen/reino-unido"
+            class="rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:border-accent hover:text-accent"
           >
             Explorar por Origen →
           </a>
@@ -239,7 +239,7 @@ const initialRotation = remainingInitial.slice(12, 18);
           decades.map((decade) => (
             <a
               href={`/tolgrim-discs/decadas/${decade.slug}`}
-              class="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-md backdrop-blur-2xl transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:bg-white/[0.09] hover:shadow-xl"
+              class="group relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.06] p-5 shadow-md backdrop-blur-2xl transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:bg-white/[0.11] hover:shadow-xl"
             >
               <span
                 aria-hidden="true"
@@ -305,52 +305,45 @@ const initialRotation = remainingInitial.slice(12, 18);
         return picked;
       };
 
-      const renderHeroCard = (item, idx) => {
-        const glowClass = idx === 0 ? 'bg-indigo-500/20' : 'bg-purple-500/20';
+      const setGreeting = () => {
+        const el = document.getElementById('explore-greeting');
+        if (!el) return;
+        const h = new Date().getHours();
+        el.textContent =
+          h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+      };
+
+      const renderQuickPick = (item) => {
         const imgHtml = item.artworkUrl
-          ? `<img src="${esc(item.artworkUrl)}" alt="${esc(item.album)}" class="h-32 w-32 shrink-0 rounded-xl border border-white/10 object-cover shadow-2xl transition-transform duration-300 group-hover:scale-[1.03] sm:h-36 sm:w-36" />`
+          ? `<img src="${esc(item.artworkUrl)}" alt="${esc(item.album)}" class="h-full w-full object-cover" />`
           : '';
         return `
-          <article class="group relative flex h-full overflow-hidden rounded-2xl border border-white/15 bg-[#0E0E16]/80 text-white shadow-xl backdrop-blur-2xl transition-all duration-300 hover:border-accent/45">
-            <div aria-hidden="true" class="pointer-events-none absolute -top-20 -right-20 h-60 w-60 rounded-full blur-3xl ${glowClass}"></div>
-            <div class="relative flex w-full flex-col-reverse justify-between gap-5 p-6 sm:flex-row sm:items-center">
-              <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch">
-                <div>
-                  <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
-                    ${esc(item.genre)} · ${esc(item.year)}
-                  </span>
-                  <h2 class="mt-1.5 line-clamp-2 font-display text-2xl font-extrabold leading-tight text-white">
-                    ${esc(item.title)}
-                  </h2>
-                  <p class="mt-1.5 truncate text-sm text-white/75">
-                    ${esc(item.artistName)} — ${esc(item.album)}
-                  </p>
-                </div>
-                <div class="mt-5 flex flex-wrap gap-2.5">
-                  <button
-                    type="button"
-                    data-play-track
-                    data-title="${esc(item.title)}"
-                    data-artist="${esc(item.artistName)}"
-                    data-cover="${esc(item.artworkUrl)}"
-                    data-preview="${esc(item.previewUrl)}"
-                    data-slug="${esc(item.slug)}"
-                    class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-accent-hover"
-                  >
-                    <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z" /></svg>
-                    Reproducir
-                  </button>
-                  <a
-                    href="/tolgrim-discs/canciones/${esc(item.slug)}"
-                    class="inline-flex items-center rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/25"
-                  >
-                    Ver ficha
-                  </a>
-                </div>
-              </div>
+          <div class="group relative flex items-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-white/[0.07] pr-3 shadow-md backdrop-blur-2xl transition-all duration-200 hover:border-white/20 hover:bg-white/[0.14]">
+            <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="h-16 w-16 shrink-0 overflow-hidden bg-surface">
               ${imgHtml}
+            </a>
+            <div class="min-w-0 flex-1 py-2">
+              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="block truncate font-display text-sm font-bold text-white">
+                ${esc(item.title)}
+              </a>
+              <p class="truncate text-xs text-ink-muted">${esc(item.artistName)}</p>
             </div>
-          </article>
+            <button
+              type="button"
+              data-play-track
+              data-title="${esc(item.title)}"
+              data-artist="${esc(item.artistName)}"
+              data-cover="${esc(item.artworkUrl)}"
+              data-preview="${esc(item.previewUrl)}"
+              data-slug="${esc(item.slug)}"
+              aria-label="Reproducir ${esc(item.title)}"
+              class="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-accent text-white opacity-95 shadow-xl shadow-black/50 transition-all duration-200 hover:scale-105 hover:bg-accent-hover sm:opacity-0 sm:group-hover:opacity-100"
+            >
+              <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </button>
+          </div>
         `;
       };
 
@@ -362,9 +355,9 @@ const initialRotation = remainingInitial.slice(12, 18);
           ? `<img src="${esc(item.artworkUrl)}" alt="${esc(item.album)}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />`
           : `<div class="flex h-full w-full items-center justify-center p-3 text-center font-display text-xs font-bold text-white/90" style="background:${bgGrad}">${esc(item.title)}</div>`;
         return `
-          <article class="group flex flex-col rounded-2xl border border-white/10 bg-white/[0.05] p-2.5 shadow-lg backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.09] hover:shadow-2xl">
-            <div class="relative overflow-hidden rounded-xl">
-              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="block aspect-square w-full overflow-hidden rounded-xl bg-surface">
+          <article class="group flex flex-col rounded-xl border border-white/10 bg-white/[0.06] p-3 shadow-lg backdrop-blur-2xl transition-all duration-200 hover:border-white/20 hover:bg-white/[0.12] hover:shadow-2xl">
+            <div class="relative overflow-hidden rounded-lg shadow-md">
+              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="block aspect-square w-full overflow-hidden rounded-lg bg-surface">
                 ${coverHtml}
               </a>
               <button
@@ -376,23 +369,23 @@ const initialRotation = remainingInitial.slice(12, 18);
                 data-preview="${esc(item.previewUrl)}"
                 data-slug="${esc(item.slug)}"
                 aria-label="Reproducir adelanto de ${esc(item.title)}"
-                class="absolute right-2.5 bottom-2.5 flex h-10 w-10 translate-y-1 cursor-pointer items-center justify-center rounded-full bg-accent text-white opacity-95 shadow-lg transition-all duration-200 hover:scale-105 hover:bg-accent-hover group-hover:translate-y-0 sm:opacity-0 sm:group-hover:opacity-100"
+                class="absolute right-2 bottom-2 flex h-11 w-11 translate-y-2 cursor-pointer items-center justify-center rounded-full bg-accent text-white opacity-95 shadow-2xl shadow-black/60 transition-all duration-200 hover:scale-105 hover:bg-accent-hover group-hover:translate-y-0 sm:opacity-0 sm:group-hover:opacity-100"
               >
                 <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M8 5.14v14l11-7-11-7z" />
                 </svg>
               </button>
             </div>
-            <div class="mt-3 flex flex-1 flex-col px-1">
-              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="truncate font-display text-sm font-bold text-ink transition-colors group-hover:text-accent">
+            <div class="mt-3 flex flex-1 flex-col">
+              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="truncate font-display text-sm font-bold text-ink transition-colors group-hover:text-white">
                 ${esc(item.title)}
               </a>
-              <a href="/tolgrim-discs/artistas/${esc(item.artistSlug)}" class="mt-0.5 truncate text-xs font-medium text-ink-muted transition-colors hover:text-accent">
+              <a href="/tolgrim-discs/artistas/${esc(item.artistSlug)}" class="mt-1 truncate text-xs font-medium text-ink-muted transition-colors hover:text-ink hover:underline">
                 ${esc(item.artistName)}
               </a>
-              <div class="mt-2 flex items-center justify-between gap-2 pt-1 font-mono text-[10px] text-ink-muted">
+              <div class="mt-2.5 flex items-center justify-between gap-2 font-mono text-[10px] text-ink-muted/80">
                 <span>${esc(item.year)}</span>
-                <a href="/tolgrim-discs/decadas/${esc(item.decade)}" class="rounded-full bg-surface px-2 py-0.5 hover:text-accent">
+                <a href="/tolgrim-discs/decadas/${esc(item.decade)}" class="rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 transition-colors hover:border-accent/50 hover:text-accent">
                   ${esc(item.decade)}
                 </a>
               </div>
@@ -406,10 +399,7 @@ const initialRotation = remainingInitial.slice(12, 18);
           ? `<img src="${esc(item.artworkUrl)}" alt="${esc(item.album)}" loading="lazy" class="h-full w-full object-cover" />`
           : '';
         return `
-          <div class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface sm:gap-4">
-            <span class="w-5 shrink-0 text-center font-mono text-xs text-ink-muted">
-              ${String(idx + 1).padStart(2, '0')}
-            </span>
+          <div class="group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.08] sm:gap-4">
             <button
               type="button"
               data-play-track
@@ -419,38 +409,51 @@ const initialRotation = remainingInitial.slice(12, 18);
               data-preview="${esc(item.previewUrl)}"
               data-slug="${esc(item.slug)}"
               aria-label="Reproducir ${esc(item.title)}"
-              class="relative h-11 w-11 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-border bg-surface"
+              class="relative flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center text-ink-muted transition-colors hover:text-white"
+            >
+              <span class="font-mono text-xs tabular-nums group-hover:hidden">${idx + 1}</span>
+              <svg class="hidden h-3.5 w-3.5 text-white group-hover:block" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              data-play-track
+              data-title="${esc(item.title)}"
+              data-artist="${esc(item.artistName)}"
+              data-cover="${esc(item.artworkUrl)}"
+              data-preview="${esc(item.previewUrl)}"
+              data-slug="${esc(item.slug)}"
+              aria-label="Reproducir ${esc(item.title)}"
+              class="relative h-10 w-10 shrink-0 cursor-pointer overflow-hidden rounded-md border border-white/10 bg-surface shadow-sm"
             >
               ${imgHtml}
-              <span class="absolute inset-0 flex items-center justify-center bg-black/45 text-white opacity-0 transition-opacity group-hover:opacity-100">
-                <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5.14v14l11-7-11-7z" />
-                </svg>
-              </span>
             </button>
             <div class="min-w-0 flex-1">
-              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="block truncate text-sm font-semibold text-ink transition-colors hover:text-accent">
+              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="block truncate text-sm font-semibold text-ink transition-colors hover:text-accent hover:underline">
                 ${esc(item.title)}
               </a>
               <p class="truncate text-xs text-ink-muted">
-                ${esc(item.artistName)} · ${esc(item.album)} · ${esc(item.year)}
+                <a href="/tolgrim-discs/artistas/${esc(item.artistSlug)}" class="hover:text-ink hover:underline">${esc(item.artistName)}</a>
+                <span class="mx-1 text-white/30">•</span>
+                <span>${esc(item.album)}</span>
               </p>
             </div>
-            <span class="hidden rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-muted sm:inline-block">
+            <span class="hidden rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10px] text-ink-muted sm:inline-block">
               ${esc(item.genre)}
             </span>
-            <span class="shrink-0 font-mono text-xs text-ink-muted">${esc(item.duration)}</span>
+            <span class="w-10 shrink-0 text-right font-mono text-xs text-ink-muted tabular-nums">${esc(item.duration)}</span>
           </div>
         `;
       };
 
       const randomizeExplore = () => {
         const dataEl = document.getElementById('explore-catalog-data');
-        const heroEl = document.getElementById('explore-hero-grid');
+        const qpEl = document.getElementById('explore-quickpicks-grid');
         const recEl = document.getElementById('explore-recommended-grid');
         const discEl = document.getElementById('explore-discovery-grid');
         const rotEl = document.getElementById('explore-rotation-list');
-        if (!dataEl || !heroEl || !recEl || !discEl || !rotEl) return;
+        if (!dataEl || !qpEl || !recEl || !discEl || !rotEl) return;
 
         let catalog;
         try {
@@ -463,18 +466,19 @@ const initialRotation = remainingInitial.slice(12, 18);
         const pool = shuffle(catalog);
         const usedSlugs = new Set();
 
-        const hero = pickDiverse(pool, 2, usedSlugs);
+        const quickPicks = pickDiverse(pool, 6, usedSlugs);
         const recommended = pickDiverse(pool, 6, usedSlugs);
         const discovery = pickDiverse(pool, 6, usedSlugs);
         const rotation = pickDiverse(pool, 6, usedSlugs);
 
-        heroEl.innerHTML = hero.map(renderHeroCard).join('');
+        qpEl.innerHTML = quickPicks.map(renderQuickPick).join('');
         recEl.innerHTML = recommended.map(renderTrackCard).join('');
         discEl.innerHTML = discovery.map(renderTrackCard).join('');
         rotEl.innerHTML = rotation.map(renderTrackRow).join('');
       };
 
       const initExplore = () => {
+        setGreeting();
         randomizeExplore();
         const btn = document.getElementById('explore-shuffle-btn');
         const icon = document.getElementById('explore-shuffle-icon');

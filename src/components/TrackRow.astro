@@ -11,10 +11,26 @@ const { track, index } = Astro.props;
 const itunes = await fetchItunesTrack(track.title, track.artistName);
 ---
 
-<div class="group flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-surface sm:gap-4">
-  <span class="w-5 shrink-0 text-center font-mono text-xs text-ink-muted">
-    {String(index + 1).padStart(2, '0')}
-  </span>
+<div class="group flex items-center gap-3 rounded-lg px-3 py-2 transition-colors hover:bg-white/[0.08] sm:gap-4">
+  <!-- Spotify Track Number -> Play Icon on Hover -->
+  <button
+    type="button"
+    data-play-track
+    data-title={track.title}
+    data-artist={track.artistName}
+    data-cover={itunes.artworkUrl}
+    data-preview={itunes.previewUrl || ''}
+    data-slug={track.slug}
+    aria-label={`Reproducir ${track.title}`}
+    class="relative flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center text-ink-muted transition-colors hover:text-white"
+  >
+    <span class="font-mono text-xs tabular-nums group-hover:hidden">
+      {index + 1}
+    </span>
+    <svg class="hidden h-3.5 w-3.5 text-white group-hover:block" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M8 5.14v14l11-7-11-7z" />
+    </svg>
+  </button>
 
   <button
     type="button"
@@ -25,7 +41,7 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
     data-preview={itunes.previewUrl || ''}
     data-slug={track.slug}
     aria-label={`Reproducir ${track.title}`}
-    class="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-border bg-surface"
+    class="relative h-10 w-10 shrink-0 cursor-pointer overflow-hidden rounded-md border border-white/10 bg-surface shadow-sm"
   >
     {
       itunes.artworkUrl && (
@@ -37,28 +53,29 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
         />
       )
     }
-    <span class="absolute inset-0 flex items-center justify-center bg-black/45 text-white opacity-0 transition-opacity group-hover:opacity-100">
-      <svg class="ml-0.5 h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-        <path d="M8 5.14v14l11-7-11-7z" />
-      </svg>
-    </span>
   </button>
 
   <div class="min-w-0 flex-1">
     <a
       href={`/tolgrim-discs/canciones/${track.slug}`}
-      class="block truncate text-sm font-semibold text-ink transition-colors hover:text-accent"
+      class="block truncate text-sm font-semibold text-ink transition-colors hover:text-accent hover:underline"
     >
       {track.title}
     </a>
     <p class="truncate text-xs text-ink-muted">
-      {track.album} · {track.year}
+      <a href={`/tolgrim-discs/artistas/${track.artistSlug}`} class="hover:text-ink hover:underline">
+        {track.artistName}
+      </a>
+      <span class="mx-1 text-white/30">•</span>
+      <span>{track.album}</span>
     </p>
   </div>
 
-  <span class="hidden rounded-full bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-muted sm:inline-block">
+  <span class="hidden rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10px] text-ink-muted sm:inline-block">
     {track.genre}
   </span>
 
-  <span class="shrink-0 font-mono text-xs text-ink-muted">{track.duration}</span>
+  <span class="w-10 shrink-0 text-right font-mono text-xs text-ink-muted tabular-nums">
+    {track.duration}
+  </span>
 </div>

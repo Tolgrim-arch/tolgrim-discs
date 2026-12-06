@@ -32,37 +32,34 @@ const leadItunes = leadTrack
       <span class="text-ink">{artist.name}</span>
     </nav>
 
-    <!-- Immersive Artist Banner with Blurred Album Art -->
-    <header class="relative overflow-hidden rounded-3xl bg-[#121216] p-6 text-white shadow-xl sm:p-10">
+    <!-- Spotify-style Artist Hero (Glassmorphic Card) -->
+    <header class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#0E0E16]/75 p-6 text-white shadow-2xl backdrop-blur-2xl sm:p-10">
       {
         leadItunes.artworkUrl && (
           <img
             src={leadItunes.artworkUrl}
             alt=""
             aria-hidden="true"
-            class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-35 blur-3xl"
+            class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-3xl"
           />
         )
       }
-      <div class="relative flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+      <div class="relative flex flex-col items-start gap-6 sm:flex-row sm:items-end">
         {
           leadItunes.artworkUrl && (
             <img
               src={leadItunes.artworkUrl}
               alt={artist.name}
-              class="h-28 w-28 shrink-0 rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 sm:h-36 sm:w-36"
+              class="h-32 w-32 shrink-0 rounded-full object-cover shadow-2xl shadow-black/60 ring-2 ring-white/20 sm:h-40 sm:w-40"
             />
           )
         }
-        <div>
+        <div class="min-w-0 flex-1">
           <div class="flex flex-wrap items-center gap-2.5">
-            {
-              artist.spotlight && (
-                <span class="rounded-full bg-accent px-3 py-1 font-mono text-[10px] font-semibold text-white uppercase">
-                  Artista Destacado
-                </span>
-              )
-            }
+            <span class="font-mono text-[10px] font-bold tracking-[0.2em] text-accent uppercase">
+              Artista · TOLGRIM DISCS
+            </span>
+            <span class="text-white/30">•</span>
             <a
               href={`/tolgrim-discs/origen/${slugify(extractCountry(artist.origin))}`}
               class="font-mono text-xs text-white/80 underline-offset-4 transition-colors hover:text-accent hover:underline"
@@ -75,39 +72,70 @@ const leadItunes = leadTrack
             <span class="font-mono text-xs font-semibold text-accent">{artist.genre}</span>
           </div>
 
-          <h1 class="mt-3 font-display text-3xl font-extrabold text-white sm:text-5xl">
+          <h1 class="mt-2 font-display text-4xl font-black tracking-tight text-white sm:text-6xl">
             {artist.name}
           </h1>
           <p class="mt-3 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
             {artist.bio}
           </p>
+
+          {
+            leadTrack && (
+              <div class="mt-5 flex items-center gap-4">
+                <button
+                  type="button"
+                  data-play-track
+                  data-title={leadTrack.title}
+                  data-artist={leadTrack.artistName}
+                  data-cover={leadItunes.artworkUrl}
+                  data-preview={leadItunes.previewUrl || ''}
+                  data-slug={leadTrack.slug}
+                  aria-label={`Reproducir ${leadTrack.title}`}
+                  title={`Reproducir ${leadTrack.title}`}
+                  class="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-accent text-white shadow-xl shadow-accent/35 transition-all duration-200 hover:scale-105 hover:bg-accent-hover active:scale-95"
+                >
+                  <svg class="ml-0.5 h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                </button>
+                <span class="font-mono text-xs text-white/70">
+                  {artistTracks.length} {artistTracks.length === 1 ? 'canción en mi colección' : 'canciones en mi colección'}
+                </span>
+              </div>
+            )
+          }
         </div>
       </div>
     </header>
 
-    <section class="mt-10 rounded-2xl border border-border bg-bg p-5 shadow-xs">
-      <div class="flex items-end justify-between gap-4 border-b border-border pb-4">
+    <section class="mt-8 rounded-2xl border border-white/10 bg-white/[0.05] p-5 shadow-lg backdrop-blur-2xl sm:p-6">
+      <div class="flex items-end justify-between gap-4 pb-4">
         <div>
-          <p class="font-mono text-[10px] font-semibold tracking-wider text-accent uppercase">
-            Canciones en el archivo
-          </p>
-          <h2 class="mt-0.5 font-display text-xl font-extrabold text-ink">
-            {artistTracks.length} {artistTracks.length === 1 ? 'pista disponible' : 'pistas disponibles'}
+          <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+            Populares en mi archivo
+          </span>
+          <h2 class="mt-0.5 font-display text-xl font-extrabold text-white">
+            Canciones de {artist.name}
           </h2>
         </div>
-        <a href="/tolgrim-discs/canciones" class="text-xs font-semibold text-accent hover:underline">
-          Ver catálogo →
-        </a>
       </div>
 
-      <div class="mt-2 divide-y divide-border/60">
+      <!-- Spotify Table Column Headers -->
+      <div class="flex items-center gap-3 border-b border-white/10 px-3 pb-2 font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase sm:gap-4">
+        <span class="w-6 text-center">#</span>
+        <span class="flex-1">Título</span>
+        <span class="hidden sm:inline-block">Género</span>
+        <span class="w-10 text-right">⏱</span>
+      </div>
+
+      <div class="mt-2 space-y-0.5">
         {artistTracks.map((track, idx) => <TrackRow track={track} index={idx} />)}
       </div>
     </section>
 
     <section class="mt-12 border-t border-border pt-8">
       <p class="font-mono text-xs font-semibold tracking-wider text-ink-muted uppercase">
-        Otros artistas en RESONANCE
+        Otros artistas en TOLGRIM DISCS
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
         {

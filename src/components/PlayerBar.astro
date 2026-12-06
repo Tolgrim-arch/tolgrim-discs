@@ -1,5 +1,6 @@
 ---
 import TurntableSpinner from './TurntableSpinner.astro';
+import AudioBarsLoader from './AudioBarsLoader.astro';
 ---
 
 <!-- Expandable Full-Size Turntable Popover ("Now Playing") -->
@@ -56,8 +57,8 @@ import TurntableSpinner from './TurntableSpinner.astro';
 
     <!-- Main Right Column: Title, Elastic Progress, Controls & Elastic Volume -->
     <div class="min-w-0 flex-1">
-      <!-- Top Row: Title & Artist -->
-      <div class="flex items-baseline justify-between gap-2">
+      <!-- Top Row: Title & Artist + Live Audio Bars -->
+      <div class="flex items-center justify-between gap-2">
         <div class="min-w-0">
           <a id="player-title" href="/canciones" class="block truncate text-sm font-bold text-white hover:text-accent">
             Listo para escuchar
@@ -66,6 +67,7 @@ import TurntableSpinner from './TurntableSpinner.astro';
             Selecciona cualquier canción (adelanto 30s)
           </p>
         </div>
+        <AudioBarsLoader id="player-eq-bars" compact />
       </div>
 
       <!-- Middle Row: Elastic Progress Track -->
@@ -194,6 +196,7 @@ import TurntableSpinner from './TurntableSpinner.astro';
 
   const turntableMini = document.getElementById('player-turntable');
   const turntableFull = document.getElementById('player-turntable-full');
+  const eqBars = document.getElementById('player-eq-bars');
   const labelCoverFull = document.getElementById('turntable-label-cover') as HTMLImageElement | null;
   const labelCoverMini = document.getElementById('turntable-mini-cover') as HTMLImageElement | null;
   const popover = document.getElementById('turntable-popover');
@@ -216,6 +219,7 @@ import TurntableSpinner from './TurntableSpinner.astro';
     iconPause?.classList.toggle('hidden', !isPlaying);
     if (turntableMini) turntableMini.dataset.playing = String(isPlaying);
     if (turntableFull) turntableFull.dataset.playing = String(isPlaying);
+    if (eqBars) eqBars.dataset.active = String(isPlaying);
   }
 
   function playTrack(detail: {

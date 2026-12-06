@@ -1,0 +1,42 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-20 border-t border-border bg-surface/60">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-3">
+      <div>
+        <p class="font-display text-lg font-bold text-ink">BIZARRE ARCHIVE</p>
+        <p class="mt-2 max-w-xs text-sm leading-relaxed text-ink-muted">
+          Archivo editorial que conecta el rock clásico, progresivo y metal con los personajes de
+          <em class="text-ink not-italic">JoJo's Bizarre Adventure</em>. Diseñado para nuevos lectores.
+        </p>
+      </div>
+
+      <div>
+        <p class="font-mono text-xs tracking-widest text-accent uppercase">Explorar</p>
+        <ul class="mt-3 space-y-2 text-sm text-ink-muted">
+          <li><a href="/canciones" class="transition-colors hover:text-accent">Catálogo completo (20)</a></li>
+          <li><a href="/artistas/queen" class="transition-colors hover:text-accent">Especial Queen &amp; Kira</a></li>
+          <li><a href="/partes/part-4" class="transition-colors hover:text-accent">Explorar por Parte</a></li>
+          <li><a href="/acerca" class="transition-colors hover:text-accent">Guía para recién llegados</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-mono text-xs tracking-widest text-accent uppercase">Partes del Archivo</p>
+        <ul class="mt-3 space-y-2 text-sm text-ink-muted">
+          <li><a href="/partes/part-4" class="transition-colors hover:text-accent">Parte 4: Diamond is Unbreakable</a></li>
+          <li><a href="/partes/part-5" class="transition-colors hover:text-accent">Parte 5: Golden Wind</a></li>
+          <li><a href="/partes/part-6" class="transition-colors hover:text-accent">Parte 6: Stone Ocean</a></li>
+          <li><a href="/partes/part-7" class="transition-colors hover:text-accent">Parte 7: Steel Ball Run</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
+      <p>&copy; {year} BIZARRE ARCHIVE. Proyecto académico con fines educativos y editoriales.</p>
+      <p class="font-mono text-ink-muted">Astro + Tailwind CSS v4</p>
+    </div>
+  </div>
+</footer>

@@ -106,56 +106,60 @@ const genres = getUniqueGenres();
 </BaseLayout>
 
 <script>
-  const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
-  const decadeFilter = document.getElementById('decade-filter') as HTMLSelectElement | null;
-  const genreFilter = document.getElementById('genre-filter') as HTMLSelectElement | null;
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-track-card]'));
-  const emptyState = document.getElementById('empty-state');
-  const resultsCount = document.getElementById('results-count');
-  const resetBtn = document.getElementById('reset-filters-btn');
-  const resetInline = document.getElementById('reset-filters-inline');
+  document.addEventListener('astro:page-load', () => {
+    const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+    const decadeFilter = document.getElementById('decade-filter') as HTMLSelectElement | null;
+    const genreFilter = document.getElementById('genre-filter') as HTMLSelectElement | null;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-track-card]'));
+    const emptyState = document.getElementById('empty-state');
+    const resultsCount = document.getElementById('results-count');
+    const resetBtn = document.getElementById('reset-filters-btn');
+    const resetInline = document.getElementById('reset-filters-inline');
 
-  function applyFilters() {
-    const query = (searchInput?.value || '').trim().toLowerCase();
-    const decade = decadeFilter?.value || 'all';
-    const genre = genreFilter?.value || 'all';
+    if (!searchInput || !cards.length) return;
 
-    let visible = 0;
+    function applyFilters() {
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      const decade = decadeFilter?.value || 'all';
+      const genre = genreFilter?.value || 'all';
 
-    cards.forEach((card) => {
-      const matchesQuery =
-        !query ||
-        (card.dataset.title || '').includes(query) ||
-        (card.dataset.artist || '').includes(query) ||
-        (card.dataset.album || '').includes(query);
+      let visible = 0;
 
-      const matchesDecade = decade === 'all' || card.dataset.decade === decade;
-      const matchesGenre = genre === 'all' || card.dataset.genre === genre;
+      cards.forEach((card) => {
+        const matchesQuery =
+          !query ||
+          (card.dataset.title || '').includes(query) ||
+          (card.dataset.artist || '').includes(query) ||
+          (card.dataset.album || '').includes(query);
 
-      const show = matchesQuery && matchesDecade && matchesGenre;
-      card.classList.toggle('hidden', !show);
-      if (show) visible++;
-    });
+        const matchesDecade = decade === 'all' || card.dataset.decade === decade;
+        const matchesGenre = genre === 'all' || card.dataset.genre === genre;
 
-    if (resultsCount) {
-      resultsCount.textContent = `Mostrando ${visible} de ${cards.length} canciones`;
+        const show = matchesQuery && matchesDecade && matchesGenre;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      if (resultsCount) {
+        resultsCount.textContent = `Mostrando ${visible} de ${cards.length} canciones`;
+      }
+
+      const hasActiveFilter = Boolean(query) || decade !== 'all' || genre !== 'all';
+      resetInline?.classList.toggle('hidden', !hasActiveFilter);
+      emptyState?.classList.toggle('hidden', visible > 0);
     }
 
-    const hasActiveFilter = Boolean(query) || decade !== 'all' || genre !== 'all';
-    resetInline?.classList.toggle('hidden', !hasActiveFilter);
-    emptyState?.classList.toggle('hidden', visible > 0);
-  }
+    function resetAll() {
+      if (searchInput) searchInput.value = '';
+      if (decadeFilter) decadeFilter.value = 'all';
+      if (genreFilter) genreFilter.value = 'all';
+      applyFilters();
+    }
 
-  function resetAll() {
-    if (searchInput) searchInput.value = '';
-    if (decadeFilter) decadeFilter.value = 'all';
-    if (genreFilter) genreFilter.value = 'all';
-    applyFilters();
-  }
-
-  searchInput?.addEventListener('input', applyFilters);
-  decadeFilter?.addEventListener('change', applyFilters);
-  genreFilter?.addEventListener('change', applyFilters);
-  resetBtn?.addEventListener('click', resetAll);
-  resetInline?.addEventListener('click', resetAll);
+    searchInput.addEventListener('input', applyFilters);
+    decadeFilter?.addEventListener('change', applyFilters);
+    genreFilter?.addEventListener('change', applyFilters);
+    resetBtn?.addEventListener('click', resetAll);
+    resetInline?.addEventListener('click', resetAll);
+  });
 </script>

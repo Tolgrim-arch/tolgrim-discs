@@ -206,15 +206,17 @@ function isActive(href: string) {
 </aside>
 
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const drawer = document.getElementById('mobile-drawer');
-  const openIcon = document.getElementById('menu-open-icon');
-  const closeIcon = document.getElementById('menu-close-icon');
+  document.addEventListener('astro:page-load', () => {
+    const btn = document.getElementById('mobile-menu-btn');
+    const drawer = document.getElementById('mobile-drawer');
+    const openIcon = document.getElementById('menu-open-icon');
+    const closeIcon = document.getElementById('menu-close-icon');
 
-  btn?.addEventListener('click', () => {
-    const isHidden = drawer?.classList.toggle('hidden');
-    btn.setAttribute('aria-expanded', String(!isHidden));
-    openIcon?.classList.toggle('hidden', !isHidden);
-    closeIcon?.classList.toggle('hidden', Boolean(isHidden));
+    btn?.addEventListener('click', () => {
+      const isHidden = drawer?.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', String(!isHidden));
+      openIcon?.classList.toggle('hidden', !isHidden);
+      closeIcon?.classList.toggle('hidden', Boolean(isHidden));
+    });
   });
 </script>

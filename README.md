@@ -1,5 +1,11 @@
 # TOLGRIM DISCS — Archivo Musical Personal
 
+<p align="center">
+  <a href="https://tolgrim-arch.github.io/tolgrim-discs/" target="_blank">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20ABRIR%20P%C3%81GINA%20EN%20VIVO-TOLGRIM%20DISCS-4F46E5?style=for-the-badge&logo=githubpages&logoColor=white" alt="Abrir TOLGRIM DISCS en GitHub Pages" height="48" />
+  </a>
+</p>
+
 WebApp musical estilo Apple Music construida con **Astro** y **Tailwind CSS v4**, que reúne **80 canciones** de **45 artistas** de mi colección personal (Queen, Tyler, The Creator, Eminem, Mother Mother, Elton John, Led Zeppelin, Radiohead, Tame Impala, Pink Floyd, King Crimson y más) con portadas oficiales en alta resolución (`600×600`) y **reproductor de adelantos de audio de 30 segundos** en vivo mediante la **iTunes Search API**.
 
 ---

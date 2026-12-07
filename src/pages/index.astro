@@ -295,33 +295,6 @@ const initialRotation = remainingInitial.slice(18, 24);
       </div>
     </section>
 
-    <!-- Descubrimiento Aleatorio -->
-    <section class="mt-10">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
-            Del Archivo de Tolgrim
-          </span>
-          <h2 class="mt-0.5 font-display text-xl font-extrabold text-white sm:text-2xl">
-            Descubrimiento Aleatorio
-          </h2>
-        </div>
-        <a
-          href="/tolgrim-discs/generos/indie-rock"
-          class="text-xs font-semibold text-ink-muted transition-colors hover:text-white hover:underline"
-        >
-          Explorar géneros
-        </a>
-      </div>
-
-      <div
-        id="explore-discovery-grid"
-        class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6"
-      >
-        {initialDiscovery.map((track) => <TrackCard track={track} />)}
-      </div>
-    </section>
-
     <!-- En Rotación (Spotify Tracklist Table) -->
     <section class="mt-10 rounded-2xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-5 shadow-lg sm:p-6">
       <div class="flex flex-col justify-between gap-3 pb-4 sm:flex-row sm:items-end">
@@ -348,6 +321,130 @@ const initialRotation = remainingInitial.slice(18, 24);
 
       <div id="explore-rotation-list" class="mt-2 space-y-0.5">
         {initialRotation.map((track, idx) => <TrackRow track={track} index={idx} />)}
+      </div>
+    </section>
+
+    <!-- Descubrimiento Aleatorio (1 fila de 5 artistas redondos + 1 fila de 5 canciones cuadradas; 4 en móvil) -->
+    <section class="mt-10">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+            Del Archivo de Tolgrim
+          </span>
+          <h2 class="mt-0.5 font-display text-xl font-extrabold text-white sm:text-2xl">
+            Descubrimiento Aleatorio
+          </h2>
+        </div>
+        <a
+          href="/tolgrim-discs/generos/indie-rock"
+          class="text-xs font-semibold text-ink-muted transition-colors hover:text-white hover:underline"
+        >
+          Explorar géneros
+        </a>
+      </div>
+
+      <!-- Fila 1: Artistas (miniaturas redondas, 4 en móvil / 5 en desktop) -->
+      <div class="mt-5">
+        <p class="mb-3 font-mono text-[10px] font-semibold tracking-widest text-ink-muted uppercase">
+          Artistas en foco
+        </p>
+        <div
+          id="explore-discovery-artists"
+          class="grid grid-cols-4 gap-3 sm:grid-cols-5 sm:gap-4"
+        >
+          {
+            initialDiscovery.slice(0, 5).map((item, idx) => (
+              <a
+                href={`/tolgrim-discs/artistas/${item.artistSlug}`}
+                class:list={[
+                  'group flex-col items-center rounded-xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] p-2.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200 hover:border-white/25 hover:from-[#23232E] hover:to-[#16161F]',
+                  idx === 4 ? 'hidden sm:flex' : 'flex',
+                ]}
+              >
+                <div class="aspect-square w-full max-w-[104px] overflow-hidden rounded-full border border-white/15 bg-surface shadow-md">
+                  <img
+                    src={catalogPayload.find((c) => c.slug === item.slug)?.artworkUrl.replace('600x600bb', '300x300bb') || ''}
+                    alt={item.artistName}
+                    loading="eager"
+                    decoding="async"
+                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <span class="mt-2 w-full truncate font-display text-xs font-bold text-white group-hover:text-accent">
+                  {item.artistName}
+                </span>
+                <span class="mt-0.5 font-mono text-[10px] text-ink-muted">Artista</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Fila 2: Canciones (cuadradas con bordes redondeados, 4 en móvil / 5 en desktop) -->
+      <div class="mt-6">
+        <p class="mb-3 font-mono text-[10px] font-semibold tracking-widest text-ink-muted uppercase">
+          Canciones al azar
+        </p>
+        <div
+          id="explore-discovery-tracks"
+          class="grid grid-cols-4 gap-3 sm:grid-cols-5 sm:gap-4"
+        >
+          {
+            initialDiscovery.slice(0, 5).map((item, idx) => {
+              const found = catalogPayload.find((c) => c.slug === item.slug);
+              const thumb = found?.artworkUrl.replace('600x600bb', '300x300bb') || '';
+              return (
+                <article
+                  class:list={[
+                    'group flex-col rounded-xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200 hover:border-white/25 hover:from-[#23232E] hover:to-[#16161F]',
+                    idx === 4 ? 'hidden sm:flex' : 'flex',
+                  ]}
+                >
+                  <div class="relative aspect-square w-full overflow-hidden rounded-xl bg-surface shadow-md">
+                    <a href={`/tolgrim-discs/canciones/${item.slug}`} class="block h-full w-full">
+                      {thumb && (
+                        <img
+                          src={thumb}
+                          alt={item.album}
+                          loading="eager"
+                          decoding="async"
+                          class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      )}
+                    </a>
+                    <button
+                      type="button"
+                      data-play-track
+                      data-title={item.title}
+                      data-artist={item.artistName}
+                      data-cover={found?.artworkUrl || ''}
+                      data-preview={found?.previewUrl || ''}
+                      data-slug={item.slug}
+                      aria-label={`Reproducir ${item.title}`}
+                      class="absolute right-1.5 bottom-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-accent text-white opacity-95 shadow-lg transition-all duration-200 hover:scale-105 hover:bg-accent-hover sm:opacity-0 sm:group-hover:opacity-100"
+                    >
+                      <svg class="ml-0.5 h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5.14v14l11-7-11-7z" />
+                      </svg>
+                    </button>
+                  </div>
+                  <a
+                    href={`/tolgrim-discs/canciones/${item.slug}`}
+                    class="mt-2 truncate font-display text-xs font-bold text-white group-hover:text-accent"
+                  >
+                    {item.title}
+                  </a>
+                  <a
+                    href={`/tolgrim-discs/artistas/${item.artistSlug}`}
+                    class="mt-0.5 truncate text-[11px] text-ink-muted hover:underline"
+                  >
+                    {item.artistName}
+                  </a>
+                </article>
+              );
+            })
+          }
+        </div>
       </div>
     </section>
 
@@ -648,13 +745,63 @@ const initialRotation = remainingInitial.slice(18, 24);
         `;
       };
 
+      const renderMiniArtist = (item, idx) => {
+        const thumbUrl = item.artworkUrl ? item.artworkUrl.replace('600x600bb', '300x300bb') : '';
+        const vis = idx === 4 ? 'hidden sm:flex' : 'flex';
+        const imgHtml = thumbUrl
+          ? `<img src="${esc(thumbUrl)}" alt="${esc(item.artistName)}" loading="eager" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />`
+          : '';
+        return `
+          <a href="/tolgrim-discs/artistas/${esc(item.artistSlug)}" class="group ${vis} flex-col items-center rounded-xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] p-2.5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200 hover:border-white/25 hover:from-[#23232E] hover:to-[#16161F]">
+            <div class="aspect-square w-full max-w-[104px] overflow-hidden rounded-full border border-white/15 bg-surface shadow-md">
+              ${imgHtml}
+            </div>
+            <span class="mt-2 w-full truncate font-display text-xs font-bold text-white group-hover:text-accent">${esc(item.artistName)}</span>
+            <span class="mt-0.5 font-mono text-[10px] text-ink-muted">Artista</span>
+          </a>
+        `;
+      };
+
+      const renderMiniTrack = (item, idx) => {
+        const thumbUrl = item.artworkUrl ? item.artworkUrl.replace('600x600bb', '300x300bb') : '';
+        const vis = idx === 4 ? 'hidden sm:flex' : 'flex';
+        const imgHtml = thumbUrl
+          ? `<img src="${esc(thumbUrl)}" alt="${esc(item.album)}" loading="eager" decoding="async" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />`
+          : '';
+        return `
+          <article class="group ${vis} flex-col rounded-xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-200 hover:border-white/25 hover:from-[#23232E] hover:to-[#16161F]">
+            <div class="relative aspect-square w-full overflow-hidden rounded-xl bg-surface shadow-md">
+              <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="block h-full w-full">${imgHtml}</a>
+              <button
+                type="button"
+                data-play-track
+                data-title="${esc(item.title)}"
+                data-artist="${esc(item.artistName)}"
+                data-cover="${esc(item.artworkUrl)}"
+                data-preview="${esc(item.previewUrl)}"
+                data-slug="${esc(item.slug)}"
+                aria-label="Reproducir ${esc(item.title)}"
+                class="absolute right-1.5 bottom-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-accent text-white opacity-95 shadow-lg transition-all duration-200 hover:scale-105 hover:bg-accent-hover sm:opacity-0 sm:group-hover:opacity-100"
+              >
+                <svg class="ml-0.5 h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5.14v14l11-7-11-7z" />
+                </svg>
+              </button>
+            </div>
+            <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="mt-2 truncate font-display text-xs font-bold text-white group-hover:text-accent">${esc(item.title)}</a>
+            <a href="/tolgrim-discs/artistas/${esc(item.artistSlug)}" class="mt-0.5 truncate text-[11px] text-ink-muted hover:underline">${esc(item.artistName)}</a>
+          </article>
+        `;
+      };
+
       const randomizeExplore = () => {
         const dataEl = document.getElementById('explore-catalog-data');
         const qpEl = document.getElementById('explore-quickpicks-grid');
         const recEl = document.getElementById('explore-recommended-grid');
-        const discEl = document.getElementById('explore-discovery-grid');
+        const discArtistsEl = document.getElementById('explore-discovery-artists');
+        const discTracksEl = document.getElementById('explore-discovery-tracks');
         const rotEl = document.getElementById('explore-rotation-list');
-        if (!dataEl || !qpEl || !recEl || !discEl || !rotEl) return;
+        if (!dataEl || !qpEl || !recEl || !discArtistsEl || !discTracksEl || !rotEl) return;
 
         let catalog;
         try {
@@ -669,8 +816,9 @@ const initialRotation = remainingInitial.slice(18, 24);
 
         const quickPicks = pickDiverse(pool, 6, usedSlugs);
         const recommended = pickDiverse(pool, 12, usedSlugs);
-        const discovery = pickDiverse(pool, 6, usedSlugs);
         const rotation = pickDiverse(pool, 6, usedSlugs);
+        const discoveryArtists = pickDiverse(pool, 5, usedSlugs);
+        const discoveryTracks = pickDiverse(pool, 5, usedSlugs);
 
         const totalTracks = recEl.dataset.totalTracks || String(catalog.length);
         const recSlideClass =
@@ -695,8 +843,9 @@ const initialRotation = remainingInitial.slice(18, 24);
           recommended.map((item) => `<div class="${recSlideClass}">${renderTrackCard(item)}</div>`).join('') +
           viewAllCard;
         recEl.scrollLeft = 0;
-        discEl.innerHTML = discovery.map(renderTrackCard).join('');
         rotEl.innerHTML = rotation.map(renderTrackRow).join('');
+        discArtistsEl.innerHTML = discoveryArtists.map(renderMiniArtist).join('');
+        discTracksEl.innerHTML = discoveryTracks.map(renderMiniTrack).join('');
         updateRecArrows();
       };
 

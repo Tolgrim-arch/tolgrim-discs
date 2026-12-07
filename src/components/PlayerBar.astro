@@ -20,23 +20,23 @@ const playlist = (
 ).filter((t) => Boolean(t.previewUrl));
 ---
 
-<!-- Floating Glassmorphic Player Card (Compact Apple / ElasticSlider Style) -->
+<!-- Responsive docked player with a floating card treatment on larger screens. -->
 <div
   id="player-bar"
   data-playlist={JSON.stringify(playlist)}
-  class="fixed inset-x-3 bottom-2 z-50 mx-auto max-w-2xl rounded-2xl border border-white/15 bg-gradient-to-b from-[#1E1E28] to-[#121218] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] px-5 py-2.5 shadow-2xl sm:bottom-2.5 lg:left-64"
+  class="fixed inset-x-0 bottom-0 z-50 min-h-28 w-full max-w-none rounded-none border-x-0 border-b-0 border-t border-white/15 bg-gradient-to-b from-[#1E1E28] to-[#121218] px-4 py-2.5 shadow-none sm:inset-x-3 sm:bottom-2.5 sm:min-h-0 sm:mx-auto sm:max-w-2xl sm:rounded-2xl sm:border sm:px-5 sm:py-2.5 sm:shadow-2xl lg:left-64"
 >
-  <div class="flex items-center gap-4">
+  <div class="flex items-center gap-3 sm:gap-4">
     <!-- Album Sleeve + Peeking Spinning Vinyl Disc -->
-    <div class="relative mr-9 h-20 w-20 shrink-0 select-none">
-      <div class="pointer-events-none absolute top-1/2 -right-9 z-0 -translate-y-1/2 scale-[0.94]">
+    <div class="relative isolate h-20 w-20 shrink-0 select-none sm:mr-9">
+      <div class="pointer-events-none absolute -top-10 right-0 z-0 scale-100 sm:top-1/2 sm:-right-9 sm:-top-0 sm:-translate-y-1/2 sm:scale-[0.94]">
         <TurntableSpinner id="player-turntable" size="md" coverImgId="turntable-mini-cover" />
       </div>
       <a
         id="player-cover-link"
         href="/tolgrim-discs/canciones"
         aria-label="Ver ficha de la canción"
-        title="Ver ficha de la canción"
+        data-tooltip="Ver ficha de la canción"
         class="relative z-10 block h-20 w-20 overflow-hidden rounded-lg border border-white/15 bg-[#181822] shadow-[4px_4px_14px_rgba(0,0,0,0.65)] transition-transform duration-200 hover:scale-[1.03] hover:border-accent/60"
       >
         <img id="player-cover" src="" alt="" class="hidden h-full w-full object-cover" />
@@ -64,7 +64,7 @@ const playlist = (
       </div>
 
       <!-- Middle Row: Elastic Progress Track -->
-      <div class="mt-2">
+      <div class="mt-1 sm:mt-2">
         <div
           id="elastic-seek-hit"
           role="slider"
@@ -73,7 +73,7 @@ const playlist = (
           aria-valuemin="0"
           aria-valuemax="100"
           aria-valuenow="0"
-          class="elastic-hit group relative flex h-4 w-full cursor-pointer items-center touch-none select-none"
+          class="elastic-hit group relative flex h-3 w-full cursor-pointer items-center touch-none select-none sm:h-4"
         >
           <div id="elastic-seek-track" class="elastic-track relative h-1.5 w-full overflow-hidden rounded-full bg-white/15 transition-[height] duration-200 group-hover:h-2.5">
             <div id="elastic-seek-fill" class="h-full w-0 rounded-full bg-white/90"></div>
@@ -86,13 +86,13 @@ const playlist = (
       </div>
 
       <!-- Bottom Row: Playback Controls + Elastic Volume Slider -->
-      <div class="mt-1.5 flex items-center justify-center gap-3 sm:justify-between">
+      <div class="mt-0.5 flex items-center justify-center gap-3 sm:mt-1.5 sm:justify-between">
         <div class="flex items-center gap-2">
           <button
             id="player-restart"
             type="button"
             aria-label="Canción anterior"
-            title="Canción anterior (hasta 5 atrás)"
+            data-tooltip="Canción anterior (hasta 5 atrás)"
             class="flex h-8 w-8 items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/10 hover:text-white"
           >
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -119,7 +119,7 @@ const playlist = (
             id="player-forward"
             type="button"
             aria-label="Siguiente canción aleatoria"
-            title="Siguiente canción aleatoria"
+            data-tooltip="Siguiente canción aleatoria"
             class="flex h-8 w-8 items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/10 hover:text-white"
           >
             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -294,7 +294,7 @@ const playlist = (
     }
     if (coverLinkEl) {
       coverLinkEl.href = `/tolgrim-discs/canciones/${detail.slug}`;
-      coverLinkEl.title = `Ver ficha de ${detail.title}`;
+      coverLinkEl.dataset.tooltip = `Ver ficha de ${detail.title}`;
     }
     if (artistEl) {
       artistEl.textContent = detail.previewUrl

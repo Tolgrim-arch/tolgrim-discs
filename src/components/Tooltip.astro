@@ -1,0 +1,87 @@
+<div id="site-tooltip" role="tooltip" aria-hidden="true" transition:persist="site-tooltip"></div>
+
+<script>
+  const tooltipId = 'site-tooltip';
+  let tooltipTarget: HTMLElement | null = null;
+
+  const getTooltip = () => {
+    let tooltip = document.getElementById(tooltipId);
+    if (!tooltip) {
+      tooltip = document.createElement('div');
+      tooltip.id = tooltipId;
+      tooltip.setAttribute('role', 'tooltip');
+      tooltip.setAttribute('aria-hidden', 'true');
+      document.body.append(tooltip);
+    }
+    return tooltip;
+  };
+
+  const prepareTooltips = (root: ParentNode) => {
+    root.querySelectorAll<HTMLElement>('[title]').forEach((element) => {
+      const title = element.getAttribute('title');
+      if (title) {
+        element.dataset.tooltip = title;
+        element.removeAttribute('title');
+      }
+    });
+  };
+
+  const hideTooltip = () => {
+    const tooltip = getTooltip();
+    tooltip.classList.remove('is-visible');
+    tooltip.setAttribute('aria-hidden', 'true');
+    tooltipTarget?.removeAttribute('aria-describedby');
+    tooltipTarget = null;
+  };
+
+  const showTooltip = (element: HTMLElement) => {
+    const text = element.dataset.tooltip || (element.matches('[data-play-track]') ? element.dataset.title : '');
+    if (!text) return;
+
+    const tooltip = getTooltip();
+    tooltipTarget?.removeAttribute('aria-describedby');
+    tooltipTarget = element;
+    tooltip.textContent = text;
+    tooltip.setAttribute('aria-hidden', 'false');
+    element.setAttribute('aria-describedby', tooltipId);
+    tooltip.classList.add('is-visible');
+
+    const bounds = element.getBoundingClientRect();
+    const tip = tooltip.getBoundingClientRect();
+    const left = Math.min(Math.max(bounds.left + bounds.width / 2 - tip.width / 2, 12), window.innerWidth - tip.width - 12);
+    const top = bounds.top - tip.height - 10 >= 8 ? bounds.top - tip.height - 10 : bounds.bottom + 10;
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${Math.min(top, window.innerHeight - tip.height - 8)}px`;
+  };
+
+  prepareTooltips(document);
+  new MutationObserver((records) => {
+    records.forEach((record) => {
+      record.addedNodes.forEach((node) => {
+        if (node instanceof HTMLElement) prepareTooltips(node.hasAttribute('title') ? node.parentNode || document : node);
+      });
+      if (record.type === 'attributes' && record.target instanceof HTMLElement && record.target.hasAttribute('title')) {
+        prepareTooltips(record.target.parentNode || document);
+      }
+    });
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['title'] });
+
+  document.addEventListener('pointerover', (event) => {
+    const target = event.target instanceof Element
+      ? event.target.closest<HTMLElement>('[data-tooltip], [data-play-track][data-title]')
+      : null;
+    if (target) showTooltip(target);
+  });
+  document.addEventListener('pointerout', (event) => {
+    if (tooltipTarget && event.target instanceof Node && tooltipTarget.contains(event.target)) hideTooltip();
+  });
+  document.addEventListener('focusin', (event) => {
+    const target = event.target instanceof HTMLElement
+      ? event.target.closest<HTMLElement>('[data-tooltip], [data-play-track][data-title]')
+      : null;
+    if (target) showTooltip(target);
+  });
+  document.addEventListener('focusout', hideTooltip);
+  document.addEventListener('pointerdown', hideTooltip);
+  document.addEventListener('astro:before-swap', hideTooltip);
+</script>

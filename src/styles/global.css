@@ -88,6 +88,41 @@
   }
 }
 
+#site-tooltip {
+  position: fixed;
+  z-index: 200;
+  max-width: min(18rem, calc(100vw - 1.5rem));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  background: #12121a;
+  padding: 0.5rem 0.75rem;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  transition: opacity 120ms ease, transform 120ms ease, visibility 120ms;
+}
+
+#site-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (max-width: 639px) {
+  #player-turntable.vinyl-md {
+    width: 80px;
+    height: 80px;
+  }
+}
+
 /* Smooth content entrance without freezing/flickering persisted PlayerBar or Sidebar */
 @keyframes td-page-enter {
   from {

@@ -49,13 +49,30 @@ const accentGlow = track.palette?.[1] || '#4F46E5';
       <span class="truncate text-ink">{track.title}</span>
     </nav>
 
-    <!-- 1. Compact Horizontal Hero (Apple Bento + Palette Aura from sm+) -->
-    <header class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#1E1E28] to-[#121218] p-6 shadow-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] sm:p-8">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
-        style={`background: radial-gradient(circle, ${accentGlow} 0%, transparent 70%);`}
-      ></div>
+    <!-- 1. Compact Horizontal Hero (Blurred Cover Ambient + Dark Scrim) -->
+    <header class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#121218] p-6 shadow-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:p-8">
+      {
+        itunes.artworkUrl ? (
+          <>
+            <img
+              src={itunes.artworkUrl}
+              alt=""
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-3xl saturate-150"
+            />
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090E]/85 via-[#09090E]/75 to-[#09090E]/85"
+            />
+          </>
+        ) : (
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full opacity-20 blur-3xl"
+            style={`background: radial-gradient(circle, ${accentGlow} 0%, transparent 70%);`}
+          />
+        )
+      }
 
       <div class="relative flex flex-col items-center gap-6 sm:flex-row sm:items-end">
         <div class="w-40 shrink-0 sm:w-44 lg:w-52">

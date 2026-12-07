@@ -32,16 +32,22 @@ const leadItunes = leadTrack
       <span class="text-ink">{artist.name}</span>
     </nav>
 
-    <!-- Spotify-style Artist Hero (Glassmorphic Card) -->
-    <header class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#1E1E28] to-[#121218] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] p-6 text-white shadow-2xl sm:p-10">
+    <!-- Spotify-style Artist Hero (Blurred Cover Ambient + Dark Scrim) -->
+    <header class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#121218] p-6 text-white shadow-2xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:p-10">
       {
         leadItunes.artworkUrl && (
-          <img
-            src={leadItunes.artworkUrl}
-            alt=""
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-25 blur-3xl"
-          />
+          <>
+            <img
+              src={leadItunes.artworkUrl}
+              alt=""
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-55 blur-3xl saturate-150"
+            />
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090E]/85 via-[#09090E]/75 to-[#09090E]/85"
+            />
+          </>
         )
       }
       <div class="relative flex flex-col items-start gap-6 sm:flex-row sm:items-end">

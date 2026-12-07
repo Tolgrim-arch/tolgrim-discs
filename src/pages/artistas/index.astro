@@ -41,7 +41,7 @@ const artistCards = await Promise.all(
         artistCards.map(({ artist, count, cover }) => (
           <a
             href={`/tolgrim-discs/artistas/${artist.slug}`}
-            class="group flex flex-col items-center rounded-2xl border border-white/10 bg-white/[0.05] p-4 text-center shadow-md backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.09] hover:shadow-xl"
+            class="group flex flex-col items-center rounded-2xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-4 text-center shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-white/[0.09] hover:shadow-xl"
           >
             <div class="h-24 w-24 overflow-hidden rounded-full border border-border bg-surface shadow-sm sm:h-28 sm:w-28">
               {

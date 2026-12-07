@@ -9,7 +9,7 @@ import TurntableSpinner from '../components/TurntableSpinner.astro';
   description="La página o canción que buscas no existe en TOLGRIM DISCS."
 >
   <section class="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-12 text-center sm:px-6 lg:px-8">
-    <div class="w-full rounded-3xl border border-white/15 bg-[#0E0E16]/80 p-8 shadow-2xl backdrop-blur-2xl sm:p-10">
+    <div class="w-full rounded-3xl border border-white/15 bg-gradient-to-b from-[#1E1E28] to-[#121218] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] p-8 shadow-2xl sm:p-10">
       <div class="flex justify-center">
         <TurntableSpinner id="not-found-vinyl" size="md" />
       </div>
@@ -34,7 +34,7 @@ import TurntableSpinner from '../components/TurntableSpinner.astro';
         </a>
         <a
           href="/tolgrim-discs/canciones"
-          class="rounded-full border border-white/15 bg-white/5 px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-indigo-400/50 hover:bg-white/10"
+          class="rounded-full border border-white/15 bg-white/5 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-indigo-400/50 hover:bg-white/10"
         >
           Ir al Catálogo ({tracks.length})
         </a>

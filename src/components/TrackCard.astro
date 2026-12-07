@@ -12,7 +12,7 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
 ---
 
 <article
-  class="group flex flex-col rounded-xl border border-white/10 bg-[#12121A]/80 p-3 shadow-lg backdrop-blur-sm transition-colors duration-200 hover:border-white/20 hover:bg-[#1A1A26]/90 hover:shadow-2xl"
+  class="group flex flex-col rounded-xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-3 shadow-lg transition-colors duration-200 hover:border-white/20 hover:from-[#23232E] hover:to-[#16161F] hover:shadow-2xl"
   data-track-card
   data-title={track.title.toLowerCase()}
   data-artist={track.artistName.toLowerCase()}
@@ -61,7 +61,7 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
       <span>{track.year}</span>
       <a
         href={`/tolgrim-discs/decadas/${track.decade}`}
-        class="rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 transition-colors hover:border-accent/50 hover:text-accent"
+        class="rounded-full border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] px-2 py-0.5 transition-colors hover:border-accent/50 hover:text-accent"
       >
         {track.decade}
       </a>

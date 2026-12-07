@@ -27,7 +27,7 @@ const genreTracks = getTracksByGenreSlug(genre.slug);
           <a
             href={`/tolgrim-discs/generos/${item.slug}`}
             class:list={[
-              'rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors backdrop-blur-md',
+              'rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors',
               item.slug === genre.slug
                 ? 'border-accent bg-accent text-white font-semibold'
                 : 'border-white/15 bg-white/5 text-ink-muted hover:border-indigo-400/50 hover:text-white',
@@ -39,7 +39,7 @@ const genreTracks = getTracksByGenreSlug(genre.slug);
       }
     </div>
 
-    <header class="mt-6 rounded-3xl border border-white/15 bg-[#0E0E16]/75 p-6 shadow-xl backdrop-blur-2xl sm:p-8">
+    <header class="mt-6 rounded-3xl border border-white/15 bg-gradient-to-b from-[#1E1E28] to-[#121218] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] p-6 shadow-xl sm:p-8">
       <p class="font-mono text-xs font-semibold tracking-wider text-accent uppercase">
         Categoría · Género Musical
       </p>

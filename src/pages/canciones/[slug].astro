@@ -33,7 +33,7 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
     </nav>
 
     <!-- Spotify-style Track Hero (Glassmorphic Card) -->
-    <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-[#0E0E16]/75 p-6 shadow-2xl backdrop-blur-2xl sm:p-8">
+    <div class="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#1E1E28] to-[#121218] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] p-6 shadow-2xl sm:p-8">
       <div
         aria-hidden="true"
         class="pointer-events-none absolute -top-28 -left-28 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
@@ -104,7 +104,7 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
               artist && (
                 <a
                   href={`/tolgrim-discs/artistas/${artist.slug}`}
-                  class="rounded-full border border-white/15 bg-white/[0.06] px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-white/35 hover:bg-white/[0.12]"
+                  class="rounded-full border border-white/15 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white/35 hover:from-[#23232E] hover:to-[#16161F]"
                 >
                   Perfil de {artist.name}
                 </a>
@@ -114,19 +114,19 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
 
           <!-- Metadata Strip (Individual Glassmorphic Cards) -->
           <dl class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div class="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 backdrop-blur-md">
+            <div class="rounded-xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-3.5">
               <dt class="font-mono text-[10px] text-ink-muted uppercase">Álbum</dt>
               <dd class="mt-1 truncate text-sm font-semibold text-white">{track.album}</dd>
             </div>
-            <div class="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 backdrop-blur-md">
+            <div class="rounded-xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-3.5">
               <dt class="font-mono text-[10px] text-ink-muted uppercase">Lanzamiento</dt>
               <dd class="mt-1 font-mono text-sm font-semibold text-white">{track.year}</dd>
             </div>
-            <div class="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 backdrop-blur-md">
+            <div class="rounded-xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-3.5">
               <dt class="font-mono text-[10px] text-ink-muted uppercase">Duración</dt>
               <dd class="mt-1 font-mono text-sm font-semibold text-white">{track.duration}</dd>
             </div>
-            <div class="rounded-xl border border-white/10 bg-white/[0.05] p-3.5 backdrop-blur-md">
+            <div class="rounded-xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-3.5">
               <dt class="font-mono text-[10px] text-ink-muted uppercase">Catálogo</dt>
               <dd class="mt-1 font-mono text-sm font-semibold text-white">{track.catalogNo}</dd>
             </div>
@@ -136,7 +136,7 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
     </div>
 
     <!-- Editorial Note -->
-    <section class="mt-6 rounded-2xl border border-white/15 bg-[#0E0E16]/75 p-6 shadow-xl backdrop-blur-2xl">
+    <section class="mt-6 rounded-2xl border border-white/15 bg-gradient-to-b from-[#1E1E28] to-[#121218] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] p-6 shadow-xl">
       <p class="font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
         Nota Editorial
       </p>

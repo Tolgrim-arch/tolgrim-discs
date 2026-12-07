@@ -32,9 +32,9 @@ const catalogPayload = tracks.map((t, i) => ({
 const initialQuickPicks = catalogPayload.slice(0, 6);
 const usedInitial = new Set(initialQuickPicks.map((t) => t.slug));
 const remainingInitial = tracks.filter((t) => !usedInitial.has(t.slug));
-const initialRecommended = remainingInitial.slice(0, 6);
-const initialDiscovery = remainingInitial.slice(6, 12);
-const initialRotation = remainingInitial.slice(12, 18);
+const initialRecommended = remainingInitial.slice(0, 12);
+const initialDiscovery = remainingInitial.slice(12, 18);
+const initialRotation = remainingInitial.slice(18, 24);
 ---
 
 <BaseLayout
@@ -225,30 +225,73 @@ const initialRotation = remainingInitial.slice(12, 18);
       }
     </section>
 
-    <!-- Recomendados para ti -->
+    <!-- Recomendados para ti (Carrusel estilo Spotify) -->
     <section class="mt-10">
-      <div class="flex items-end justify-between gap-4">
-        <div>
-          <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
-            Curaduría Personal
-          </span>
-          <h2 class="mt-0.5 font-display text-xl font-extrabold text-white sm:text-2xl">
-            Recomendados para ti
-          </h2>
-        </div>
-        <a
-          href="/tolgrim-discs/canciones"
-          class="text-xs font-semibold text-ink-muted transition-colors hover:text-white hover:underline"
-        >
-          Mostrar todo
-        </a>
+      <div>
+        <span class="font-mono text-[10px] font-semibold tracking-widest text-accent uppercase">
+          Curaduría Personal
+        </span>
+        <h2 class="mt-0.5 font-display text-xl font-extrabold text-white sm:text-2xl">
+          Recomendados para ti
+        </h2>
       </div>
 
-      <div
-        id="explore-recommended-grid"
-        class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6"
-      >
-        {initialRecommended.map((track) => <TrackCard track={track} />)}
+      <div class="group/carousel relative mt-4">
+        <!-- Flecha izquierda (<) -->
+        <button
+          id="rec-prev-btn"
+          type="button"
+          aria-label="Anterior recomendado"
+          disabled
+          class="absolute top-[42%] left-2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#0B0B10]/85 text-white shadow-2xl backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-accent hover:bg-accent disabled:pointer-events-none disabled:opacity-0"
+        >
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- Pista horizontal (4 tarjetas visibles en desktop + 13.ª tarjeta final) -->
+        <div
+          id="explore-recommended-grid"
+          data-total-tracks={tracks.length}
+          class="flex gap-4 overflow-x-auto scroll-smooth pb-2 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {
+            initialRecommended.map((track) => (
+              <div class="w-[calc((100%-1rem)/2)] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]">
+                <TrackCard track={track} />
+              </div>
+            ))
+          }
+          <a
+            href="/tolgrim-discs/canciones"
+            class="group flex w-[calc((100%-1rem)/2)] shrink-0 snap-start flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/[0.05] p-6 text-center shadow-lg backdrop-blur-2xl transition-all duration-200 hover:border-accent hover:bg-accent/15 sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
+          >
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-accent/20 text-accent transition-transform duration-200 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
+              <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </span>
+            <span class="mt-4 font-display text-base font-extrabold text-white">
+              Ver todas las canciones
+            </span>
+            <span class="mt-1 font-mono text-xs text-ink-muted">
+              Explorar las {tracks.length} pistas →
+            </span>
+          </a>
+        </div>
+
+        <!-- Flecha derecha (>) -->
+        <button
+          id="rec-next-btn"
+          type="button"
+          aria-label="Siguiente recomendado"
+          class="absolute top-[42%] right-2 z-20 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-[#0B0B10]/85 text-white shadow-2xl backdrop-blur-xl transition-all duration-200 hover:scale-105 hover:border-accent hover:bg-accent disabled:pointer-events-none disabled:opacity-0"
+        >
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -564,14 +607,46 @@ const initialRotation = remainingInitial.slice(12, 18);
         const usedSlugs = new Set();
 
         const quickPicks = pickDiverse(pool, 6, usedSlugs);
-        const recommended = pickDiverse(pool, 6, usedSlugs);
+        const recommended = pickDiverse(pool, 12, usedSlugs);
         const discovery = pickDiverse(pool, 6, usedSlugs);
         const rotation = pickDiverse(pool, 6, usedSlugs);
 
+        const totalTracks = recEl.dataset.totalTracks || String(catalog.length);
+        const recSlideClass =
+          'w-[calc((100%-1rem)/2)] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]';
+        const viewAllCard = `
+          <a
+            href="/tolgrim-discs/canciones"
+            class="group flex ${recSlideClass} flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/[0.05] p-6 text-center shadow-lg backdrop-blur-2xl transition-all duration-200 hover:border-accent hover:bg-accent/15"
+          >
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-accent/20 text-accent transition-transform duration-200 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
+              <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </span>
+            <span class="mt-4 font-display text-base font-extrabold text-white">Ver todas las canciones</span>
+            <span class="mt-1 font-mono text-xs text-ink-muted">Explorar las ${esc(totalTracks)} pistas →</span>
+          </a>
+        `;
+
         qpEl.innerHTML = quickPicks.map(renderQuickPick).join('');
-        recEl.innerHTML = recommended.map(renderTrackCard).join('');
+        recEl.innerHTML =
+          recommended.map((item) => `<div class="${recSlideClass}">${renderTrackCard(item)}</div>`).join('') +
+          viewAllCard;
+        recEl.scrollLeft = 0;
         discEl.innerHTML = discovery.map(renderTrackCard).join('');
         rotEl.innerHTML = rotation.map(renderTrackRow).join('');
+        updateRecArrows();
+      };
+
+      const updateRecArrows = () => {
+        const recEl = document.getElementById('explore-recommended-grid');
+        const prevBtn = document.getElementById('rec-prev-btn');
+        const nextBtn = document.getElementById('rec-next-btn');
+        if (!recEl || !prevBtn || !nextBtn) return;
+        const maxScroll = recEl.scrollWidth - recEl.clientWidth;
+        prevBtn.disabled = recEl.scrollLeft <= 4;
+        nextBtn.disabled = maxScroll <= 4 || recEl.scrollLeft >= maxScroll - 4;
       };
 
       const applyFilters = () => {
@@ -681,6 +756,26 @@ const initialRotation = remainingInitial.slice(12, 18);
           artistEl?.addEventListener('change', applyFilters);
           resetBtn?.addEventListener('click', resetFilters);
           emptyResetBtn?.addEventListener('click', resetFilters);
+        }
+
+        const recEl = document.getElementById('explore-recommended-grid');
+        const prevBtn = document.getElementById('rec-prev-btn');
+        const nextBtn = document.getElementById('rec-next-btn');
+        if (recEl && !recEl.dataset.carouselBound) {
+          recEl.dataset.carouselBound = '1';
+          const getStep = () => {
+            const first = recEl.firstElementChild;
+            return first ? first.getBoundingClientRect().width + 16 : 260;
+          };
+          prevBtn?.addEventListener('click', () => {
+            recEl.scrollBy({ left: -getStep(), behavior: 'smooth' });
+          });
+          nextBtn?.addEventListener('click', () => {
+            recEl.scrollBy({ left: getStep(), behavior: 'smooth' });
+          });
+          recEl.addEventListener('scroll', updateRecArrows, { passive: true });
+          window.addEventListener('resize', updateRecArrows);
+          updateRecArrows();
         }
       };
 

@@ -4,11 +4,13 @@ import TrackCard from '../../components/TrackCard.astro';
 import { tracks, decades, getUniqueGenres } from '../../lib/archive';
 
 const genres = getUniqueGenres();
+const catalogArtists = [...new Map(tracks.map((track) => [track.artistSlug, track.artistName])).entries()]
+  .sort((a, b) => a[1].localeCompare(b[1], 'es'));
 ---
 
 <BaseLayout
   title="Catálogo Musical"
-  description="Explora las 20 canciones del archivo, filtra por década o género musical."
+  description={`Explora ${tracks.length} canciones y encuentra música por título, artista, álbum, década o género.`}
 >
   <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="max-w-2xl">
@@ -17,55 +19,84 @@ const genres = getUniqueGenres();
         {tracks.length} Canciones de mi Colección
       </h1>
       <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-        Busca por canción, banda o álbum, o filtra por década y género musical.
+        Busca por canción, artista, álbum o estilo. Combina filtros y ordena el archivo a tu manera.
       </p>
     </div>
 
     <!-- Filter Controls -->
-    <div class="mt-8 grid gap-4 rounded-2xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-4 sm:grid-cols-3">
-      <div>
+    <div class="mt-8 grid grid-cols-2 gap-4 rounded-2xl border border-white/10 bg-gradient-to-b from-[#1A1A22] to-[#111117] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:grid-cols-3 lg:grid-cols-6">
+      <div class="col-span-2 lg:col-span-2">
         <label for="search-input" class="block font-mono text-[11px] font-medium text-ink-muted uppercase">
-          Buscar
+          Buscar en el archivo
         </label>
         <input
           id="search-input"
           type="search"
-          placeholder="Ej: Killer Queen, Metallica, Tusk..."
+          placeholder="Canción, artista, álbum, género o año…"
+          autocomplete="off"
           class="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
         />
       </div>
 
       <div>
         <label for="decade-filter" class="block font-mono text-[11px] font-medium text-ink-muted uppercase">
-          Década
+          Época
         </label>
         <select
           id="decade-filter"
           class="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none"
         >
           <option value="all">Todas las décadas</option>
-          {decades.map((d) => <option value={d.slug}>{d.label} ({d.years})</option>)}
+          {decades.map((d) => {
+            const count = tracks.filter((track) => track.decade === d.slug).length;
+            return <option value={d.slug}>{d.label} · {count}</option>;
+          })}
         </select>
       </div>
 
       <div>
         <label for="genre-filter" class="block font-mono text-[11px] font-medium text-ink-muted uppercase">
-          Género Musical
+          Estilo
         </label>
         <select
           id="genre-filter"
           class="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none"
         >
           <option value="all">Todos los géneros</option>
-          {genres.map((g) => <option value={g}>{g}</option>)}
+          {genres.map((g) => {
+            const count = tracks.filter((track) => track.genre === g).length;
+            return <option value={g}>{g} · {count}</option>;
+          })}
+        </select>
+      </div>
+
+      <div>
+        <label for="artist-filter" class="block font-mono text-[11px] font-medium text-ink-muted uppercase">Artista</label>
+        <select id="artist-filter" class="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none">
+          <option value="all">Todos los artistas</option>
+          {catalogArtists.map(([slug, name]) => {
+            const count = tracks.filter((track) => track.artistSlug === slug).length;
+            return <option value={slug}>{name} · {count}</option>;
+          })}
+        </select>
+      </div>
+
+      <div>
+        <label for="sort-filter" class="block font-mono text-[11px] font-medium text-ink-muted uppercase">Orden</label>
+        <select id="sort-filter" class="mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none">
+          <option value="archive">Orden del archivo</option>
+          <option value="title">Canción A–Z</option>
+          <option value="artist">Artista A–Z</option>
+          <option value="oldest">Año: más antiguo</option>
+          <option value="newest">Año: más reciente</option>
         </select>
       </div>
     </div>
 
     <!-- Results Count -->
     <div class="mt-6 flex items-center justify-between text-xs text-ink-muted">
-      <p id="results-count" class="font-mono">
-        Mostrando {tracks.length} de {tracks.length} canciones
+      <p id="results-count" class="font-mono" aria-live="polite">
+        {tracks.length} canciones
       </p>
       <button
         id="reset-filters-inline"
@@ -77,7 +108,7 @@ const genres = getUniqueGenres();
     </div>
 
     <!-- Catalog Grid -->
-    <div id="tracks-grid" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div id="tracks-grid" class="mt-6 grid grid-cols-4 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {tracks.map((track) => <TrackCard track={track} />)}
     </div>
 
@@ -110,41 +141,56 @@ const genres = getUniqueGenres();
     const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
     const decadeFilter = document.getElementById('decade-filter') as HTMLSelectElement | null;
     const genreFilter = document.getElementById('genre-filter') as HTMLSelectElement | null;
+    const artistFilter = document.getElementById('artist-filter') as HTMLSelectElement | null;
+    const sortFilter = document.getElementById('sort-filter') as HTMLSelectElement | null;
+    const grid = document.getElementById('tracks-grid');
     const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-track-card]'));
     const emptyState = document.getElementById('empty-state');
     const resultsCount = document.getElementById('results-count');
     const resetBtn = document.getElementById('reset-filters-btn');
     const resetInline = document.getElementById('reset-filters-inline');
 
-    if (!searchInput || !cards.length) return;
+    if (!searchInput || !grid || !cards.length) return;
+    const collator = new Intl.Collator('es', { sensitivity: 'base', numeric: true });
+    const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    cards.forEach((card, index) => { card.dataset.archiveOrder = String(index); });
 
     function applyFilters() {
-      const query = (searchInput?.value || '').trim().toLowerCase();
+      const query = normalize((searchInput?.value || '').trim());
       const decade = decadeFilter?.value || 'all';
       const genre = genreFilter?.value || 'all';
+      const artist = artistFilter?.value || 'all';
+      const sort = sortFilter?.value || 'archive';
 
       let visible = 0;
 
       cards.forEach((card) => {
         const matchesQuery =
           !query ||
-          (card.dataset.title || '').includes(query) ||
-          (card.dataset.artist || '').includes(query) ||
-          (card.dataset.album || '').includes(query);
+          [card.dataset.title, card.dataset.artist, card.dataset.album, card.dataset.genre, card.dataset.year, card.dataset.catalog]
+            .some((value) => normalize(value || '').includes(query));
 
         const matchesDecade = decade === 'all' || card.dataset.decade === decade;
         const matchesGenre = genre === 'all' || card.dataset.genre === genre;
 
-        const show = matchesQuery && matchesDecade && matchesGenre;
+        const matchesArtist = artist === 'all' || card.dataset.artistSlug === artist;
+        const show = matchesQuery && matchesDecade && matchesGenre && matchesArtist;
         card.classList.toggle('hidden', !show);
         if (show) visible++;
       });
 
-      if (resultsCount) {
-        resultsCount.textContent = `Mostrando ${visible} de ${cards.length} canciones`;
-      }
+      const sorters: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+        archive: (a, b) => Number(a.dataset.archiveOrder) - Number(b.dataset.archiveOrder),
+        title: (a, b) => collator.compare(a.dataset.title || '', b.dataset.title || ''),
+        artist: (a, b) => collator.compare(a.dataset.artist || '', b.dataset.artist || '') || collator.compare(a.dataset.title || '', b.dataset.title || ''),
+        oldest: (a, b) => Number(a.dataset.year) - Number(b.dataset.year),
+        newest: (a, b) => Number(b.dataset.year) - Number(a.dataset.year),
+      };
+      [...cards].sort(sorters[sort] || sorters.archive).forEach((card) => grid.append(card));
 
-      const hasActiveFilter = Boolean(query) || decade !== 'all' || genre !== 'all';
+      if (resultsCount) resultsCount.textContent = `${visible} ${visible === 1 ? 'canción' : 'canciones'}${query || decade !== 'all' || genre !== 'all' || artist !== 'all' ? ` de ${cards.length}` : ''}`;
+
+      const hasActiveFilter = Boolean(query) || decade !== 'all' || genre !== 'all' || artist !== 'all' || sort !== 'archive';
       resetInline?.classList.toggle('hidden', !hasActiveFilter);
       emptyState?.classList.toggle('hidden', visible > 0);
     }
@@ -153,12 +199,16 @@ const genres = getUniqueGenres();
       if (searchInput) searchInput.value = '';
       if (decadeFilter) decadeFilter.value = 'all';
       if (genreFilter) genreFilter.value = 'all';
+      if (artistFilter) artistFilter.value = 'all';
+      if (sortFilter) sortFilter.value = 'archive';
       applyFilters();
     }
 
     searchInput.addEventListener('input', applyFilters);
     decadeFilter?.addEventListener('change', applyFilters);
     genreFilter?.addEventListener('change', applyFilters);
+    artistFilter?.addEventListener('change', applyFilters);
+    sortFilter?.addEventListener('change', applyFilters);
     resetBtn?.addEventListener('click', resetAll);
     resetInline?.addEventListener('click', resetAll);
   });

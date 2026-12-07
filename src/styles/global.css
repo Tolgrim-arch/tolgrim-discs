@@ -88,40 +88,8 @@
   }
 }
 
-/* Soft Morph View Transitions (Apple Dark native surfaces, zero flicker) */
-::view-transition-group(page-content) {
-  z-index: 10;
-}
-
-::view-transition-group(sidebar) {
-  z-index: 40;
-}
-
-::view-transition-group(player-bar) {
-  z-index: 100;
-}
-
-/* Keep persisted Sidebar and PlayerBar 100% opaque on every frame (no blank gap between old/new) */
-::view-transition-old(sidebar),
-::view-transition-new(sidebar),
-::view-transition-old(player-bar),
-::view-transition-new(player-bar) {
-  animation: none !important;
-  opacity: 1 !important;
-}
-
-@keyframes td-morph-out {
-  from {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.992);
-  }
-}
-
-@keyframes td-morph-in {
+/* Smooth content entrance without freezing/flickering persisted PlayerBar or Sidebar */
+@keyframes td-page-enter {
   from {
     opacity: 0;
     transform: translateY(8px) scale(0.992);
@@ -132,12 +100,8 @@
   }
 }
 
-::view-transition-old(page-content) {
-  animation: 150ms cubic-bezier(0.22, 1, 0.36, 1) both td-morph-out;
-}
-
-::view-transition-new(page-content) {
-  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both td-morph-in;
+.td-page-enter {
+  animation: td-page-enter 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 a, button, select, input {
@@ -145,8 +109,7 @@ a, button, select, input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(page-content),
-  ::view-transition-new(page-content) {
+  .td-page-enter {
     animation: none;
   }
 }

@@ -445,12 +445,72 @@ const initialRotation = remainingInitial.slice(18, 24);
         return picked;
       };
 
+      const GREETINGS = [
+        // Saludos con onda
+        'Bienvenido a la bóveda sonora',
+        '¿Qué gira hoy en el tocadiscos?',
+        'Ponte los audífonos, esto se pone bueno',
+        'Hola de nuevo, melómano',
+        'Tu dosis diaria de buena música',
+        'Sube el volumen, nadie te juzga',
+        'Listo para descubrir tu próximo vicio',
+        'La aguja está lista, dale Play',
+        'Bienvenido al lado B de tu día',
+        'Otro día, otra canción inolvidable',
+        // Preguntas retóricas
+        '¿Quién necesita silencio teniendo 105 temazos?',
+        '¿Rock clásico, indie o un poco de caos?',
+        '¿Y si hoy descubres tu nueva canción favorita?',
+        '¿Alguien dijo maratón musical?',
+        '¿Qué banda sonora merece este momento?',
+        '¿Por qué conformarse con un solo género?',
+        '¿A qué década viajamos hoy?',
+        '¿Listo para perder la noción del tiempo?',
+        '¿Cuál fue el último riff que te erizó la piel?',
+        '¿Y si le das a Mezclar una vez más?',
+        // Motivacionales
+        'Una buena canción puede salvar cualquier día',
+        'Todo suena mejor con el ritmo correcto',
+        'Si el día pesa, súbele al bajo',
+        'La música empieza donde terminan las palabras',
+        'Respira hondo y deja que suene el vinilo',
+        'Hoy es un gran día para un solo de guitarra',
+        'Cada gran historia necesita un buen soundtrack',
+        'Cuando dudes, pon tu canción favorita',
+        'Convierte la rutina en un concierto privado',
+        'La mejor terapia dura tres minutos y medio',
+        // Curiosidades musicales
+        'Dato: el vinilo sigue girando a 33⅓ RPM',
+        'Dato: escuchar música activa casi todo el cerebro',
+        'Dato: Freddie Mercury tenía un rango de 4 octavas',
+        'Dato: un buen riff se queda en tu cabeza para siempre',
+        'Dato: la música libera dopamina en segundos',
+        'Dato: el primer CD comercial salió en 1982',
+        'Dato: el corazón sincroniza su pulso con el tempo',
+        'Dato: Bohemian Rhapsody tardó 3 semanas en grabarse',
+        'Dato: los 80 nos dieron los mejores sintetizadores',
+        'Dato: cada portada cuenta la mitad de la historia',
+        // Chistes y guiños
+        'Advertencia: riesgo alto de cantar en voz alta',
+        'Cero anuncios, 100% buen gusto',
+        'Más barato que comprar 105 vinilos físicos',
+        'Tu algoritmo personal sin algoritmos raros',
+        'Prohibido saltarse el solo de guitarra',
+        'Aquí sí se aprecian las buenas portadas',
+        'Aprobado por tus oídos y tu nostalgia',
+        'Si bailas solo, no cuenta como locura',
+        'Cuidado: puede provocar aire-guitarra repentino',
+        'Directo desde la estantería de Tolgrim',
+      ];
+
       const setGreeting = () => {
         const el = document.getElementById('explore-greeting');
         if (!el) return;
-        const h = new Date().getHours();
-        el.textContent =
-          h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+        const lastIdx = Number(sessionStorage.getItem('td_last_greeting') ?? -1);
+        let idx = Math.floor(Math.random() * GREETINGS.length);
+        if (idx === lastIdx) idx = (idx + 1) % GREETINGS.length;
+        sessionStorage.setItem('td_last_greeting', String(idx));
+        el.textContent = GREETINGS[idx];
       };
 
       const renderQuickPick = (item) => {

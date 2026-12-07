@@ -48,7 +48,8 @@ const itunes = await fetchItunesTrack(track.title, track.artistName);
         <img
           src={itunes.artworkUrl}
           alt={track.album}
-          loading="lazy"
+          loading="eager"
+          decoding="async"
           class="h-full w-full object-cover"
         />
       )

@@ -32,14 +32,20 @@ const playlist = (
       <div class="pointer-events-none absolute top-1/2 -right-9 z-0 -translate-y-1/2 scale-[0.94]">
         <TurntableSpinner id="player-turntable" size="md" coverImgId="turntable-mini-cover" />
       </div>
-      <div class="relative z-10 h-20 w-20 overflow-hidden rounded-lg border border-white/15 bg-[#181822] shadow-[4px_4px_14px_rgba(0,0,0,0.65)]">
+      <a
+        id="player-cover-link"
+        href="/tolgrim-discs/canciones"
+        aria-label="Ver ficha de la canción"
+        title="Ver ficha de la canción"
+        class="relative z-10 block h-20 w-20 overflow-hidden rounded-lg border border-white/15 bg-[#181822] shadow-[4px_4px_14px_rgba(0,0,0,0.65)] transition-transform duration-200 hover:scale-[1.03] hover:border-accent/60"
+      >
         <img id="player-cover" src="" alt="" class="hidden h-full w-full object-cover" />
         <div id="player-placeholder-icon" class="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-500/25 to-purple-500/20 text-white/50">
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
           </svg>
         </div>
-      </div>
+      </a>
     </div>
 
     <!-- Main Right Column: Title, Elastic Progress, Controls & Elastic Volume -->
@@ -168,6 +174,7 @@ const playlist = (
   const iconPlay = document.getElementById('player-icon-play');
   const iconPause = document.getElementById('player-icon-pause');
   const titleEl = document.getElementById('player-title') as HTMLAnchorElement | null;
+  const coverLinkEl = document.getElementById('player-cover-link') as HTMLAnchorElement | null;
   const artistEl = document.getElementById('player-artist');
   const coverEl = document.getElementById('player-cover') as HTMLImageElement | null;
   const placeholderIcon = document.getElementById('player-placeholder-icon');
@@ -284,6 +291,10 @@ const playlist = (
     if (titleEl) {
       titleEl.textContent = detail.title;
       titleEl.href = `/tolgrim-discs/canciones/${detail.slug}`;
+    }
+    if (coverLinkEl) {
+      coverLinkEl.href = `/tolgrim-discs/canciones/${detail.slug}`;
+      coverLinkEl.title = `Ver ficha de ${detail.title}`;
     }
     if (artistEl) {
       artistEl.textContent = detail.previewUrl

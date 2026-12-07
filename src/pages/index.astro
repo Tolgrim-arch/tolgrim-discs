@@ -254,18 +254,18 @@ const initialRotation = remainingInitial.slice(18, 24);
         <div
           id="explore-recommended-grid"
           data-total-tracks={tracks.length}
-          class="flex gap-4 overflow-x-auto scroll-smooth pb-2 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          class="flex gap-3 overflow-x-auto scroll-smooth pb-2 snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {
             initialRecommended.map((track) => (
-              <div class="w-[calc((100%-1rem)/2)] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]">
+              <div class="w-[calc((100%-0.75rem)/2)] shrink-0 snap-start sm:w-[calc((100%-2.25rem)/4)]">
                 <TrackCard track={track} />
               </div>
             ))
           }
           <a
             href="/tolgrim-discs/canciones"
-            class="group flex w-[calc((100%-1rem)/2)] shrink-0 snap-start flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/[0.05] p-6 text-center shadow-lg backdrop-blur-2xl transition-all duration-200 hover:border-accent hover:bg-accent/15 sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]"
+            class="group flex w-[calc((100%-0.75rem)/2)] shrink-0 snap-start flex-col items-center justify-center rounded-xl border border-dashed border-white/20 bg-white/[0.05] p-5 text-center shadow-lg backdrop-blur-2xl transition-all duration-200 hover:border-accent hover:bg-accent/15 sm:w-[calc((100%-2.25rem)/4)]"
           >
             <span class="flex h-14 w-14 items-center justify-center rounded-full bg-accent/20 text-accent transition-transform duration-200 group-hover:scale-110 group-hover:bg-accent group-hover:text-white">
               <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -613,7 +613,7 @@ const initialRotation = remainingInitial.slice(18, 24);
 
         const totalTracks = recEl.dataset.totalTracks || String(catalog.length);
         const recSlideClass =
-          'w-[calc((100%-1rem)/2)] shrink-0 snap-start sm:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)]';
+          'w-[calc((100%-0.75rem)/2)] shrink-0 snap-start sm:w-[calc((100%-2.25rem)/4)]';
         const viewAllCard = `
           <a
             href="/tolgrim-discs/canciones"
@@ -765,7 +765,7 @@ const initialRotation = remainingInitial.slice(18, 24);
           recEl.dataset.carouselBound = '1';
           const getStep = () => {
             const first = recEl.firstElementChild;
-            return first ? first.getBoundingClientRect().width + 16 : 260;
+            return first ? first.getBoundingClientRect().width + 12 : 220;
           };
           prevBtn?.addEventListener('click', () => {
             recEl.scrollBy({ left: -getStep(), behavior: 'smooth' });

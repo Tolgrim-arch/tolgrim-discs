@@ -101,6 +101,18 @@
   z-index: 100;
 }
 
+/* Keep persisted Sidebar and PlayerBar 100% opaque on every frame of the transition */
+::view-transition-old(sidebar),
+::view-transition-old(player-bar) {
+  display: none;
+}
+
+::view-transition-new(sidebar),
+::view-transition-new(player-bar) {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
 @keyframes td-morph-out {
   from {
     opacity: 1;

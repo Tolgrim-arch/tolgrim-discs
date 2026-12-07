@@ -101,13 +101,10 @@
   z-index: 100;
 }
 
-/* Keep persisted Sidebar and PlayerBar 100% opaque on every frame of the transition */
+/* Keep persisted Sidebar and PlayerBar 100% opaque on every frame (no blank gap between old/new) */
 ::view-transition-old(sidebar),
-::view-transition-old(player-bar) {
-  display: none;
-}
-
 ::view-transition-new(sidebar),
+::view-transition-old(player-bar),
 ::view-transition-new(player-bar) {
   animation: none !important;
   opacity: 1 !important;

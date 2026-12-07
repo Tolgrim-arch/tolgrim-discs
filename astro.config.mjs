@@ -5,7 +5,7 @@ export default defineConfig({
   site: 'https://tolgrim-arch.github.io',
   base: '/tolgrim-discs',
   prefetch: {
-    prefetchAll: true,
+    prefetchAll: false,
     defaultStrategy: 'hover',
   },
   devToolbar: {

@@ -551,11 +551,12 @@ const initialRotation = remainingInitial.slice(18, 24);
         const bgGrad = Array.isArray(item.palette) && item.palette.length === 2
           ? `linear-gradient(135deg, ${esc(item.palette[0])}, ${esc(item.palette[1])})`
           : 'linear-gradient(135deg, #1E1B4B, #312E81)';
-        const coverHtml = item.artworkUrl
-          ? `<img src="${esc(item.artworkUrl)}" alt="${esc(item.album)}" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />`
+        const thumbUrl = item.artworkUrl ? item.artworkUrl.replace('600x600bb', '300x300bb') : '';
+        const coverHtml = thumbUrl
+          ? `<img src="${esc(thumbUrl)}" alt="${esc(item.album)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />`
           : `<div class="flex h-full w-full items-center justify-center p-3 text-center font-display text-xs font-bold text-white/90" style="background:${bgGrad}">${esc(item.title)}</div>`;
         return `
-          <article class="group flex flex-col rounded-xl border border-white/10 bg-white/[0.06] p-3 shadow-lg backdrop-blur-2xl transition-all duration-200 hover:border-white/20 hover:bg-white/[0.12] hover:shadow-2xl">
+          <article class="group flex flex-col rounded-xl border border-white/10 bg-[#12121A]/80 p-3 shadow-lg backdrop-blur-sm transition-colors duration-200 hover:border-white/20 hover:bg-[#1A1A26]/90 hover:shadow-2xl">
             <div class="relative overflow-hidden rounded-lg shadow-md">
               <a href="/tolgrim-discs/canciones/${esc(item.slug)}" class="block aspect-square w-full overflow-hidden rounded-lg bg-surface">
                 ${coverHtml}
